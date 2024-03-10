@@ -1,11 +1,6 @@
-import React from 'react'
 
-const page = () => {
-  return (
-    <div className=' bg-black'>
-     
-    </div>
-  )
+import { redirect } from "next/navigation";
+
+export default function Home() {
+  redirect("/Authentication/Unauthenticated");
 }
-
-export default page
