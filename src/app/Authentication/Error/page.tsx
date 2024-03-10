@@ -5,7 +5,8 @@ const page = ({
   accessDenied,
   logInFailedAttempt1,
   logInFailedAttempt2,
-  logInFailedAttempt3=true,
+  logInFailedAttempt3,
+  logInFailedAttempt4
 }) => {
   return (
     <div className=" flex-1 items-center justify-center">
@@ -17,6 +18,7 @@ const page = ({
         {logInFailedAttempt1 && "LOGIN FAILED"}
           {logInFailedAttempt2 && "LOGIN FAILED"}
           {logInFailedAttempt3 && "LOGIN FAILED"}
+          {logInFailedAttempt4 && "LOGIN FAILED"}
       </p>
       {accessDenied && (
         <p className=" mb-2 text-center text-[14px]">
@@ -36,11 +38,18 @@ const page = ({
           for the second time in order.
         </p>
       )}
+        {logInFailedAttempt4 && (
+        <p className=" mb-2 text-center text-[14px]">
+        You attempted to login, and failed for 3 times in order, <br />
+        hence your account is now banned.
+        </p>
+      )}
       <button className=" rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]">
         {accessDenied && " Understood"}
         {logInFailedAttempt1 && "Try Again"}
         {logInFailedAttempt2 && "Try one more time"}
         {logInFailedAttempt3 && " Understood"}
+        {logInFailedAttempt4 && " Understood"}
       </button>
 
       <p className=" text-center text-[14px] pt-[16px]">
@@ -49,6 +58,7 @@ const page = ({
           {logInFailedAttempt1 && "Reset Password"}
           {logInFailedAttempt2 && "Reset Password"}
           {logInFailedAttempt3 && " Appeal"}
+          {logInFailedAttempt4 && " Appeal"}
         </Link>
       </p>
     
