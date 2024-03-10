@@ -1,7 +1,9 @@
 
 
 const AuthPage = () => {
-  return <div>start of page</div>;
+  return <div>
+    
+    </div>;
 };
 
 export default AuthPage

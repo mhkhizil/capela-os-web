@@ -12,7 +12,7 @@ const AuthLayout = ({
     //   })}
     <div
       className={` flex w-full min-h-screen items-center justify-center flex-col  ${
-        !isAuthenticated ? "bg-white" : "bg-black"
+        isAuthenticated ? " bg-white" : "bg-black"
       }`}
     >
       <div>
