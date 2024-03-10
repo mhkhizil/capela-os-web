@@ -1,11 +1,15 @@
+'use client'
 import Link from "next/link";
-import React from "react";
-//typed
-export interface credentialState {
-    ssid?: string;
-    password?: string;
+import React, { useState } from "react";
+
+
+const page = () => {
+  const [ssid,setSsid]=useState(true);
+  const [password,setPassword]=useState(false);
+  const changePage=()=>{
+    setSsid(false);
+    setPassword(true);
   }
-const page: React.FC<credentialState> = ({ ssid, password}) => {
   return (
     <>
       <div className=" flex-1 items-center justify-center">
@@ -34,9 +38,17 @@ const page: React.FC<credentialState> = ({ ssid, password}) => {
           className=" px-2 border border-[#CAC4D0] my-[16px] w-[300px] h-[48px] block  rounded-lg"
           placeholder={`${ssid ? "SSID#" : password ? "Password" : ""}`}
         />
-        <button className=" rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]">
-          {ssid ? "Next" : password ? "Authenticate" : ""}
+        {
+          ssid &&  <button onClick={changePage} className=" rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]">
+           Next
+        </button> 
+        }
+        {
+          password && <button className=" rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]">
+          Authenticate
         </button>
+        }
+      
         {password && (
           <p className=" text-center text-[14px] pt-[16px]">
             <Link href={"#"}>Go back &nbsp; | &nbsp; Reset Password</Link>

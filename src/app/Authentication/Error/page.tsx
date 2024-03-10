@@ -1,19 +1,19 @@
 import Link from "next/link";
 import React from "react";
 interface errorStates {
-    accessDenied?: boolean;
-    logInFailedAttempt1?: boolean;
-    logInFailedAttempt2?: boolean;
-    logInFailedAttempt3?: boolean;
-    logInFailedAttempt4?: boolean;
-  }
-  
-const page: React.FC<errorStates>  = ({
+  accessDenied?: boolean;
+  logInFailedAttempt1?: boolean;
+  logInFailedAttempt2?: boolean;
+  logInFailedAttempt3?: boolean;
+  logInFailedAttempt4?: boolean;
+}
+
+const page: React.FC<errorStates> = ({
   accessDenied,
-  logInFailedAttempt1,
+  logInFailedAttempt1 = true,
   logInFailedAttempt2,
   logInFailedAttempt3,
-  logInFailedAttempt4
+  logInFailedAttempt4,
 }) => {
   return (
     <div className=" flex-1 items-center justify-center">
@@ -23,12 +23,12 @@ const page: React.FC<errorStates>  = ({
       <p className="  font-bold text-center text-[14px] mb-[48px]">
         {accessDenied && "ACCESS DENIED"}{" "}
         {logInFailedAttempt1 && "LOGIN FAILED"}
-          {logInFailedAttempt2 && "LOGIN FAILED"}
-          {logInFailedAttempt3 && "LOGIN FAILED"}
-          {logInFailedAttempt4 && "LOGIN FAILED"}
+        {logInFailedAttempt2 && "LOGIN FAILED"}
+        {logInFailedAttempt3 && "LOGIN FAILED"}
+        {logInFailedAttempt4 && "LOGIN FAILED"}
       </p>
       {accessDenied && (
-        <p className=" mb-2 text-center text-[14px]">
+        <p className=" mb-2text-center text-[14px]">
           You are not an authorised personal at this terminal <br /> for access
           to our database and mainframe.
         </p>
@@ -45,10 +45,10 @@ const page: React.FC<errorStates>  = ({
           for the second time in order.
         </p>
       )}
-        {logInFailedAttempt4 && (
+      {logInFailedAttempt4 && (
         <p className=" mb-2 text-center text-[14px]">
-        You attempted to login, and failed for 3 times in order, <br />
-        hence your account is now banned.
+          You attempted to login, and failed for 3 times in order, <br />
+          hence your account is now banned.
         </p>
       )}
       <button className=" rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]">
@@ -68,7 +68,6 @@ const page: React.FC<errorStates>  = ({
           {logInFailedAttempt4 && " Appeal"}
         </Link>
       </p>
-    
     </div>
   );
 };
