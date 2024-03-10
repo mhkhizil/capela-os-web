@@ -1,7 +1,14 @@
 import Link from "next/link";
 import React from "react";
-
-const page = ({
+interface errorStates {
+    accessDenied?: boolean;
+    logInFailedAttempt1?: boolean;
+    logInFailedAttempt2?: boolean;
+    logInFailedAttempt3?: boolean;
+    logInFailedAttempt4?: boolean;
+  }
+  
+const page: React.FC<errorStates>  = ({
   accessDenied,
   logInFailedAttempt1,
   logInFailedAttempt2,

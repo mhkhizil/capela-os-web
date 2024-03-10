@@ -1,7 +1,11 @@
 import Link from "next/link";
 import React from "react";
-
-const page = ({ ssid, password=true }) => {
+//typed
+export interface credentialState {
+    ssid?: string;
+    password?: string;
+  }
+const page: React.FC<credentialState> = ({ ssid, password}) => {
   return (
     <>
       <div className=" flex-1 items-center justify-center">
