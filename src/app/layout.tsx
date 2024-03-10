@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import AuthLayout from "@/presentation/Layout/AuthLayout";
+
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -17,8 +17,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="flex w-full min-h-screen flex-col items-center justify-center">
-      {children}
+      <body className={"flex w-full min-h-screen items-center justify-center flex-col"}>
+        {children}
       </body>
     </html>
   );
