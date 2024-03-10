@@ -16,7 +16,7 @@ const AuthPage = () => {
     <div className="flex w-full items-center flex-col justify-center gap-y-[16px] mt-[32px]">
       {step == 1 && (
         <>
-          <div className="flex flex-col items-center text-[14px]">
+          <div className="flex flex-col items-center text-[14px] font-normal">
             <span>
               This device has not been authorised to access our database and
               mainframe.
