@@ -1,11 +1,59 @@
-import React from 'react'
+import Link from "next/link";
+import React from "react";
 
-const page = () => {
+const page = ({
+  accessDenied,
+  logInFailedAttempt1,
+  logInFailedAttempt2,
+  logInFailedAttempt3=true,
+}) => {
   return (
-    <div>
-      Hi i am error
-    </div>
-  )
-}
+    <div className=" flex-1 items-center justify-center">
+      <p className={` my-[32px] text-center text-[14px]`}>
+        Bahan Branch <br /> Reception 1
+      </p>
+      <p className="  font-bold text-center text-[14px] mb-[48px]">
+        {accessDenied && "ACCESS DENIED"}{" "}
+        {logInFailedAttempt1 && "LOGIN FAILED"}
+          {logInFailedAttempt2 && "LOGIN FAILED"}
+          {logInFailedAttempt3 && "LOGIN FAILED"}
+      </p>
+      {accessDenied && (
+        <p className=" mb-2 text-center text-[14px]">
+          You are not an authorised personal at this terminal <br /> for access
+          to our database and mainframe.
+        </p>
+      )}
+      {logInFailedAttempt1 && (
+        <p className=" mb-2 text-center text-[14px]">
+          You attempted to login with incorrect login credentials <br />
+          for the first time in order.
+        </p>
+      )}
+      {logInFailedAttempt2 && (
+        <p className=" mb-2 text-center text-[14px]">
+          You attempted to login with incorrect login credentials <br />
+          for the second time in order.
+        </p>
+      )}
+      <button className=" rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]">
+        {accessDenied && " Understood"}
+        {logInFailedAttempt1 && "Try Again"}
+        {logInFailedAttempt2 && "Try one more time"}
+        {logInFailedAttempt3 && " Understood"}
+      </button>
 
-export default page
+      <p className=" text-center text-[14px] pt-[16px]">
+        <Link href={"#"}>
+          {accessDenied && " Request Access"}
+          {logInFailedAttempt1 && "Reset Password"}
+          {logInFailedAttempt2 && "Reset Password"}
+          {logInFailedAttempt3 && " Appeal"}
+        </Link>
+      </p>
+    
+    </div>
+  );
+};
+
+export default page;
