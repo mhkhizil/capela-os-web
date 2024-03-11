@@ -4,11 +4,6 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 const AuthPage = () => {
-<<<<<<< HEAD
-  return <div>
-    
-    </div>;
-=======
   const router = useRouter();
   const [step, setStep] = useState<number>(1);
   const stepHandler = (currentStep: number) => {
@@ -88,7 +83,6 @@ const AuthPage = () => {
       )}
     </div>
   );
->>>>>>> 957496338e2ba638a9d0454e724437e863cf0e62
 };
 
 export default AuthPage;
