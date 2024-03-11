@@ -1,4 +1,5 @@
-import AuthLayout from "@/presentation/Layout/AuthLayout"
+import AuthLayout from "@/app/component/Layout/AuthLayout"
+
 
 
 const layout = ({children}:{children:React.ReactNode}) => {

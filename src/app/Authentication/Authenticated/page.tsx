@@ -1,11 +1,11 @@
 'use client'
 import Link from "next/link";
 import React, { useState } from "react";
+import Image from "next/image";
 
-
-const page = () => {
-  const [ssid,setSsid]=useState(true);
-  const [password,setPassword]=useState(false);
+const AuthenticationPage = () => {
+  const [ssid,setSsid]=useState<boolean>(true);
+  const [password,setPassword]=useState<boolean>(false);
   const changePage=()=>{
     setSsid(false);
     setPassword(true);
@@ -25,8 +25,10 @@ const page = () => {
     <div
          className={`w-20 h-20 relative rounded-full  `}
        >
-         <img
+         <Image
            className={`  w-full h-full object-cover rounded-full`}
+           width={48}
+           height={48}
            src={`https://img.icons8.com/?size=512&id=108652&format=png`}
            alt=""
          />
@@ -59,4 +61,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default AuthenticationPage;
