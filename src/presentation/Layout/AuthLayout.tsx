@@ -11,9 +11,8 @@ const AuthLayout = ({
     //     "bg-[#1D2127]": isAuthenticated,
     //   })}
     <div
-      className={` flex w-full min-h-screen items-center justify-center flex-col  ${
-        isAuthenticated ? " bg-white" : "bg-black"
-      }`}
+      className={` flex w-full min-h-screen items-center justify-center flex-col  ${isAuthenticated ? " bg-white" : "bg-black"
+        }`}
     >
       <div>
         <span className="font-normal">
@@ -26,3 +25,4 @@ const AuthLayout = ({
 };
 
 export default AuthLayout;
+
