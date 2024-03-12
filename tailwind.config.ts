@@ -14,9 +14,19 @@ const config: Config = {
           "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
       },
       colors: {
+        "bg": {
+          "unauthenticated": "#FFFFFF",
+          "authenticated": "#1D2127",
+        },
         "bg-theme-unauthenticated": "#FFFFFF",
         "bg-theme-authenticated": "#1D2127",
+        "c-white": "#FFFFFF",
+        "c-black": "#212123",
+        "c-dark-grey": "#1D2127",
       },
+      fontSize: {
+        "normal": "14px",
+      }
     },
   },
   plugins: [],

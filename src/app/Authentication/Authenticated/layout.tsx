@@ -1,11 +1,10 @@
 import AuthLayout from "@/app/component/Layout/AuthLayout"
 
 
-
-const layout = ({children}:{children:React.ReactNode}) => {
+const layout = ({ children }: { children: React.ReactNode }) => {
   return (
     <AuthLayout isAuthenticated={true}>
-        {children}
+      {children}
     </AuthLayout>
   )
 }

@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
+
 const AuthPage = () => {
   const router = useRouter();
   const [step, setStep] = useState<number>(1);
