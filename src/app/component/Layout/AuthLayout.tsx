@@ -1,4 +1,6 @@
 import Image from "next/image";
+
+
 const AuthLayout = ({
   isAuthenticated = false,
   children,
@@ -12,15 +14,14 @@ const AuthLayout = ({
     //     "bg-[#1D2127]": isAuthenticated,
     //   })}
     <div
-      className={` flex w-full min-h-screen  flex-col items-center justify-center  ${
-        !isAuthenticated ? "bg-white text-[#212123]" : "bg-[#1D2127] text-[#FFFFFF]"
-      }`}
+      className={` flex w-full min-h-screen  flex-col items-center justify-center  ${!isAuthenticated ? "bg-authenticated text-c-black" : "bg-bg-authenticated text-c-white"
+        }`}
     >
       <div className="flex flex-row items-end w-full h-full justify-center gap-x-[2px] ">
         <div className="flex items-center ">
           <span className="flex w-full h-full items-end text-[18px]">
             <span className="font-bold">
-              {"Grumman "} <span className="font-normal">{" Holdings"}</span>
+              {"Grumman"} <span className="font-normal"> {"Holdings"}</span>
             </span>
           </span>
         </div>
@@ -38,7 +39,7 @@ const AuthLayout = ({
       </div>
       <div className="">{children}</div>
 
-      <footer className="flex w-full absolute text-[14px] bottom-0 justify-end mb-[40px] mr-[50px]">
+      <footer className={"flex w-full absolute text-normal bottom-0 justify-end mb-[40px] mr-[50px]"}>
         All rights reserved by Grumman Investment Holdings Limited.
       </footer>
     </div>

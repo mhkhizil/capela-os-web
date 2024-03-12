@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
+
 const AuthPage = () => {
   const router = useRouter();
   const [step, setStep] = useState<number>(1);
@@ -56,7 +57,7 @@ const AuthPage = () => {
               mainframe.
             </span>
             <span>
-              Tell us what you would lik top name this terminal, and how you
+              Tell us what you would like to name this terminal, and how you
               would like to use it
             </span>
           </div>
