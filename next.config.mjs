@@ -1,10 +1,21 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    domains:[
-        "tollgate-upload.s3.ap-southeast-1.amazonaws.com",
-        "img.icons8.com",
-    ]
+    
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "tollgate-upload.s3.ap-southeast-1.amazonaws.com",
+        port: "",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "img.icons8.com",
+        port: "",
+        
+      },
+    ],
   },
 };
 
