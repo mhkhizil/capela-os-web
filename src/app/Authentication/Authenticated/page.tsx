@@ -2,6 +2,7 @@
 import Link from "next/link";
 import React, { useState } from "react";
 import Image from "next/image";
+import CapellaButton from "@/app/component/theme/Capella-Button";
 
 const AuthenticationPage = () => {
   const [ssid, setSsid] = useState<boolean>(true);
@@ -42,14 +43,14 @@ const AuthenticationPage = () => {
           required
         />
         {
-          ssid && <button onClick={changePage} className=" rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]">
+          ssid && <CapellaButton onClick={changePage} className=" rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]">
             Next
-          </button>
+          </CapellaButton>
         }
         {
-          password && <button className=" rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]">
+          password && <CapellaButton className=" rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]">
             Authenticate
-          </button>
+          </CapellaButton>
         }
 
         {password && (

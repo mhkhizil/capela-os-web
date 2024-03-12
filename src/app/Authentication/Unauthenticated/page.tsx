@@ -1,8 +1,8 @@
 "use client";
 
+import CapellaButton from "@/app/component/theme/Capella-Button";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-
 
 const AuthPage = () => {
   const router = useRouter();
@@ -35,15 +35,15 @@ const AuthPage = () => {
             className="w-[300px] h-[48px] rounded-[6px] border-[1px] border-[#363E49] px-[10px]"
             placeholder="Branch Name"
           />
-          <button
+          <CapellaButton
             type="button"
             onClick={() => {
               stepHandler(2);
             }}
-            className="bg-[#363E49] w-[300px] h-[48px] rounded-[8px] text-[#FFFFFF] py-[14px] text-[14px]"
+            
           >
             Next
-          </button>
+          </CapellaButton>
           <span className="text-[14px]">
             Sending the above information shall include identity of this device.
           </span>
@@ -70,13 +70,13 @@ const AuthPage = () => {
             className="w-[300px] h-[48px] rounded-[6px] border-[1px] border-[#363E49] px-[10px]"
             placeholder="Terminal Role"
           />
-          <button
+          <CapellaButton
             onClick={requestBtnHandler}
             type="button"
-            className="bg-[#363E49] w-[300px] h-[48px] rounded-[8px] text-[#FFFFFF] py-[14px] text-[14px]"
+            
           >
             Request
-          </button>
+          </CapellaButton>
           <span className="text-[14px]">
             Once requested, the application shall be field for assessment.
           </span>

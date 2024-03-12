@@ -1,5 +1,6 @@
 "use client";
 
+import CapellaButton from "@/app/component/theme/Capella-Button";
 import { useState } from "react";
 
 const OnboardingMessage = () => {
@@ -22,15 +23,15 @@ const OnboardingMessage = () => {
           <span className="text-[14px] font-normal text-[#212123]">
             Meanwhile, should you have any query please feel free to contact us.
           </span>
-          <button
+          <CapellaButton
             type="button"
             onClick={() => {
               stepHandler(2);
             }}
-            className="bg-[#363E49] w-[300px] h-[48px] rounded-[8px] text-[#FFFFFF] py-[14px] text-[14px] mt-[80px]"
+            className="mt-[80px]"
           >
             Close
-          </button>
+          </CapellaButton>
         </>
       )}
       {step == 2 && (
@@ -45,15 +46,15 @@ const OnboardingMessage = () => {
           <span className="text-[14px] font-normal text-[#212123]">
             Meanwhile, should you have any query please feel free to contact us.
           </span>
-          <button
+          <CapellaButton
             type="button"
             onClick={() => {
               stepHandler(1);
             }}
-            className="bg-[#363E49] w-[300px] h-[48px] rounded-[8px] text-[#FFFFFF] py-[14px] text-[14px] mt-[80px]"
+            className="mt-[80px]"
           >
             Close
-          </button>
+          </CapellaButton>
         </>
       )}
     </div>
