@@ -14,9 +14,12 @@ const CapellaButton = ({
   return (
     <button
       {...props}
-      className={clsx("bg-[#363E49] w-[300px] h-[48px] rounded-[8px] text-[#FFFFFF] py-[14px] text-normal",className)}
+      className={clsx(
+        "bg-[#363E49] w-[300px] h-[48px] rounded-[8px] text-[#FFFFFF] py-[14px] text-normal",
+        className
+      )}
     >
-      {isLoading ? "Loading...":children}
+      {isLoading ? "Loading..." : children}
     </button>
   );
 };
