@@ -2,6 +2,7 @@
 import Link from "next/link";
 import React, { useState } from "react";
 import Image from "next/image";
+import CapellaButton from "@/app/component/theme/Capella-Button";
 
 const AuthenticationPage = () => {
   const [ssid, setSsid] = useState<boolean>(true);
@@ -14,9 +15,8 @@ const AuthenticationPage = () => {
     <>
       <div className=" flex-1 items-center justify-center">
         <p
-          className={` ${
-            ssid && "mb-[48px]"
-          } mt-[32px] text-center text-[14px]`}
+          className={` ${ssid && "mb-[48px]"
+            } mt-[32px] text-center text-[14px]`}
         >
           Bahan Branch <br /> Reception 1
         </p>
