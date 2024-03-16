@@ -5,8 +5,9 @@ import Image from "next/image";
 import CapellaButton from "@/app/component/theme/Capella-Button";
 
 const AuthenticationPage = () => {
-  const [ssid, setSsid] = useState<boolean>(true);
+  const [ssid, setSsid] = useState<boolean>(false);
   const [password, setPassword] = useState<boolean>(false);
+  const [OTP, setOTP] = useState<boolean>(true);
   const changePage = () => {
     setSsid(false);
     setPassword(true);
@@ -16,11 +17,14 @@ const AuthenticationPage = () => {
       <div className=" flex-1 items-center justify-center">
         <p
           className={` ${ssid && "mb-[48px]"
-            } mt-[32px] text-center text-[14px]`}
+            } ${OTP && "mb-[48px]"
+          } mt-[32px] text-center text-[14px]`}
         >
           Bahan Branch <br /> Reception 1
         </p>
-
+        {OTP && (
+          <p className=" text-center text-normal">Enter your OTP we have just sent to your mobile.</p>
+        )}
         {ssid && (
           <p className=" text-center text-normal">What is your ID number?</p>
         )}
@@ -40,21 +44,29 @@ const AuthenticationPage = () => {
         <input
           type="text"
           className="  placeholder-c-white bg-transparent px-2 border border-[#CAC4D0] my-[16px] w-[300px] h-[48px] block  rounded-lg "
-          placeholder={`${ssid ? "SSID #" : password ? "Password" : ""}`}
+          placeholder={`${ssid ? "SSID #" : password ? "Password" : OTP ? "OTP":""}`}
           required
         />
+          {OTP && (
+          <CapellaButton
+            onClick={changePage}
+            className=" rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]"
+          >
+            Request
+          </CapellaButton>
+        )}
         {ssid && (
-          <button
+          <CapellaButton
             onClick={changePage}
             className=" rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]"
           >
             Next
-          </button>
+          </CapellaButton>
         )}
         {password && (
-          <button className=" rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]">
+          <CapellaButton className=" rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]">
             Authenticate
-          </button>
+          </CapellaButton>
         )}
 
         {password && (
