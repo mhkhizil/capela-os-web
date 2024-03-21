@@ -11,6 +11,7 @@ const AuthenticationPage = () => {
   const changePage = () => {
     setSsid(false);
     setPassword(true);
+    setOTP(false)
   };
   return (
     <>
