@@ -15,25 +15,19 @@ const createWindow = () => {
     }
   });
 
-  if (app.isPackaged) {
-    appServe(win).then(() => {
-      win.loadURL("app://-");
-    });
-  } else {
-    win.loadURL("http://localhost:3000");
-    win.webContents.openDevTools();
-    win.webContents.on("did-fail-load", (e, code, desc) => {
-      win.webContents.reloadIgnoringCache();
-    });
-  }
+  win.loadURL("http://localhost:3000");
+  win.webContents.openDevTools();
+  win.webContents.on("did-fail-load", (e, code, desc) => {
+    win.webContents.reloadIgnoringCache();
+  });
 }
 
 app.on("ready", () => {
-    createWindow();
+  createWindow();
 });
 
 app.on("window-all-closed", () => {
-    if(process.platform !== "darwin"){
-        app.quit();
-    }
+  if (process.platform !== "darwin") {
+    app.quit();
+  }
 });
