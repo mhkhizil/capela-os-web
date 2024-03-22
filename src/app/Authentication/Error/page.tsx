@@ -1,3 +1,4 @@
+import CapellaButton from "@/app/component/theme/Capella-Button";
 import Link from "next/link";
 import React from "react";
 interface errorStates {
@@ -64,15 +65,15 @@ const page = () =>
             hence your account is now banned.
           </p>
         )}
-        <button className=" rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]">
+        <CapellaButton className=" rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]">
           {accessDenied && " Understood"}
           {logInFailedAttempt1 && "Try Again"}
           {logInFailedAttempt2 && "Try one more time"}
           {logInFailedAttempt3 && " Understood"}
           {logInFailedAttempt4 && " Understood"}
-        </button>
+        </CapellaButton>
 
-        <p className=" text-center text-[14px] pt-[16px]">
+        <p className=" w-[300px] h-[48px]  text-center text-[14px] pt-[16px]">
           <Link href={"#"}>
             {accessDenied && " Request Access"}
             {logInFailedAttempt1 && "Reset Password"}
