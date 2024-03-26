@@ -1,10 +1,22 @@
-import { redirect } from "next/navigation";
-import { getDeviceUUID } from "./util/getDeviceUUIdBasedOnSystem";
+
+import { TerminalService } from "./core/services/terminal.service";
 
 
-export default function Home() {
-  const deviceUUID = getDeviceUUID();
-  console.log(deviceUUID);
 
-  redirect("/Authentication/Unauthenticated");
+export default async function Home() {
+  
+
+  const terminalService = new TerminalService();
+  try{
+    const terminal = await terminalService.Login("123123","mypc");
+    console.log("---->data form main page:" + JSON.stringify(terminal)+"\n");
+  }
+  catch(error){
+    console.log("error occur")
+  }
+  
+  
+
+  // if (terminal.isAuthorized) redirect("/Authentication/Authenticated");
+  // else redirect("/Authentication/Unauthenticated");
 }
