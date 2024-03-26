@@ -1,4 +1,5 @@
-import { HttpRequestDto, HttpResponseDto } from "../core/data/dto/httpRequestDTO"
+import { HttpRequestDto, HttpResponseDto } from "../core/data/dto/httpRequestDto";
+
 
 export class HttpClient {
     get(httpDto: HttpRequestDto): HttpResponseDto {
