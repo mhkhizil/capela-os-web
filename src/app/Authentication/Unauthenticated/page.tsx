@@ -5,9 +5,10 @@ import { TerminalApprovalProps } from "@/app/core/data/dto/terminalDto";
 import { TerminalService } from "@/app/core/services/terminal.service";
 import { useTerminal, useTerminalApproval } from "@/app/util/get-terminal";
 import { useMutation } from "@tanstack/react-query";
-import axios from "axios";
+
 
 import { useRouter } from "next/navigation";
+import { NextRequest } from "next/server";
 import { useState } from "react";
 
 const AuthPage = () => {
@@ -29,22 +30,17 @@ const AuthPage = () => {
     requested_lon: "abcd",
   };
 
-  const terminalapproval = useTerminalApproval();
+  
   const requestBtnHandler = async (e: any) => {
     try {
-      //  const response=  terminalapproval.mutate(approvalProps)
-      const response=await axios({
-        method: "get",
-        url: "http://13.251.167.3:8000/v1/terminals/status",
-        headers: {
-          "Content-Type":"application/json"
-        },
-        params:{
-          device_uuid:"123-123-123",
-        }
+     
+        const response = await fetch(`/api/terminal`, {
+        method: "post",
+        
       });
-       alert("response data"+JSON.stringify(response))
-      //router.push("/Authentication/Unauthenticated/OnboardingMessage");
+      const data=await response.json()
+      alert("response data" + JSON.stringify(data));
+      router.push("/Authentication/Unauthenticated/OnboardingMessage");
     } catch (error) {
       const e = error as Error;
     }
