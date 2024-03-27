@@ -30,7 +30,7 @@ export class TerminalRepository extends BaseRepository<any> {
   public async TerminalApproval(props: TerminalApprovalProps): Promise<any> {
     const url: string = "http://13.251.167.3:8000/v1/terminals/approval";
     const body = {
-      ...props,
+       ...props
     };
     const reqestDto = new HttpRequestDto(url, null, body);
     return super.post(reqestDto);

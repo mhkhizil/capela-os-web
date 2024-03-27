@@ -1,15 +1,16 @@
-import axios, { AxiosError, AxiosInstance, AxiosResponse } from "axios";
+import axios, { AxiosError, AxiosHeaders, AxiosInstance, AxiosRequestConfig, AxiosResponse } from "axios";
 
 export abstract class AxiosCustomClient {
   protected instance: AxiosInstance | undefined;
 
   protected createInstance() {
     this.instance = axios.create({
-      baseURL: "http://127.0.0.1:8000/",
+      baseURL: "http://13.251.167.3:8000/",
       headers: {
         "Content-Type": "application/json",
         
       },
+      
     });
     this.initInterceptor();
     return this.instance;
@@ -25,6 +26,7 @@ export abstract class AxiosCustomClient {
       //     Authorization: `Bearer ${token}`,
       //   };
       // }
+      
       
       return config;
     });

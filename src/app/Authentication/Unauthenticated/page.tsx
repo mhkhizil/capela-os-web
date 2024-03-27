@@ -3,6 +3,10 @@
 import CapellaButton from "@/app/component/theme/Capella-Button";
 import { TerminalApprovalProps } from "@/app/core/data/dto/terminalDto";
 import { TerminalService } from "@/app/core/services/terminal.service";
+import { useTerminal, useTerminalApproval } from "@/app/util/get-terminal";
+import { useMutation } from "@tanstack/react-query";
+import axios from "axios";
+
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -12,24 +16,37 @@ const AuthPage = () => {
   const stepHandler = (currentStep: number) => {
     setStep(currentStep);
   };
+  const { data, isPending, isFetching } = useTerminal();
+  console.log(data?.isAuthorized);
+
+  const approvalProps: TerminalApprovalProps = {
+    device_uuid: "123-123-4345",
+    organisation_ssid: "123123",
+    branch_name: "North Dagon",
+    terminal_name: "My Terminal",
+    terminal_role: "My role",
+    requested_lat: "abcd",
+    requested_lon: "abcd",
+  };
+
+  const terminalapproval = useTerminalApproval();
   const requestBtnHandler = async (e: any) => {
-    const terminalService = new TerminalService();
     try {
-      alert("request start");
-      const props: TerminalApprovalProps = {
-        device_uuid: "123-123-4345",
-        organisation_ssid: "123123",
-        branch_name: "North Dagon",
-        terminal_name: "My Terminal",
-        terminal_role: "My role",
-        requested_lat: "abcd",
-        requested_lon: "abcd",
-      };
-      const reponse = await terminalService.TerminalApprove(props);
-      router.push("/Authentication/Unauthenticated/OnboardingMessage");
+      //  const response=  terminalapproval.mutate(approvalProps)
+      const response=await axios({
+        method: "get",
+        url: "http://13.251.167.3:8000/v1/terminals/status",
+        headers: {
+          "Content-Type":"application/json"
+        },
+        params:{
+          device_uuid:"123-123-123",
+        }
+      });
+       alert("response data"+JSON.stringify(response))
+      //router.push("/Authentication/Unauthenticated/OnboardingMessage");
     } catch (error) {
-      const currentError=error as Error
-      alert("approval fail\nError Message:"+currentError.message);
+      const e = error as Error;
     }
   };
   return (

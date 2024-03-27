@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-
+import TanstackProvider from "./util/tanstack-provider";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -17,8 +17,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={"flex w-full min-h-screen items-center justify-center flex-col"}>
-        {children}
+      <body
+        className={
+          "flex w-full min-h-screen items-center justify-center flex-col"
+        }
+      >
+        <TanstackProvider>{children}</TanstackProvider>
+        {/* {children} */}
       </body>
     </html>
   );
