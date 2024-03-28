@@ -20,10 +20,15 @@ export class TerminalService {
     try {
       const response: { title: string; message: any } =
         await this.repository.GetTerminalStatus(params);
-      console.log("---->service layer data:", response.message);
-      if (response.message == "Successful") {
+      console.log("---->service layer data:", JSON.stringify(response));
+      if (response.title == "Successful") {
+        terminal.status = "Registered";
         terminal.isAuthorized = true;
         return terminal as Terminal;
+      }
+      if (response.title == "Pending") {
+        terminal.status = "Pending";
+        terminal.isAuthorized = false;
       }
       return terminal;
     } catch (error) {
@@ -39,7 +44,6 @@ export class TerminalService {
     ssid: string,
     password: string
   ): Promise<Terminal> {
-    const deviceName = "mypc"; //TODO:create helper function to get device name
     const terminalProps: TermainalProps = {
       uuid: uuid,
     };
@@ -85,10 +89,20 @@ export class TerminalService {
       return response;
     } catch (error) {
       const axiosError = error as AxiosError;
-      console.log("axios error:" + axiosError.response?.data);
+      console.log("axios error:" + axiosError.message);
       throw new Error(
         axiosError.message + "\nIs Axios Error:" + axiosError.isAxiosError
       );
+    }
+  }
+  public async Test(): Promise<any> {
+    try {
+      const reponse: { message: string; data: string } =
+        await this.repository.Test();
+      return reponse;
+    } catch (error) {
+      const e = error as AxiosError;
+      return e.response;
     }
   }
 }

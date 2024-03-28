@@ -2,14 +2,11 @@
 
 import CapellaButton from "@/app/component/theme/Capella-Button";
 import { TerminalApprovalProps } from "@/app/core/data/dto/terminalDto";
-import { TerminalService } from "@/app/core/services/terminal.service";
-import { useTerminal, useTerminalApproval } from "@/app/util/get-terminal";
-import { useMutation } from "@tanstack/react-query";
-
 
 import { useRouter } from "next/navigation";
-import { NextRequest } from "next/server";
+
 import { useState } from "react";
+import { useForm } from "react-hook-form";
 
 const AuthPage = () => {
   const router = useRouter();
@@ -17,34 +14,28 @@ const AuthPage = () => {
   const stepHandler = (currentStep: number) => {
     setStep(currentStep);
   };
-  const { data, isPending, isFetching } = useTerminal();
-  console.log(data?.isAuthorized);
 
-  const approvalProps: TerminalApprovalProps = {
-    device_uuid: "123-123-4345",
-    organisation_ssid: "123123",
-    branch_name: "North Dagon",
-    terminal_name: "My Terminal",
-    terminal_role: "My role",
-    requested_lat: "abcd",
-    requested_lon: "abcd",
-  };
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting, isValid },
+  } = useForm<TerminalApprovalProps>();
 
-  
-  const requestBtnHandler = async (e: any) => {
+  const onSubmit = handleSubmit(async (credentials) => {
     try {
-     
-        const response = await fetch(`/api/terminal`, {
+      const response = await fetch(`/api/terminal/approval`, {
         method: "post",
-        
+        body: JSON.stringify({ ...credentials }),
       });
-      const data=await response.json()
+      const data = await response.json();
       alert("response data" + JSON.stringify(data));
-      router.push("/Authentication/Unauthenticated/OnboardingMessage");
+      router.push("/Authentication/Unauthenticated/OnboardingMessage/1");
     } catch (error) {
       const e = error as Error;
+      alert("Request Fail");
     }
-  };
+  });
+
   return (
     <div className="flex w-full items-center flex-col justify-center gap-y-[16px] mt-[32px]">
       {step == 1 && (
@@ -62,10 +53,16 @@ const AuthPage = () => {
           <input
             className="w-[300px] h-[48px] rounded-[6px] border-[1px] border-[#363E49] px-[10px]"
             placeholder="Organization SSID"
+            {...register("organisation_ssid", {
+              required: "branch name is required",
+            })}
           />
           <input
             className="w-[300px] h-[48px] rounded-[6px] border-[1px] border-[#363E49] px-[10px]"
             placeholder="Branch Name"
+            {...register("branch_name", {
+              required: "branch name is required",
+            })}
           />
           <CapellaButton
             type="button"
@@ -96,12 +93,18 @@ const AuthPage = () => {
           <input
             className="w-[300px] h-[48px] rounded-[6px] border-[1px] border-[#363E49] px-[10px]"
             placeholder="Terminal Name"
+            {...register("terminal_name", {
+              required: "branch name is required",
+            })}
           />
           <input
             className="w-[300px] h-[48px] rounded-[6px] border-[1px] border-[#363E49] px-[10px]"
             placeholder="Terminal Role"
+            {...register("terminal_role", {
+              required: "branch name is required",
+            })}
           />
-          <CapellaButton onClick={requestBtnHandler} type="button">
+          <CapellaButton onClick={onSubmit} type="button">
             Request
           </CapellaButton>
           <span className="text-[14px]">

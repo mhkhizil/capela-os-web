@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: "export",
+  // output: "export",
   // async rewrites() {
   //   return {
   //     beforeFiles: [
@@ -16,6 +16,7 @@ const nextConfig = {
       {
         // Routes this applies to
         source: "/api/(.*)",
+        
         // Headers
         headers: [
           // Allow for specific domains to have access or * for all
@@ -33,7 +34,7 @@ const nextConfig = {
           // Allows for specific headers accepted (These are a few standard ones)
           {
             key: "Access-Control-Allow-Headers",
-            value: "Content-Type"
+            value: "Content-Type",
           },
         ],
       },

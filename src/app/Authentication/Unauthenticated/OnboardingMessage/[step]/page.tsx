@@ -1,10 +1,19 @@
 "use client";
 
 import CapellaButton from "@/app/component/theme/Capella-Button";
+import { app } from "electron";
+import { useSearchParams } from "next/navigation";
+
+
 import { useState } from "react";
 
-const OnboardingMessage = () => {
-  const [step, setStep] = useState<number>(1);
+const OnboardingMessage = ({ params }: { params: { step: string } }) => {
+  
+  const searchParams = useSearchParams()
+  const currentStep=params.step
+  console.log(currentStep)
+  const [step, setStep] = useState<number>(parseInt(currentStep || "1"));
+
   const stepHandler = (currentStep: number) => {
     setStep(currentStep);
   };
@@ -49,7 +58,8 @@ const OnboardingMessage = () => {
           <CapellaButton
             type="button"
             onClick={() => {
-              stepHandler(1);
+              // stepHandler(1);
+              // app.quit()
             }}
             className="mt-[80px]"
           >
