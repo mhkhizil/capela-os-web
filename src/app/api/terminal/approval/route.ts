@@ -34,7 +34,7 @@ export const POST = async (request: NextRequest) => {
   // Get JSON payload
   const payLoad = await request.json();
   const approvalProps: TerminalApprovalProps = {
-    device_uuid: getDeviceUUID() + "-123",
+    device_uuid: getDeviceUUID(),
     organisation_ssid: payLoad?.organisation_ssid,
     branch_name: payLoad?.branch_name,
     terminal_name: payLoad?.terminal_name,
