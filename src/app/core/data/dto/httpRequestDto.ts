@@ -14,12 +14,24 @@ export class HttpRequestDto {
     }
 }
 
-export class HttpResponseDto {
-    body: Record<string, any> | null
+// export class HttpResponseDto {
+//     body: Record<string, any> | null
+//     status: number
+
+//     constructor(
+//         body: Record<string, any> | null,
+//         status: number
+//     ) {
+//         this.body = body
+//         this.status = status
+//     }
+// }
+export class HttpResponseDto<T> {
+    body: T | null
     status: number
 
     constructor(
-        body: Record<string, any> | null,
+        body: T | null,
         status: number
     ) {
         this.body = body

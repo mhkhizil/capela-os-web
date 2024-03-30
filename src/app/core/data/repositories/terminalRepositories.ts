@@ -1,49 +1,56 @@
-import { BaseRepository } from "@/app/core/data/repositories/base-repository";
+
 import {
   TermainalProps,
   TerminalApprovalProps,
   TerminalLoginProps,
 } from "../dto/terminalDto";
-import { HttpRequestDto } from "../dto/httpRequestDto";
+import { HttpRequestDto, HttpResponseDto } from "../dto/httpRequestDto";
+import { HttpClient } from "@/app/util/httpClient";
+import {
+  AuthEndpoint,
+  BaseUrl,
+  TerminalEndpoint,
+} from "../../constants/apiEndpoints";
+import { AxiosResponse } from "axios";
 
-export class TerminalRepository extends BaseRepository<any> {
-  public async GetTerminalStatus(props: TermainalProps): Promise<any> {
-    const url: string = "http://13.251.167.3:8000/v1/terminals/status";
+export class TerminalRepository {
+  protected httpClient: HttpClient = new HttpClient();
+  public async GetTerminalStatus<T>(props: TermainalProps): Promise<HttpResponseDto<T>> {
+    const url: string = `${BaseUrl}/${TerminalEndpoint.getTerminalStatus}`;
     const params = {
       device_uuid: props.uuid,
-      //   terminal_computer_name: props.deviceName,
     };
     const reqestDto = new HttpRequestDto(url, params, null);
-    return super.get(reqestDto);
+    return this.httpClient.get(reqestDto);
   }
-  public async Login(props: TerminalLoginProps): Promise<any> {
-    const url: string = "http://13.251.167.3:8000/v1/auth/capellaos/login";
+  public async Login<T>(props: TerminalLoginProps): Promise<HttpResponseDto<T>> {
+    const url: string = `${BaseUrl}/${AuthEndpoint.login}`;
     const params = {
       device_uuid: props.terminalProps.uuid,
       ssid: props.ssid,
       password: props.password,
     };
     const reqestDto = new HttpRequestDto(url, params, null);
-    return super.post(reqestDto);
+    return this.httpClient.post(reqestDto);
   }
 
-  public async TerminalApproval(props: TerminalApprovalProps): Promise<any> {
-    const url: string = "http://13.251.167.3:8000/v1/terminals/approval";
+  public async TerminalApproval<T>(props: TerminalApprovalProps): Promise<HttpResponseDto<T>> {
+    const url: string = `${BaseUrl}/${TerminalEndpoint.createTerminalApproval}`;
     const body = {
       ...props,
     };
     const reqestDto = new HttpRequestDto(url, null, body);
-    return super.post(reqestDto);
+    return this.httpClient.post(reqestDto);
   }
 
-  public async Test(): Promise<any> {
-    // const url: string = "http://127.0.0.1:8000/test_server";
-    const url: string = "http://localhost:3000/api/v1";
-    const body = {
-      phone:"1234555",
-      password:"1234567"
-    };
-    const reqestDto = new HttpRequestDto(url, null, body);
-    return super.post(reqestDto);
-  }
+  // public async Test(): Promise<any> {
+  //   // const url: string = "http://127.0.0.1:8000/test_server";
+  //   const url: string = "http://localhost:3000/api/v1";
+  //   const body = {
+  //     phone:"1234555",
+  //     password:"1234567"
+  //   };
+  //   const reqestDto = new HttpRequestDto(url, null, body);
+  //   return this.httpClient.post(reqestDto);
+  // }
 }

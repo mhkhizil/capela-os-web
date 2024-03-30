@@ -1,7 +1,7 @@
 // Imports
 // ========================================================
 import { TerminalApprovalProps } from "@/app/core/data/dto/terminalDto";
-import { TerminalService } from "@/app/core/services/terminal.service";
+import { TerminalService } from "@/app/core/services/terminalService";
 import { getDeviceUUID } from "@/app/util/getDeviceUUIdBasedOnSystem";
 import { NextResponse, type NextRequest } from "next/server";
 
@@ -15,7 +15,7 @@ import { NextResponse, type NextRequest } from "next/server";
 export const GET = async (request: NextRequest) => {
   // Return Response
   const terminal = new TerminalService();
-  const response = await terminal.getTerminalStatus("123-123-123");
+  const response = await terminal.getTerminalStatus(getDeviceUUID());
   return NextResponse.json(
     {
       data: response,

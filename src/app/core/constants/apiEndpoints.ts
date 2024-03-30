@@ -1,1 +1,12 @@
-export const BaseUrl = "";
+export const BaseUrl = "http://13.251.167.3:8000";
+
+export const TerminalEndpoint = {
+  createTerminalApproval: "v1/terminals/approval",
+  getTerminalApproval: "v1/terminals/approval",
+  getTerminalStatus: "v1/terminals/status",
+  getTerminalDetails: "v1/terminals/details",
+};
+
+export const AuthEndpoint={
+  login:""
+}

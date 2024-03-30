@@ -1,5 +1,5 @@
 import { AxiosRequestConfig } from "axios";
-import { AxiosCustomClient } from "../../../util/axios-client";
+import { AxiosCustomClient } from "../../../util/axiosClient";
 import { HttpRequestDto } from "../dto/httpRequestDto";
 
 export abstract class BaseRepository<T> extends AxiosCustomClient {
@@ -9,13 +9,9 @@ export abstract class BaseRepository<T> extends AxiosCustomClient {
     const axiosInstance = this.createInstance();
     const response = await axiosInstance.get<T>(`${requestDto.url}`, {
       params: requestDto.parameters,
-      headers:{
-        "Content-Type":"application/json"
-        
-      },
-      method:"GET"
+     
     },);
-
+    console.log("httclient layer:"+JSON.stringify(response))
     return response as T;
   }
 

@@ -7,6 +7,7 @@ import {
   TerminalApprovalProps,
   TerminalLoginProps,
 } from "../data/dto/terminalDto";
+import { HttpResponseDto } from "../data/dto/httpRequestDto";
 
 export class TerminalService {
   private repository: TerminalRepository = new TerminalRepository();
@@ -18,15 +19,16 @@ export class TerminalService {
     };
     const terminal = new Terminal(params, false);
     try {
-      const response: { title: string; message: any } =
+      const response: HttpResponseDto<{title:string,message:string}> =
         await this.repository.GetTerminalStatus(params);
-      console.log("---->service layer data:", JSON.stringify(response));
-      if (response.title == "Successful") {
+      console.log("---->service layer data:", JSON.stringify(response?.status));
+      
+      if (response.status == 200) {
         terminal.status = "Registered";
         terminal.isAuthorized = true;
         return terminal as Terminal;
       }
-      if (response.title == "Pending") {
+      if (response.status == 202) {
         terminal.status = "Pending";
         terminal.isAuthorized = false;
       }
@@ -54,13 +56,13 @@ export class TerminalService {
       password: password,
     };
     try {
-      const response: { title: string; message: any } =
+      const response: HttpResponseDto<any> =
         await this.repository.Login(terminalLoginProps);
       console.log(
         "---->service layer response data:",
         JSON.stringify(response)
       );
-      if (response.message == "Successful") {
+      if (response.status == 200) {
         terminal.isAuthorized = true;
         return terminal;
       }
@@ -80,10 +82,11 @@ export class TerminalService {
   public async TerminalApprove(props: TerminalApprovalProps): Promise<any> {
     try {
       console.log("approve service start");
-      const response: { message: string; title: string } =
+      const response: HttpResponseDto<any> =
         await this.repository.TerminalApproval(props);
-      console.log("\n---->Approval response:" + response.message);
-      if (response?.title === "Success") {
+      console.log("\n---->Approval response:" + response.status);
+      if (response?.status === 200) {
+        console.log(JSON.stringify(response.body))
         return response;
       }
       return response;
@@ -95,14 +98,14 @@ export class TerminalService {
       );
     }
   }
-  public async Test(): Promise<any> {
-    try {
-      const reponse: { message: string; data: string } =
-        await this.repository.Test();
-      return reponse;
-    } catch (error) {
-      const e = error as AxiosError;
-      return e.response;
-    }
-  }
+  // public async Test(): Promise<any> {
+  //   try {
+  //     const reponse: { message: string; data: string } =
+  //       await this.repository.Test();
+  //     return reponse;
+  //   } catch (error) {
+  //     const e = error as AxiosError;
+  //     return e.response;
+  //   }
+  // }
 }

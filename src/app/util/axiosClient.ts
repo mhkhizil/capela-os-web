@@ -1,23 +1,35 @@
-import axios, { AxiosError, AxiosHeaders, AxiosInstance, AxiosRequestConfig, AxiosResponse } from "axios";
+import axios, {
+  AxiosError,
+  AxiosHeaders,
+  AxiosInstance,
+  AxiosRequestConfig,
+  AxiosResponse,
+} from "axios";
+import { BaseUrl } from "../core/constants/apiEndpoints";
+import { HttpRequestDto } from "../core/data/dto/httpRequestDto";
 
-export abstract class AxiosCustomClient {
+export class AxiosCustomClient {
   protected instance: AxiosInstance | undefined;
 
-  protected createInstance() {
+  public createInstance() {
     this.instance = axios.create({
-      baseURL: "http://13.251.167.3:8000/",
+      baseURL: BaseUrl,
       headers: {
         "Content-Type": "application/json",
-        
       },
-      
     });
     this.initInterceptor();
     return this.instance;
   }
 
   private initInterceptor() {
-    this.instance?.interceptors.response.use(this.handleResponse,this.handleError);
+    this.instance?.interceptors.response.use(
+      function (response) {
+        
+        return response;
+      },
+      this.handleError
+    );
     //ToDo:implement refresh token here
     this.instance?.interceptors.request.use((config: any) => {
       // const token = localStorage.getItem("capellaToken");
@@ -26,11 +38,11 @@ export abstract class AxiosCustomClient {
       //     Authorization: `Bearer ${token}`,
       //   };
       // }
-      
-      
       return config;
     });
   }
+
+  
 
   private handleResponse = ({ data }: AxiosResponse) => data;
   private handleError = (error: AxiosError) => Promise.reject(error);

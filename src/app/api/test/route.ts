@@ -1,9 +1,8 @@
 // Imports
 // ========================================================
 import { TerminalApprovalProps } from "@/app/core/data/dto/terminalDto";
-import { TerminalService } from "@/app/core/services/terminal.service";
+import { TerminalService } from "@/app/core/services/terminalService";
 import { NextResponse, type NextRequest } from "next/server";
-
 
 // Endpoints
 // ========================================================
@@ -15,10 +14,10 @@ import { NextResponse, type NextRequest } from "next/server";
 export const GET = async (request: NextRequest) => {
   // Return Response
   const terminal = new TerminalService();
-  const response = await terminal.Test();
+  // const response = await terminal.Test();
   return NextResponse.json(
     {
-      data: response,
+      data:"",
     },
     {
       status: 200,

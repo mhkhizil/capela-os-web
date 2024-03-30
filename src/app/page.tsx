@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { TerminalService } from "./core/services/terminal.service";
+import { TerminalService } from "./core/services/terminalService";
 import { getDeviceUUID } from "./util/getDeviceUUIdBasedOnSystem";
 import { TerminalApprovalProps } from "./core/data/dto/terminalDto";
 
