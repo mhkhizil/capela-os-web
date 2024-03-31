@@ -5,6 +5,7 @@ import {
   TermainalProps,
   Terminal,
   TerminalApprovalProps,
+  TerminalDetails,
   TerminalLoginProps,
 } from "../data/dto/terminalDto";
 import { HttpResponseDto } from "../data/dto/httpRequestDto";
@@ -19,10 +20,10 @@ export class TerminalService {
     };
     const terminal = new Terminal(params, false);
     try {
-      const response: HttpResponseDto<{title:string,message:string}> =
+      const response: HttpResponseDto<{ title: string; message: string }> =
         await this.repository.GetTerminalStatus(params);
-      console.log("---->service layer data:", JSON.stringify(response?.status));
-      
+      console.log("---->service layer data:", JSON.stringify(response.status));
+
       if (response.status == 200) {
         terminal.status = "Registered";
         terminal.isAuthorized = true;
@@ -56,8 +57,9 @@ export class TerminalService {
       password: password,
     };
     try {
-      const response: HttpResponseDto<any> =
-        await this.repository.Login(terminalLoginProps);
+      const response: HttpResponseDto<any> = await this.repository.Login(
+        terminalLoginProps
+      );
       console.log(
         "---->service layer response data:",
         JSON.stringify(response)
@@ -86,7 +88,7 @@ export class TerminalService {
         await this.repository.TerminalApproval(props);
       console.log("\n---->Approval response:" + response.status);
       if (response?.status === 200) {
-        console.log(JSON.stringify(response.body))
+        console.log(JSON.stringify(response.body));
         return response;
       }
       return response;
@@ -96,6 +98,32 @@ export class TerminalService {
       throw new Error(
         axiosError.message + "\nIs Axios Error:" + axiosError.isAxiosError
       );
+    }
+  }
+
+  public async getTerminalDetails(
+    uuid: string
+  ): Promise<TerminalDetails | null | AxiosError> {
+    const params: TermainalProps = {
+      uuid: uuid,
+    };
+    try {
+      const response: HttpResponseDto<TerminalDetails> =
+        await this.repository.GetTerminalDetails(params);
+      if (response.status == 200) {
+        const TerminalDetails: TerminalDetails | null = response.body;
+        return TerminalDetails;
+      }
+      if (response.status == 202) {
+        const TerminalDetails: TerminalDetails | null = response.body;
+        return TerminalDetails;
+      }
+      return null;
+    } catch (error) {
+      const axiosError = error as AxiosError;
+      console.log("---->Error Header:" + axiosError.response?.headers);
+      console.log("---->Error Code:" + axiosError.response?.status + "\n");
+      return axiosError;
     }
   }
   // public async Test(): Promise<any> {

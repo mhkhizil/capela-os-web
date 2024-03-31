@@ -1,30 +1,47 @@
 "use client";
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import CapellaButton from "@/app/component/theme/Capella-Button";
+import { TerminalDetails } from "@/app/core/data/dto/terminalDto";
+
 
 const AuthenticationPage = () => {
-  const [ssid, setSsid] = useState<boolean>(false);
+  const [ssid, setSsid] = useState<boolean>(true);
   const [password, setPassword] = useState<boolean>(false);
-  const [OTP, setOTP] = useState<boolean>(true);
+  const [OTP, setOTP] = useState<boolean>(false);
+  const [terminalDetails, setTerminalDetails] = useState<any>();
   const changePage = () => {
     setSsid(false);
     setPassword(true);
-    setOTP(false)
+    setOTP(false);
   };
+  useEffect(() => {
+    fetch(`/api/terminal/details`, {
+      method: "get",
+    })
+      .then((res) => res.json())
+      .then((data:TerminalDetails | null) => {
+        //TODO:hadnle data here
+      })
+      .catch((error) => {
+        //TODO:handle error here
+      });
+  }, []);
   return (
     <>
       <div className=" flex-1 items-center justify-center">
         <p
-          className={` ${ssid && "mb-[48px]"
-            } ${OTP && "mb-[48px]"
+          className={` ${ssid && "mb-[48px]"} ${
+            OTP && "mb-[48px]"
           } mt-[32px] text-center text-[14px]`}
         >
           Bahan Branch <br /> Reception 1
         </p>
         {OTP && (
-          <p className=" text-center text-normal">Enter your OTP we have just sent to your mobile.</p>
+          <p className=" text-center text-normal">
+            Enter your OTP we have just sent to your mobile.
+          </p>
         )}
         {ssid && (
           <p className=" text-center text-normal">What is your ID number?</p>
@@ -45,10 +62,12 @@ const AuthenticationPage = () => {
         <input
           type="text"
           className="  placeholder-c-white bg-transparent px-2 border border-[#CAC4D0] my-[16px] w-[300px] h-[48px] block  rounded-lg "
-          placeholder={`${ssid ? "SSID #" : password ? "Password" : OTP ? "OTP":""}`}
+          placeholder={`${
+            ssid ? "SSID #" : password ? "Password" : OTP ? "OTP" : ""
+          }`}
           required
         />
-          {OTP && (
+        {OTP && (
           <CapellaButton
             onClick={changePage}
             className=" rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]"

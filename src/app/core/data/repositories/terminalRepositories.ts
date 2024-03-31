@@ -1,4 +1,3 @@
-
 import {
   TermainalProps,
   TerminalApprovalProps,
@@ -15,7 +14,9 @@ import { AxiosResponse } from "axios";
 
 export class TerminalRepository {
   protected httpClient: HttpClient = new HttpClient();
-  public async GetTerminalStatus<T>(props: TermainalProps): Promise<HttpResponseDto<T>> {
+  public async GetTerminalStatus<T>(
+    props: TermainalProps
+  ): Promise<HttpResponseDto<T>> {
     const url: string = `${BaseUrl}/${TerminalEndpoint.getTerminalStatus}`;
     const params = {
       device_uuid: props.uuid,
@@ -23,7 +24,9 @@ export class TerminalRepository {
     const reqestDto = new HttpRequestDto(url, params, null);
     return this.httpClient.get(reqestDto);
   }
-  public async Login<T>(props: TerminalLoginProps): Promise<HttpResponseDto<T>> {
+  public async Login<T>(
+    props: TerminalLoginProps
+  ): Promise<HttpResponseDto<T>> {
     const url: string = `${BaseUrl}/${AuthEndpoint.login}`;
     const params = {
       device_uuid: props.terminalProps.uuid,
@@ -34,13 +37,24 @@ export class TerminalRepository {
     return this.httpClient.post(reqestDto);
   }
 
-  public async TerminalApproval<T>(props: TerminalApprovalProps): Promise<HttpResponseDto<T>> {
+  public async TerminalApproval<T>(
+    props: TerminalApprovalProps
+  ): Promise<HttpResponseDto<T>> {
     const url: string = `${BaseUrl}/${TerminalEndpoint.createTerminalApproval}`;
     const body = {
       ...props,
     };
     const reqestDto = new HttpRequestDto(url, null, body);
     return this.httpClient.post(reqestDto);
+  }
+
+  public async GetTerminalDetails<T>(props: TermainalProps): Promise<HttpResponseDto<T>> {
+    const url: string = `${BaseUrl}/${TerminalEndpoint.getTerminalDetails}`;
+    const params = {
+      terminal_uuid: props.uuid,
+    };
+    const reqestDto = new HttpRequestDto(url, params, null);
+    return this.httpClient.get(reqestDto);
   }
 
   // public async Test(): Promise<any> {

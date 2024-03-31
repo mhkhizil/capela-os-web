@@ -16,14 +16,37 @@ export type TerminalApprovalProps = {
   requested_lon: string;
 };
 
+export type TerminalDetails = {
+  data: {
+    terminal: {
+      id: number;
+      branch_id: number;
+      terminal_number: string;
+      terminal_name: string;
+      terminal_computer_name: string;
+      terminal_uuid: string;
+      os_version: string;
+      status: string;
+      login_attempt: number;
+      ban_period: string;
+    };
+    role: any;
+    branch: any;
+  };
+};
+
 export class Terminal {
   terminalProps: TermainalProps | null;
-  isAuthorized: boolean=false;
-  terminalApprovalProps:TerminalApprovalProps | null=null;
-  status:string | null=""
-  constructor(terminalProps: TermainalProps, isAuthorized: boolean,terminalApprovalProps?:TerminalApprovalProps) {
+  isAuthorized: boolean = false;
+  terminalApprovalProps: TerminalApprovalProps | null = null;
+  status: string | null = "";
+  constructor(
+    terminalProps: TermainalProps,
+    isAuthorized: boolean,
+    terminalApprovalProps?: TerminalApprovalProps
+  ) {
     this.terminalProps = terminalProps;
     this.isAuthorized = isAuthorized;
-    this.terminalApprovalProps=terminalApprovalProps || null;
+    this.terminalApprovalProps = terminalApprovalProps || null;
   }
 }
