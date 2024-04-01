@@ -3,7 +3,7 @@ import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import CapellaButton from "@/app/component/theme/Capella-Button";
-import { TerminalDetails } from "@/app/core/data/dto/terminalDto";
+
 import { useTerminalDetails } from "@/app/hooks/terminalHooks";
 
 const AuthenticationPage = () => {
@@ -17,10 +17,12 @@ const AuthenticationPage = () => {
     setOTP(false);
   };
   const terminalDetails = useTerminalDetails();
-
+  // console.log(terminalDetails?.data);
   // if (terminalDetails?.isError) {
   //   alert("error occur while fetching");
-  // } else alert("terminal data:" + JSON.stringify(terminalDetails?.data));
+  // } else alert("terminal data:" + terminalDetails?.data);
+
+  
 
   return (
     <>
@@ -30,7 +32,8 @@ const AuthenticationPage = () => {
             OTP && "mb-[48px]"
           } mt-[32px] text-center text-[14px]`}
         >
-          {terminalDetails?.data?.branch?.branch_name || "---"} <br /> {terminalDetails?.data?.terminal?.terminal_name || "---"}
+          {terminalDetails?.data?.branch?.branch_name || "---"} <br />{" "}
+          {terminalDetails?.data?.terminal?.terminal_name || "---"}
         </p>
         {OTP && (
           <p className=" text-center text-normal">

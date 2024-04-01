@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { TerminalDetails } from "../core/data/dto/terminalDto";
+import { TransformJson } from "../util/jsonTransformer";
 
 export const useTerminalDetails = () => {
   return useQuery({
@@ -10,11 +11,10 @@ export const useTerminalDetails = () => {
       });
       if (response?.status == 404) {
         throw new Error("Cannot fetch terminal details!");
-        
       }
       const data = await response.json();
 
-      return { ...data } as TerminalDetails | null;
+      return TransformJson(data) as TerminalDetails | null;
     },
     refetchOnWindowFocus: false,
     retry: false,
