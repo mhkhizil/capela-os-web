@@ -4,30 +4,24 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import CapellaButton from "@/app/component/theme/Capella-Button";
 import { TerminalDetails } from "@/app/core/data/dto/terminalDto";
-
+import { useTerminalDetails } from "@/app/hooks/terminalHooks";
 
 const AuthenticationPage = () => {
   const [ssid, setSsid] = useState<boolean>(true);
   const [password, setPassword] = useState<boolean>(false);
   const [OTP, setOTP] = useState<boolean>(false);
-  const [terminalDetails, setTerminalDetails] = useState<any>();
+  // const [terminalDetails, setTerminalDetails] = useState<any>();
   const changePage = () => {
     setSsid(false);
     setPassword(true);
     setOTP(false);
   };
-  useEffect(() => {
-    fetch(`/api/terminal/details`, {
-      method: "get",
-    })
-      .then((res) => res.json())
-      .then((data:TerminalDetails | null) => {
-        //TODO:hadnle data here
-      })
-      .catch((error) => {
-        //TODO:handle error here
-      });
-  }, []);
+  const terminalDetails = useTerminalDetails();
+
+  // if (terminalDetails?.isError) {
+  //   alert("error occur while fetching");
+  // } else alert("terminal data:" + JSON.stringify(terminalDetails?.data));
+
   return (
     <>
       <div className=" flex-1 items-center justify-center">
@@ -36,7 +30,7 @@ const AuthenticationPage = () => {
             OTP && "mb-[48px]"
           } mt-[32px] text-center text-[14px]`}
         >
-          Bahan Branch <br /> Reception 1
+          {terminalDetails?.data?.branch?.branch_name || "---"} <br /> {terminalDetails?.data?.terminal?.terminal_name || "---"}
         </p>
         {OTP && (
           <p className=" text-center text-normal">

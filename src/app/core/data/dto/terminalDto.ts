@@ -17,22 +17,20 @@ export type TerminalApprovalProps = {
 };
 
 export type TerminalDetails = {
-  data: {
-    terminal: {
-      id: number;
-      branch_id: number;
-      terminal_number: string;
-      terminal_name: string;
-      terminal_computer_name: string;
-      terminal_uuid: string;
-      os_version: string;
-      status: string;
-      login_attempt: number;
-      ban_period: string;
-    };
-    role: any;
-    branch: any;
+  terminal: {
+    id: number;
+    branch_id: number;
+    terminal_number: string;
+    terminal_name: string;
+    terminal_computer_name: string;
+    terminal_uuid: string;
+    os_version: string;
+    status: string;
+    login_attempt: number;
+    ban_period: string;
   };
+  role: any;
+  branch: any;
 };
 
 export class Terminal {

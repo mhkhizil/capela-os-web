@@ -11,7 +11,7 @@ const nextConfig = {
   //     ],
   //   };
   // },
-  reactStrictMode:true,
+  reactStrictMode:true, //To avoid rerendering twice in development state, please set strict mode false
   async headers() {
     return [
       {

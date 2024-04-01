@@ -1,8 +1,7 @@
 import { TerminalService } from "@/app/core/services/terminalService";
 import { getDeviceUUID } from "@/app/util/getDeviceUUIdBasedOnSystem";
+import { AxiosError } from "axios";
 import { NextRequest, NextResponse } from "next/server";
-
-
 
 /**
  * Basic GET Request
@@ -10,15 +9,25 @@ import { NextRequest, NextResponse } from "next/server";
  * @returns
  */
 export const GET = async (request: NextRequest) => {
-    // Return Response
-    const terminal = new TerminalService();
-    const response = await terminal.getTerminalDetails(getDeviceUUID());
+  // Return Response
+  const terminal = new TerminalService();
+  const response = await terminal.getTerminalDetails(getDeviceUUID());
+  if (response instanceof AxiosError) {
     return NextResponse.json(
       {
-        data: response,
+        data: { message: "Error occur" },
       },
       {
-        status: 200,
+        status: 404,
       }
     );
-  };
+  }
+  return NextResponse.json(
+    {
+      data: { ...response },
+    },
+    {
+      status: 200,
+    }
+  );
+};
