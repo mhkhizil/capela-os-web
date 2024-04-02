@@ -5,8 +5,14 @@ export const TerminalEndpoint = {
   getTerminalApproval: "v1/terminals/approval",
   getTerminalStatus: "v1/terminals/status",
   getTerminalDetails: "v1/terminals/details",
+  
 };
+export const SsidEndpoints = {
 
+
+  getSsidDetails: "v1/ssids/details",
+  
+};
 export const AuthEndpoint={
   login:""
 }

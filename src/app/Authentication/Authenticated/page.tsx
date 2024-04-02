@@ -5,6 +5,7 @@ import Image from "next/image";
 import CapellaButton from "@/app/component/theme/Capella-Button";
 
 import { useTerminalDetails } from "@/app/hooks/terminalHooks";
+import { useSsidDetails } from "@/app/hooks/ssidHooks";
 
 const AuthenticationPage = () => {
   const [ssid, setSsid] = useState<boolean>(true);
@@ -17,7 +18,11 @@ const AuthenticationPage = () => {
     setOTP(false);
   };
   const terminalDetails = useTerminalDetails();
-  // console.log(terminalDetails?.data);
+  const ssidDetails=useSsidDetails("102846");
+   console.log(ssidDetails);
+    const changeAvater =()=>{
+
+    }
   // if (terminalDetails?.isError) {
   //   alert("error occur while fetching");
   // } else alert("terminal data:" + terminalDetails?.data);
@@ -59,6 +64,7 @@ const AuthenticationPage = () => {
         <input
           type="text"
           className="  placeholder-c-white bg-transparent px-2 border border-[#CAC4D0] my-[16px] w-[300px] h-[48px] block  rounded-lg "
+        
           placeholder={`${
             ssid ? "SSID #" : password ? "Password" : OTP ? "OTP" : ""
           }`}
