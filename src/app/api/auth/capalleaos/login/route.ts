@@ -12,28 +12,27 @@ import { NextRequest, NextResponse } from "next/server";
  * @returns
  */
 export const POST = async (request: NextRequest) => {
-    const payLoad = await request.json();
-  
-  //  console.log(">>Payload logging from api"+payLoad.ssid);
-   const loginProps:LoginProps={
-    device_uuid:getDeviceUUID(),
-    ssid:payLoad.loginProps?.ssid,
-    password:payLoad.loginProps?.password
+  const payLoad = await request.json();
 
-   }
-    
+  const loginProps: LoginProps = {
+    device_uuid: getDeviceUUID(),
+    ssid: payLoad?.ssid,
+    password: payLoad?.password,
+  };
+
   // Return Response
   const login = new AuthService();
   const response = await login.Login(loginProps);
-  console.log(response);
-  
+  const res=response as AxiosError
   if (response instanceof AxiosError) {
+    
     return NextResponse.json(
       {
         data: { message: "Error occur" },
       },
+
       {
-        status: 404,
+        status: res?.response?.status,  
       }
     );
   }
@@ -46,4 +45,3 @@ export const POST = async (request: NextRequest) => {
     }
   );
 };
-

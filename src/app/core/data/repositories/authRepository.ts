@@ -26,23 +26,11 @@ import { LoginProps } from "../dto/authDto";
         ssid: props.ssid,
         password:props.password
       };
+      
       const reqestDto = new HttpRequestDto(url, null, body);
-      console.log("req DTo"+reqestDto);
-      console.log("from repo layerprop"+ body.device_uuid);
-      
-      
       return this.httpClient.post(reqestDto);
     }
  
-    // public async Test(): Promise<any> {
-    //   // const url: string = "http://127.0.0.1:8000/test_server";
-    //   const url: string = "http://localhost:3000/api/v1";
-    //   const body = {
-    //     phone:"1234555",
-    //     password:"1234567"
-    //   };
-    //   const reqestDto = new HttpRequestDto(url, null, body);
-    //   return this.httpClient.post(reqestDto);
-    // }
+   
   }
   
