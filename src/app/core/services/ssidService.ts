@@ -22,17 +22,17 @@ export class SsidService {
       ssid: ssid,
     };
     try {
-      const response: HttpResponseDto<{title:string,message:string,data:SsidDetails}> =
+      const response: HttpResponseDto<{title:string,message:string,ssid:SsidDetails}> =
         await this.repository.GetSsidDetails(params);
-        console.log("from ssid service layer"+JSON.stringify(response));
+        console.log("from ssid service layer"+JSON.stringify(response?.body?.ssid));
       if (response.status == 200) {
-        const SsidDetails: SsidDetails | null = response.body?.data || null;
+        const SsidDetails: SsidDetails | null = response.body?.ssid || null;
         
         
         return SsidDetails;
       }
       if (response.status == 202) {
-        const SsidDetails: SsidDetails | null = response.body?.data || null;
+        const SsidDetails: SsidDetails | null = response.body?.ssid || null;
         return SsidDetails;
       }
       return null;

@@ -9,11 +9,16 @@ import { NextRequest, NextResponse } from "next/server";
  * @param request
  * @returns
  */
-export const GET = async (request: NextRequest) => {
+export const POST = async (request: NextRequest) => {
     const payLoad = await request.json();
+  //  console.log(">>Payload logging from api"+payLoad.ssid);
+   
+    
   // Return Response
   const ssid = new SsidService();
   const response = await ssid.getSsidDetails(payLoad?.ssid);
+  console.log(response);
+  
   if (response instanceof AxiosError) {
     return NextResponse.json(
       {

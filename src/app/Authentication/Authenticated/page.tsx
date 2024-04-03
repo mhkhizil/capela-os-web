@@ -6,6 +6,7 @@ import CapellaButton from "@/app/component/theme/Capella-Button";
 
 import { useTerminalDetails } from "@/app/hooks/terminalHooks";
 import { useSsidDetails } from "@/app/hooks/ssidHooks";
+import { json } from "stream/consumers";
 
 const AuthenticationPage = () => {
   const [ssid, setSsid] = useState<boolean>(true);
@@ -19,7 +20,8 @@ const AuthenticationPage = () => {
   };
   const terminalDetails = useTerminalDetails();
   const ssidDetails=useSsidDetails("102846");
-   console.log(ssidDetails);
+ console.log("loggin from ui" +terminalDetails?.data);
+ 
     const changeAvater =()=>{
 
     }
@@ -55,7 +57,7 @@ const AuthenticationPage = () => {
                 className={`  w-full h-full object-cover rounded-full`}
                 width={48}
                 height={48}
-                src={`https://img.icons8.com/?size=512&id=108652&format=png`}
+                src={ssidDetails?.data?.avatar? ssidDetails?.data?.avatar:`https://img.icons8.com/?size=512&id=108652&format=png`}
                 alt=""
               />
             </div>

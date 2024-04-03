@@ -8,7 +8,7 @@ export const useSsidDetails = (ssid:String) => {
     queryKey: ['ssid',ssid],
     queryFn: async ({queryKey}) => {
       const response = await fetch(`/api/ssid/details`, {
-        method: "get",
+        method: "POST",
         body: JSON.stringify({ ssid:queryKey[1]}),
         
       });

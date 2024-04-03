@@ -5,12 +5,12 @@ export type SsidInputProps = {
 
   
   export type SsidDetails = {
-    ssid: {
+   
       id: number;
       ssid: string;
-      avatar: string;
+      avatar: string | null;
      
-    };
+    
  
   };
   
