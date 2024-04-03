@@ -7,6 +7,7 @@ import CapellaButton from "@/app/component/theme/Capella-Button";
 import { useTerminalDetails } from "@/app/hooks/terminalHooks";
 import { useSsidDetails } from "@/app/hooks/ssidHooks";
 import { json } from "stream/consumers";
+import { useLogIn } from "@/app/hooks/loginHooks";
 
 const AuthenticationPage = () => {
   const [ssid, setSsid] = useState<boolean>(true);
@@ -20,6 +21,7 @@ const AuthenticationPage = () => {
   };
   const terminalDetails = useTerminalDetails();
   const ssidDetails=useSsidDetails("102846");
+  const login=useLogIn();
  console.log("loggin from ui" +terminalDetails?.data);
  
     const changeAvater =()=>{
@@ -89,7 +91,9 @@ const AuthenticationPage = () => {
           </CapellaButton>
         )}
         {password && (
-          <CapellaButton className=" rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]">
+          <CapellaButton  onClick={()=>{
+            login.mutate({device_uuid:"",ssid:"102843",password:"sawwinthant"})
+          }} className=" rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]">
             Authenticate
           </CapellaButton>
         )}

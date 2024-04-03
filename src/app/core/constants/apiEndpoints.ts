@@ -14,5 +14,5 @@ export const SsidEndpoints = {
   
 };
 export const AuthEndpoint={
-  login:""
+  login:"v1/auth/capellaos/login"
 }
