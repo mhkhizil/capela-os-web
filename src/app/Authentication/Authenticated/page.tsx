@@ -82,8 +82,10 @@ const AuthenticationPage = () => {
           onChange={(e) => {
             ssid ? setSsidValue(e.target.value) : "";
             password?setPasswordValue(e.target.value):"";
+            console.log(passwordValue);
+            
           }}
-          value={ssid ? ssidValue : ""}
+          value={ssid ? ssidValue : password?passwordValue:""}
           placeholder={`${
             ssid ? "SSID #" : password ? "Password" : OTP ? "OTP" : ""
           }`}
@@ -97,7 +99,7 @@ const AuthenticationPage = () => {
         {ssid && (
           <CapellaButton
             onClick={ssidHandler}
-            className=" rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]"
+            className=" hover:opacity-80 cursor-pointer rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]"
           >
             Next
           </CapellaButton>
@@ -111,7 +113,7 @@ const AuthenticationPage = () => {
                 password: passwordValue,
               });
             }}
-            className=" rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]"
+            className=" hover:opacity-80 cursor-pointer rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]"
           >
             Authenticate
           </CapellaButton>
