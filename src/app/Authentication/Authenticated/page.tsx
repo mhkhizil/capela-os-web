@@ -11,27 +11,34 @@ import { useLogIn } from "@/app/hooks/loginHooks";
 
 const AuthenticationPage = () => {
   const [ssid, setSsid] = useState<boolean>(true);
+  const [ssidValue, setSsidValue] = useState("");
+  const [ssidDetailsValue, setSsidDetailValue] = useState({});
   const [password, setPassword] = useState<boolean>(false);
+  const [passwordValue,setPasswordValue]=useState("");
   const [OTP, setOTP] = useState<boolean>(false);
   // const [terminalDetails, setTerminalDetails] = useState<any>();
-  const changePage = () => {
-    setSsid(false);
-    setPassword(true);
-    setOTP(false);
+  console.log(ssidValue);
+
+  const ssidDetails = useSsidDetails(ssidValue);
+  console.log(ssidDetails);
+  
+  const ssidHandler =  () => {
+  
+    if (ssidValue) {
+      setSsid(false);
+      setPassword(true);
+      setOTP(false);
+    }
   };
   const terminalDetails = useTerminalDetails();
-  const ssidDetails=useSsidDetails("102846");
-  const login=useLogIn();
- console.log("loggin from ui" +terminalDetails?.data);
- 
-    const changeAvater =()=>{
 
-    }
+  const login = useLogIn();
+  console.log("loggin from ui" + terminalDetails?.data);
+
+  const changeAvater = () => {};
   // if (terminalDetails?.isError) {
   //   alert("error occur while fetching");
   // } else alert("terminal data:" + terminalDetails?.data);
-
-  
 
   return (
     <>
@@ -59,7 +66,11 @@ const AuthenticationPage = () => {
                 className={`  w-full h-full object-cover rounded-full`}
                 width={48}
                 height={48}
-                src={ssidDetails?.data?.avatar? ssidDetails?.data?.avatar:`https://img.icons8.com/?size=512&id=108652&format=png`}
+                src={
+                  ssidDetails?.data?.avatar
+                    ? ssidDetails?.data?.avatar
+                    : `https://img.icons8.com/?size=512&id=108652&format=png`
+                }
                 alt=""
               />
             </div>
@@ -68,32 +79,40 @@ const AuthenticationPage = () => {
         <input
           type="text"
           className="  placeholder-c-white bg-transparent px-2 border border-[#CAC4D0] my-[16px] w-[300px] h-[48px] block  rounded-lg "
-        
+          onChange={(e) => {
+            ssid ? setSsidValue(e.target.value) : "";
+            password?setPasswordValue(e.target.value):"";
+          }}
+          value={ssid ? ssidValue : ""}
           placeholder={`${
             ssid ? "SSID #" : password ? "Password" : OTP ? "OTP" : ""
           }`}
           required
         />
         {OTP && (
-          <CapellaButton
-            onClick={changePage}
-            className=" rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]"
-          >
+          <CapellaButton className=" rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]">
             Request
           </CapellaButton>
         )}
         {ssid && (
           <CapellaButton
-            onClick={changePage}
+            onClick={ssidHandler}
             className=" rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]"
           >
             Next
           </CapellaButton>
         )}
         {password && (
-          <CapellaButton  onClick={()=>{
-            login.mutate({device_uuid:"",ssid:"102843",password:"sawwinthant"})
-          }} className=" rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]">
+          <CapellaButton
+            onClick={() => {
+              login.mutate({
+                device_uuid: "",
+                ssid: ssidValue,
+                password: passwordValue,
+              });
+            }}
+            className=" rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]"
+          >
             Authenticate
           </CapellaButton>
         )}
