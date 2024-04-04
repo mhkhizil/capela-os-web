@@ -11,7 +11,7 @@ import { NextRequest, NextResponse } from "next/server";
 export const GET = async (request: NextRequest) => {
   // Return Response
   const terminal = new TerminalService();
-  const response = await terminal.getTerminalDetails("0F630072-C6A1-EC11-80E4-088FC3520F1B");
+  const response = await terminal.getTerminalDetails(getDeviceUUID());
   if (response instanceof AxiosError) {
     return NextResponse.json(
       {
