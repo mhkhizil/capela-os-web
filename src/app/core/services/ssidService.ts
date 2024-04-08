@@ -24,7 +24,7 @@ export class SsidService {
     try {
       const response: HttpResponseDto<{title:string,message:string,ssid:SsidDetails}> =
         await this.repository.GetSsidDetails(params);
-        console.log("from ssid service layer"+JSON.stringify(response?.body?.ssid));
+        
       if (response.status == 200) {
         const SsidDetails: SsidDetails | null = response.body?.ssid || null;
         
@@ -38,8 +38,7 @@ export class SsidService {
       return null;
     } catch (error) {
       const axiosError = error as AxiosError;
-      console.log("---->Error Header:" + axiosError.response?.headers);
-      console.log("---->Error Code:" + axiosError.response?.status + "\n");
+      
       return axiosError;
     }
   }

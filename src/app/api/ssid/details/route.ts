@@ -17,7 +17,7 @@ export const POST = async (request: NextRequest) => {
   // Return Response
   const ssid = new SsidService();
   const response = await ssid.getSsidDetails(payLoad?.ssid);
-  console.log(response);
+  
   
   if (response instanceof AxiosError) {
     return NextResponse.json(

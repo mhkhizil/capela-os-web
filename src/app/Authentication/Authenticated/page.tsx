@@ -20,7 +20,7 @@ const AuthenticationPage = () => {
   console.log(ssidValue);
 
   const ssidDetails = useSsidDetails(ssidValue);
-  console.log(ssidDetails);
+  
   
   const ssidHandler =  () => {
   
@@ -33,7 +33,7 @@ const AuthenticationPage = () => {
   const terminalDetails = useTerminalDetails();
 
   const login = useLogIn();
-  console.log("loggin from ui" + terminalDetails?.data);
+  
 
   const changeAvater = () => {};
   // if (terminalDetails?.isError) {

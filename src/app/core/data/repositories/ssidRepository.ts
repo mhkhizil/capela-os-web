@@ -24,7 +24,7 @@ import { SsidInputProps } from "../dto/ssidDto";
         ssid: props.ssid,
       };
       const reqestDto = new HttpRequestDto(url, params, null);
-      console.log("req DTo"+reqestDto);
+      
       
       return this.httpClient.get(reqestDto);
     }
