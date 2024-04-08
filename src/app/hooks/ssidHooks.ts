@@ -21,5 +21,6 @@ export const useSsidDetails = (ssid:String) => {
     },
     refetchOnWindowFocus: false,
     retry: false,
+    enabled: !!ssid,
   });
 };
