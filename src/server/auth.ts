@@ -16,6 +16,7 @@ declare module "next-auth" {
       id: string;
       ssid: string;
       uuid: string;
+      token:string
       // ...other properties
       
     } & DefaultSession["user"];
