@@ -7,6 +7,7 @@ import axios, {
 } from "axios";
 import { BaseUrl } from "../core/constants/apiEndpoints";
 import { HttpRequestDto } from "../core/data/dto/httpRequestDto";
+import { getServerSession } from "next-auth";
 
 export class AxiosCustomClient {
   protected instance: AxiosInstance | undefined;
@@ -31,13 +32,15 @@ export class AxiosCustomClient {
       this.handleError
     );
     //ToDo:implement refresh token here
-    this.instance?.interceptors.request.use((config: any) => {
-      // const token = localStorage.getItem("capellaToken");
-      // if (token) {
-      //   config.headers = {
-      //     Authorization: `Bearer ${token}`,
-      //   };
-      // }
+    this.instance?.interceptors.request.use(async(config: any) =>  {
+      const userData=await getServerSession();
+
+      const token = userData?.user.token;
+      if (token) {
+        config.headers = {
+          Authorization: `Bearer ${token}`,
+        };
+      }
       return config;
     });
   }
