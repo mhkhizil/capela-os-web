@@ -1,3 +1,4 @@
+import Colors from "@/app/configs/theme/colors";
 import type { Config } from "tailwindcss";
 
 const config: Config = {
@@ -17,6 +18,7 @@ const config: Config = {
         "bg": {
           "unauthenticated": "#FFFFFF",
           "authenticated": "#1D2127",
+          "sidebar": "#1D2127",
         },
         "bg-theme-unauthenticated": "#FFFFFF",
         "bg-theme-authenticated": "#1D2127",
