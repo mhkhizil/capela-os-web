@@ -17,10 +17,10 @@ const ExchangeSecurityTable = ({
       <TableFrame
         columnDefinition={columnDef}
         tableData={tableData}
-        tableDataCellClassName="text-left py-4 text-[14px] font-[400]"
+        tableDataCellClassName=" py-4 text-[14px] px-[10px] font-[400] "
         tableElementClassName="w-full text-white text-left table-fixed  font-[400]"
         tableHeadClassName=" w-full  text-[14px] font-[400]  border-dotted border-b-[1px] py-[16px] "
-        tableRowClassName="text-left text-[14px] font-[400]"
+        tableRowClassName="text-left text-[14px] font-[400] hover:bg-white hover:text-[#212123]  rounded-[4px] "
       />
     </div>
   );

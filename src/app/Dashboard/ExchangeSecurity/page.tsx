@@ -11,14 +11,14 @@ const ExchangeSecurity = () => {
       <div className="flex w-full flex-col">
         <ExchangeSecurityTable isLoading={false} tableData={sampleTableData} />
       </div>
-      <div className="flex w-full mt-[64px]">
-        <CapellaButton className="w-[180px] h-[48px] bg-[#363E49] absolute right-[631px]">
+      <div className="flex w-full mt-[64px] justify-end">
+        <CapellaButton className="w-[180px] h-[48px] border-[2px] border-[#363E49] bg-transparent bg-[#363E49] mr-[20px] ">
           Cancel
         </CapellaButton>
-        <CapellaButton className="w-[180px] h-[48px] absolute right-[438px]">
+        <CapellaButton className="w-[180px] h-[48px] border-[2px]  border-[#363E49] bg-transparent bg-[#363E49]  mr-[180px]">
           Back
         </CapellaButton>
-        <CapellaButton className="w-[180px] h-[48px] absolute right-[51px]">
+        <CapellaButton className="w-[180px] h-[48px] border-[2px]  border-[#363E49] bg-transparent bg-[#363E49] mr-[48px]">
           Finish
         </CapellaButton>
       </div>
