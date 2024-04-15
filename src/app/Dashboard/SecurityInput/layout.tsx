@@ -2,8 +2,8 @@ import React from 'react'
 
 const layout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className=' w-full '>
-   <h1 className=' text-left'>SECURITY/EXCHANGE</h1>
+    <div className=' my-8 w-full '>
+   <h1 className='  px-4 text-left  text-[#FFFF]'>EXCHANGE/SECURITY</h1>
    {children}
 
     </div>

@@ -77,8 +77,9 @@ const AuthenticationPage = () => {
           </div>
         )}
         <input
-          type="text"
+          type={ssid ?`text`:"password"}
           className="  placeholder-c-white bg-transparent px-2 border border-[#CAC4D0] my-[16px] w-[300px] h-[48px] block  rounded-lg "
+         
           onChange={(e) => {
             ssid ? setSsidValue(e.target.value) : "";
             password?setPasswordValue(e.target.value):"";
@@ -125,6 +126,8 @@ const AuthenticationPage = () => {
               onClick={() => {
                 setSsid(true);
                 setPassword(false);
+                setPasswordValue('');
+                setSsidValue('');
               }}
             >
               Go back &nbsp;
