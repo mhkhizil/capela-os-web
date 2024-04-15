@@ -69,6 +69,7 @@ const AuthPage = () => {
             onClick={() => {
               stepHandler(2);
             }}
+            className="w-[300px] h-[48px]"
           >
             Next
           </CapellaButton>
@@ -104,7 +105,11 @@ const AuthPage = () => {
               required: "branch name is required",
             })}
           />
-          <CapellaButton onClick={onSubmit} type="button">
+          <CapellaButton
+            onClick={onSubmit}
+            type="button"
+            className="w-[300px] h-[48px]"
+          >
             Request
           </CapellaButton>
           <span className="text-[14px]">

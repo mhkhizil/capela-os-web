@@ -1,13 +1,9 @@
-"use client";
+import { redirect } from "next/navigation";
 
-import { useSession } from "next-auth/react";
 import React from "react";
 
 const Dashboard = () => {
-  const userData = useSession();
-  
-  console.log(userData?.data?.user);
-  return <div>This is Dashboard</div>;
+  redirect("/Dashboard/ExchangeSecurity");
 };
 
 export default Dashboard;

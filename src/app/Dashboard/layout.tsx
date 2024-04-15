@@ -7,7 +7,8 @@ const layout = ({ children }: { children: React.ReactNode }) => {
         <SideBar />
       </div>
 
-      <div className="flex w-full items-center justify-center min-h-screen">
+      <div className="flex flex-col w-full items-center overflow-x-auto bg-[#252930]">
+        <div className="flex w-full h-[64px] overflow-x-auto bg-bg-sidebar"></div>
         {children}
       </div>
     </div>
