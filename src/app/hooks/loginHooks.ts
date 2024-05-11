@@ -5,7 +5,7 @@ import { signIn } from "next-auth/react";
 import { redirect, useRouter } from "next/navigation";
 
 export const useLogIn = () => {
-  const router=useRouter()
+  const router = useRouter();
   return useMutation({
     mutationFn: async (loginProps: LoginProps) => {
       // const response = await fetch(`/api/auth/capalleaos/login`, {
@@ -36,8 +36,12 @@ export const useLogIn = () => {
       if (error) alert(error?.message);
     },
     onSuccess: (data) => {
-      alert("Login success:" + JSON.stringify(data));
-      router.push("/Dashboard")
+      // alert("Login success:" + JSON.stringify(data));
+
+      alert(data?.status);
+      if (data?.status == 401) {
+        alert("login fail, invalid credentials");
+      } else router.push("/Dashboard");
     },
     retry: false,
   });
