@@ -36,9 +36,7 @@ export const useLogIn = () => {
       if (error) alert(error?.message);
     },
     onSuccess: (data) => {
-      // alert("Login success:" + JSON.stringify(data));
-
-      alert(data?.status);
+      
       if (data?.status == 401) {
         alert("login fail, invalid credentials");
       } else router.push("/Dashboard");
