@@ -32,7 +32,7 @@ const TableFrame = ({
   });
 
   return (
-    <div className="flex w-full">
+    <div className="flex w-full overflow-x-auto">
       <table className={tableElementClassName}>
         <thead className={tableHeadClassName}>
           {table.getHeaderGroups().map((headerGroup) => (
