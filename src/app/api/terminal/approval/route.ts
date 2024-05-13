@@ -35,10 +35,10 @@ export const POST = async (request: NextRequest) => {
   const payLoad = await request.json();
   const approvalProps: TerminalApprovalProps = {
     device_uuid: getDeviceUUID(),
-    organisation_ssid: payLoad?.organisation_ssid,
+    organisation_ssid: payLoad?.organisation_ssid || "",
     branch_name: payLoad?.branch_name,
-    terminal_name: payLoad?.terminal_name,
-    terminal_role: payLoad?.terminal_role,
+    terminal_name: payLoad?.terminal_name || "",
+    terminal_role: payLoad?.terminal_role || "",
     requested_lat: "sample requested_lat",
     requested_lon: "sample requested_lon",
   };
