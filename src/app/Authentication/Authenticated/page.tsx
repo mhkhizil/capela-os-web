@@ -41,11 +41,13 @@ const AuthenticationPage = () => {
   // } else alert("terminal data:" + terminalDetails?.data);
 
   return (
-    <>
+    <div className=" h-[270px]">
       <div className=" flex-1 items-center justify-center">
         <p
           className={` ${ssid && "mb-[48px]"} ${
             OTP && "mb-[48px]"
+          }  ${
+            password && "mb-[6px]"
           } mt-[32px] text-center text-[14px]`}
         >
           {terminalDetails?.data?.branch?.branch_name || "---"} <br />{" "}
@@ -61,11 +63,11 @@ const AuthenticationPage = () => {
         )}
         {password && (
           <div className="  flex items-center justify-center">
-            <div className={`w-20 h-20 relative rounded-full  `}>
+            <div className={`w-16 h-16 relative rounded-full  `}>
               <Image
                 className={`  w-full h-full object-cover rounded-full`}
-                width={48}
-                height={48}
+                width={40}
+                height={40}
                 src={
                   ssidDetails?.data?.avatar
                     ? ssidDetails?.data?.avatar
@@ -78,7 +80,7 @@ const AuthenticationPage = () => {
         )}
         <input
           type={ssid ?`text`:"password"}
-          className="  placeholder-c-white bg-transparent px-2 border border-[#CAC4D0] my-[16px] w-[300px] h-[48px] block  rounded-lg "
+          className={`  placeholder-c-white bg-transparent px-2 border border-[#CAC4D0] ${!OTP ? 'mt-[8px] mb-[16px]':'my-[16px]'}   w-[300px] h-[48px] block  rounded-lg `}
          
           onChange={(e) => {
             ssid ? setSsidValue(e.target.value) : "";
@@ -120,7 +122,9 @@ const AuthenticationPage = () => {
           </CapellaButton>
         )}
 
-        {password && (
+     
+      </div>
+         {password && (
           <p className=" text-center text-[14px] pt-[16px]">
             <button
               onClick={() => {
@@ -135,8 +139,7 @@ const AuthenticationPage = () => {
             | <Link href={"#"}>&nbsp; Reset Password</Link>
           </p>
         )}
-      </div>
-    </>
+    </div>
   );
 };
 
