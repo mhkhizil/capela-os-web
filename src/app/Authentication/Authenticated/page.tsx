@@ -16,10 +16,11 @@ const AuthenticationPage = () => {
   const [password, setPassword] = useState<boolean>(false);
   const [passwordValue,setPasswordValue]=useState("");
   const [OTP, setOTP] = useState<boolean>(false);
+  const [fetchEnabled, setFetchEnabled] = useState<boolean>(false);
   // const [terminalDetails, setTerminalDetails] = useState<any>();
-  console.log(ssidValue);
+  // console.log(ssidValue);
 
-  const ssidDetails = useSsidDetails(ssidValue);
+  const ssidDetails = useSsidDetails(ssidValue, fetchEnabled);
   
   
   const ssidHandler =  () => {
@@ -28,6 +29,7 @@ const AuthenticationPage = () => {
       setSsid(false);
       setPassword(true);
       setOTP(false);
+      setFetchEnabled(true);
     }
   };
   const terminalDetails = useTerminalDetails();
@@ -85,7 +87,7 @@ const AuthenticationPage = () => {
           onChange={(e) => {
             ssid ? setSsidValue(e.target.value) : "";
             password?setPasswordValue(e.target.value):"";
-            console.log(passwordValue);
+            // console.log(passwordValue);
             
           }}
           value={ssid ? ssidValue : password?passwordValue:""}
@@ -132,6 +134,7 @@ const AuthenticationPage = () => {
                 setPassword(false);
                 setPasswordValue('');
                 setSsidValue('');
+                setFetchEnabled(false); // Disable the data fetch
               }}
             >
               Go back &nbsp;

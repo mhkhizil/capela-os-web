@@ -3,7 +3,7 @@ import { TerminalDetails } from "../core/data/dto/terminalDto";
 import { TransformJson } from "../util/jsonTransformer";
 import { SsidDetails } from "../core/data/dto/ssidDto";
 
-export const useSsidDetails = (ssid:String) => {
+export const useSsidDetails = (ssid:String, fetchEnabled:boolean) => {
   return useQuery({
     queryKey: ['ssid',ssid],
     queryFn: async ({queryKey}) => {
@@ -21,6 +21,6 @@ export const useSsidDetails = (ssid:String) => {
     },
     refetchOnWindowFocus: false,
     retry: false,
-    enabled: !!ssid,
+    enabled: fetchEnabled
   });
 };
