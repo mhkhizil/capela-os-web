@@ -57,7 +57,7 @@ const capellaCredentailProvider = CredentialsProvider({
           ssid: credentials?.ssid || "",
           token: response?.access_token || "",
         };
-        console.log("-------token in auth:"+response?.access_token)
+        // console.log("-------token in auth:"+response?.access_token)
         return user;
       }
     } catch (e) {
@@ -72,6 +72,7 @@ const capellaCredentailProvider = CredentialsProvider({
 });
 
 export const authOptions: NextAuthOptions = {
+  secret: process.env.NEXTAUTH_SECRET,
   providers: [capellaCredentailProvider],
   session: {
     strategy: "jwt",
