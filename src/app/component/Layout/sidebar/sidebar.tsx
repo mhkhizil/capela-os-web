@@ -90,7 +90,7 @@ const SideBar = () => {
           </Link>
         ))}
       </div>
-      <div className="flex flex-row items-center justify-center w-full gap-x-[14px] mr-[40px] mt-[300px] mb-[38px]">
+      <div className="flex hover:cursor-pointer flex-row items-center justify-center w-full gap-x-[14px] mr-[40px] mt-[300px] mb-[38px]">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="16"

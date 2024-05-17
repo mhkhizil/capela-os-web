@@ -1,11 +1,20 @@
+'use client'
+
 import { sampleTableData } from "@/app/constant/sample";
 import ExchangeSecurityTable from "./exchangeSecurityTable";
 import CapellaButton from "@/app/component/theme/Capella-Button";
 import Link from "next/link";
+import { useGetAllAssets } from "@/app/hooks/assetHooks";
+import { exchangeSecurity } from "@/app/core/data/dto/assetDto";
+
 
 const ExchangeSecurity = () => {
+    
+  const exchangeSecurityList= useGetAllAssets()
+  console.log(exchangeSecurityList.data) 
+  
   return (
-    <div className="flex w-full min-h-screen flex-col  pt-[48px] pl-[50px] pr-[50px]">
+    <div className="flex w-full min-h-screen flex-col py-[48px] pl-[50px] pr-[50px]">
       <div className="flex w-full items-start flex-row">
         <div className="flex w-full font-[400] text-[14px] text-[#FFFFFF] mb-[64px] items-center">
           EXCHANGE SECURITY
@@ -20,7 +29,7 @@ const ExchangeSecurity = () => {
       </div>
 
       <div className="flex w-full flex-col">
-        <ExchangeSecurityTable isLoading={false} tableData={sampleTableData} />
+        <ExchangeSecurityTable isLoading={exchangeSecurityList.isLoading} tableData={exchangeSecurityList.data} />
       </div>
       <div className="flex w-full mt-[64px] justify-end">
         <CapellaButton className="w-[180px] h-[48px] border-[2px] border-[#363E49] bg-transparent bg-[#363E49] mr-[20px] ">

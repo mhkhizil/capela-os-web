@@ -1,3 +1,4 @@
+import { BaseUrl } from "@/app/core/constants/apiEndpoints";
 import { LoginProps } from "@/app/core/data/dto/authDto";
 import { AuthService } from "@/app/core/services/authService";
 import { getDeviceUUID } from "@/app/util/getDeviceUUIdBasedOnSystem";
@@ -25,6 +26,14 @@ declare module "next-auth" {
   
 }
 
+const refreshToken=async(currentToken:string)=>{
+  try{
+    const response=await fetch(`${BaseUrl}`)
+  }catch(e){
+
+  }
+}
+
 const capellaCredentailProvider = CredentialsProvider({
   name: "Credentials",
   async authorize(credentials, req) {
@@ -48,6 +57,7 @@ const capellaCredentailProvider = CredentialsProvider({
           ssid: credentials?.ssid || "",
           token: response?.access_token || "",
         };
+        console.log("-------token in auth:"+response?.access_token)
         return user;
       }
     } catch (e) {
@@ -69,11 +79,12 @@ export const authOptions: NextAuthOptions = {
   callbacks: {
     async session({ session, user, token }: any) {
       session.user = token.user;
-
+      // console.log("session user data:" + JSON.stringify(session));
       return session;
     },
     async jwt({ token, user }) {
       user && (token.user = user);
+      // console.log("jwt user data:" + JSON.stringify(token.user));
       return token;
     },
   },
