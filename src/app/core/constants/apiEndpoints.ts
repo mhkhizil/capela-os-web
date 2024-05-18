@@ -14,5 +14,10 @@ export const SsidEndpoints = {
   
 };
 export const AuthEndpoint={
-  login:"v1/auth/capellaos/login"
+  login:"v1/auth/capellaos/login",
+  refreshToken:"v1/auth/refresh-token"
+}
+export const AssetEndpoint={
+  getAsset:"v1/assets",
+  createAsset:"v1/assets"
 }

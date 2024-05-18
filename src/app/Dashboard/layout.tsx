@@ -2,7 +2,7 @@ import SideBar from "../component/Layout/sidebar/sidebar";
 
 const layout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="flex flex-row w-full">
+    <div className="flex flex-row w-full bg-bg-sidebar">
       <div>
         <SideBar />
       </div>

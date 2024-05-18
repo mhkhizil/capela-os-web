@@ -22,10 +22,10 @@ export const POST = async (request: NextRequest) => {
   if (response instanceof AxiosError) {
     return NextResponse.json(
       {
-        data: { message: "Error occur" },
+        data: { message: response?.response?.statusText ? response?.response?.statusText: response?.response?.data }
       },
       {
-        status: 404,
+        status: response.response?.status,
       }
     );
   }

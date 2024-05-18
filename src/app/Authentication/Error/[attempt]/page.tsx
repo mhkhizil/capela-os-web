@@ -1,6 +1,8 @@
+'use client'
+
 import CapellaButton from "@/app/component/theme/Capella-Button";
 import Link from "next/link";
-import React from "react";
+import React, { useState } from "react";
 interface errorStates {
   accessDenied?: boolean;
   logInFailedAttempt1?: boolean;
@@ -9,7 +11,47 @@ interface errorStates {
   logInFailedAttempt4?: boolean;
 }
 
-const page = () =>
+type attemptType={
+  headerText:string;
+  btnLabel:string;
+  link:string;
+  linkText:string;
+}
+
+const attemptData:attemptType[]=[
+  {
+    headerText:"ACCESS DENIED",
+    btnLabel:"Understood",
+    link:"/",
+    linkText:"Request Access"
+  },
+  {
+    headerText:"LOGIN FAILED",
+    btnLabel:"Try Again",
+    link:"/",
+    linkText:"Reset Password"
+  },
+  {
+    headerText:"LOGIN FAILED",
+    btnLabel:"Try one more time",
+    link:"/",
+    linkText:"Reset Password"
+  },
+  {
+    headerText:"LOGIN FAILED",
+    btnLabel:"Understood",
+    link:"#",
+    linkText:" Appeal"
+  },
+  {
+    headerText:"LOGIN FAILED",
+    btnLabel:"Understood",
+    link:"#",
+    linkText:" Appeal"
+  },
+]
+
+const Page = ({ params }: { params: { attempt: string } }) =>
   // {
   //   accessDenied=false,
   //   logInFailedAttempt1=false,
@@ -23,7 +65,10 @@ const page = () =>
   //   logInFailedAttempt3: boolean;
   //   logInFailedAttempt4: boolean;
   // }
+
   {
+    const currentStep = params.attempt;
+    const [step, setStep] = useState<number>(parseInt(currentStep || "1"));
     const accessDenied = false;
     const logInFailedAttempt1 = false;
     const logInFailedAttempt2 = false;
@@ -86,4 +131,4 @@ const page = () =>
     );
   };
 
-export default page;
+export default Page;

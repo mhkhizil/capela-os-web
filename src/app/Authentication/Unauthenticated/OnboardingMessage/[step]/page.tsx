@@ -31,7 +31,7 @@ const OnboardingMessage = ({ params }: { params: { step: string } }) => {
             onClick={() => {
               closeApp();
             }}
-            className="mt-[80px]"
+            className="mt-[80px] w-[300px] h-[48px]"
           >
             Close
           </CapellaButton>
@@ -54,7 +54,7 @@ const OnboardingMessage = ({ params }: { params: { step: string } }) => {
             onClick={() => {
               closeApp();
             }}
-            className="mt-[80px]"
+            className="mt-[80px] w-[300px] h-[48px]"
           >
             Close
           </CapellaButton>

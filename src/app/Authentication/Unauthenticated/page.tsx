@@ -113,7 +113,7 @@ const AuthPage = () => {
             Request
           </CapellaButton>
           <span className="text-[14px]">
-            Once requested, the application shall be field for assessment.
+            Once requested, the application shall be filed for assessment.
           </span>
         </>
       )}
