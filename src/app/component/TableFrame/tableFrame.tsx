@@ -57,7 +57,16 @@ const TableFrame = ({
             table?.getRowModel()?.rows?.map((row) => (
               <tr key={row.id} className={tableRowClassName}>
                 {row?.getVisibleCells().map((cell) => (
-                  <td key={cell.id} className={tableDataCellClassName}>
+                  <td
+                    key={cell.id}
+                    className={clsx(`${tableDataCellClassName}`, {
+                      "rounded-bl-[4px] rounded-tl-[4px]":
+                        cell.id.includes("icon"),
+                      "rounded-br-[4px] rounded-tr-[4px]":
+                        cell.id.includes("status"),
+                    })}
+                  >
+                    <span>{cell.id.includes("icon")}</span>
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </td>
                 ))}
