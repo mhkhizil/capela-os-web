@@ -21,7 +21,7 @@ const ExchangeSecurity = () => {
         </div>
         <div className="flex w-full justify-end">
           <Link href={"/Dashboard/SecurityInput"}>
-            <CapellaButton className="w-[180px] h-[48px] border-[2px] border-[#363E49] bg-transparent bg-[#363E49] mr-[20px] ">
+            <CapellaButton className="w-[180px] h-[48px] text-[14px] border-[2px] border-[#363E49] bg-transparent bg-[#363E49] mr-[20px] ">
               Create New
             </CapellaButton>
           </Link>
@@ -32,13 +32,13 @@ const ExchangeSecurity = () => {
         <ExchangeSecurityTable isLoading={exchangeSecurityList.isLoading} tableData={exchangeSecurityList.data} />
       </div>
       <div className="flex w-full mt-[64px] justify-end">
-        <CapellaButton className="w-[180px] h-[48px] border-[2px] border-[#363E49] bg-transparent bg-[#363E49] mr-[20px] ">
+        <CapellaButton className="w-[180px] h-[48px] border-[2px] text-[14px] border-[#363E49] bg-transparent bg-[#363E49] mr-[20px] ">
           Cancel
         </CapellaButton>
-        <CapellaButton className="w-[180px] h-[48px] border-[2px]  border-[#363E49] bg-transparent bg-[#363E49]  mr-[180px]">
+        <CapellaButton className="w-[180px] h-[48px] border-[2px] text-[14px]  border-[#363E49] bg-transparent bg-[#363E49]  mr-[180px]">
           Back
         </CapellaButton>
-        <CapellaButton className="w-[180px] h-[48px] border-[2px]  border-[#363E49] bg-transparent bg-[#363E49] mr-[48px]">
+        <CapellaButton className="w-[180px] h-[48px] border-[2px] text-[14px]  border-[#363E49] bg-transparent bg-[#363E49] mr-[48px]">
           Finish
         </CapellaButton>
       </div>
