@@ -1,17 +1,24 @@
+"use client";
+
 import React from "react";
 import { sidebarRoute } from "./sidebarConfig";
 import clsx from "clsx";
 import CapellaButton from "../../theme/Capella-Button";
 import Image from "next/image";
 import Link from "next/link";
+import { useSideBar } from "@/app/context/sidebarContext";
 
 const SideBar = () => {
   const route = sidebarRoute;
+  const sideBar = useSideBar();
   return (
     <div
       className={clsx(
-        "flex flex-col min-h-screen bg-bg-sidebar w-[200px] items-center pt-[32px] ",
-        { "w-[100px]": !"sdf" }
+        "flex flex-col min-h-screen bg-bg-sidebar  items-center pt-[32px] transition-all duration-700 ease-in-out",
+        {
+          "w-[80px]": sideBar.isCollpase,
+          "w-[200px]": !sideBar.isCollpase,
+        }
       )}
     >
       <div className="flex flex-row items-center w-full h-full justify-center gap-x-[2px] ">
@@ -26,13 +33,18 @@ const SideBar = () => {
             }
           />
         </div>
-        <div className="flex items-center ">
-          <span className="flex w-full h-full items-end text-[18px]">
-            <span className="font-bold text-white">{"Grumman H..."}</span>
-          </span>
-        </div>
+        {!sideBar.isCollpase && (
+          <div className="flex items-center ">
+            <span className="flex w-full h-full items-end text-[18px]">
+              <span className="font-bold text-white">{"Grumman H..."}</span>
+            </span>
+          </div>
+        )}
       </div>
-      <CapellaButton className="w-[150px] bg-[#FE6226] text-[14px] h-[48px] mt-[16px] ">
+      <CapellaButton className={clsx(" bg-[#FE6226] text-[14px] h-[48px] mt-[16px] ",{
+        "w-[48px]":sideBar.isCollpase,
+        "w-[150px]":!sideBar.isCollpase
+      })}>
         <div className="flex w-full flex-row items-center justify-center gap-x-[14.5px]">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -48,21 +60,25 @@ const SideBar = () => {
               stroke-linejoin="round"
             />
           </svg>
-          <span className="text-[14px]">Exchange</span>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="14"
-            height="7"
-            viewBox="0 0 14 7"
-            fill="none"
-          >
-            <path
-              d="M12.8341 0.5L7.00081 6.33333L1.16748 0.5"
-              stroke="white"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
+          {!sideBar.isCollpase && (
+            <>
+              <span className="text-[14px]">Exchange</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="14"
+                height="7"
+                viewBox="0 0 14 7"
+                fill="none"
+              >
+                <path
+                  d="M12.8341 0.5L7.00081 6.33333L1.16748 0.5"
+                  stroke="white"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </>
+          )}
         </div>
       </CapellaButton>
       <div className="flex w-full flex-col items-center justify-center mt-[46px]  gap-y-[28px]">
@@ -76,27 +92,51 @@ const SideBar = () => {
             <div className="flex flex-col text-white w-full items-center  justify-center">
               <div
                 key={route?.id}
-                className="flex flex-row w-full items-center ml-[74px] text-[14px] justify-start gap-x-[14.5px]"
+                className={clsx("flex flex-row w-full items-center  text-[14px]  gap-x-[14.5px]",{
+                  "ml-[74px] justify-start":!sideBar.isCollpase,
+                  "ml-[0px] place-content-center":sideBar.isCollpase
+                })}
               >
                 {route?.icon}
-                {route?.label}
+                {!sideBar.isCollpase && route?.label}
               </div>
               {route?.underline && (
-                <div className="text-white flex w-full ml-[38px] mt-[16px]">
-                  ------------------------
-                </div>
+                <>
+                  {!sideBar.isCollpase && (
+                    <div className="text-white flex w-full ml-[38px] mt-[16px]">
+                      ------------------------
+                    </div>
+                  )}
+                  {sideBar.isCollpase && (
+                    <div className="text-white flex w-full ml-[38px] mt-[16px]">
+                      -------
+                    </div>
+                  )}
+                </>
               )}
             </div>
           </Link>
         ))}
       </div>
-      <div className="flex hover:cursor-pointer flex-row items-center justify-center w-full gap-x-[14px] mr-[40px] mt-[300px] mb-[38px]">
+      <div
+        onClick={() => sideBar.toggleCollapse(!sideBar.isCollpase)}
+        className={clsx("flex hover:cursor-pointer flex-row items-center justify-center w-full gap-x-[14px]  mt-[300px] mb-[38px]",
+          {
+            "mr-[40px]":!sideBar.isCollpase,
+            "mr-[0px]":sideBar.isCollpase
+          }
+        )}
+      >
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="16"
           height="14"
           viewBox="0 0 16 14"
           fill="none"
+          className={clsx("transition-all duration-700 ease-in-out", {
+            "rotate-180": sideBar.isCollpase,
+            "rotate-0": !sideBar.isCollpase,
+          })}
         >
           <path
             fill-rule="evenodd"
@@ -105,7 +145,9 @@ const SideBar = () => {
             fill="white"
           />
         </svg>
-        <span className="text-white text-[14px]">Collpase</span>
+        {!sideBar.isCollpase && (
+          <span className="text-white text-[14px]">Collpase</span>
+        )}
       </div>
     </div>
   );
