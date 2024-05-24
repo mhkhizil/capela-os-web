@@ -3,17 +3,68 @@
 @tailwind utilities;
 
 input:-webkit-autofill,
-  input:-webkit-autofill:hover,
-  input:-webkit-autofill:focus,
-  textarea:-webkit-autofill,
-  textarea:-webkit-autofill:hover,
-  textarea:-webkit-autofill:focus,
-  select:-webkit-autofill,
-  select:-webkit-autofill:hover,
-  select:-webkit-autofill:focus {
-    border: 1px solid rgb(202 196 208 / var(--tw-border-opacity));
-    -webkit-text-fill-color: #fff;
-    -webkit-box-shadow: 0 0 0px 1000px rgb(29 33 39 / var(--tw-bg-opacity)) inset;
-    transition: background-color 5000s ease-in-out 0s;
-    caret-color: #fff;
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  border: 1px solid rgb(202 196 208 / var(--tw-border-opacity));
+  -webkit-text-fill-color: #fff;
+  -webkit-box-shadow: 0 0 0px 1000px rgb(29 33 39 / var(--tw-bg-opacity)) inset;
+  transition: background-color 5000s ease-in-out 0s;
+  caret-color: #fff;
+}
+
+@layer utilities {
+  .custom-scrollbar {
+    &::-webkit-scrollbar {
+      width: 10px;
+      height: 21px;
+      background-color: #252930;
+      /* padding: 10px; */
+      border-radius: 8px;
+    }
+    &::-webkit-scrollbar-track {
+      border-radius: 8px;
+      background: #252930;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: #ffffff;
+      border-radius: 8px;
+      border: 3px solid #ffffff;
+    }
+    &::-webkit-scrollbar-thumb:hover {
+      background: #ffffff;
+      border-radius: 8px;
+      border: 3px solid #ffffff;
+    }
   }
+
+  .custom-scrollbar-sidebar {
+    &::-webkit-scrollbar {
+      width: 7px;
+      height: 21px;
+      background-color: #252930;
+      /* padding: 10px; */
+      border-radius: 8px;
+    }
+    &::-webkit-scrollbar-track {
+      border-radius: 8px;
+      background: #1D2127;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: #ffffff;
+      border-radius: 8px;
+      border: 3px solid #ffffff;
+      height: 48px;
+    }
+    &::-webkit-scrollbar-thumb:hover {
+      background: #ffffff;
+      border-radius: 8px;
+      border: 3px solid #ffffff;
+    }
+  }
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+
 import { sidebarRoute } from "./sidebarConfig";
 import clsx from "clsx";
 import CapellaButton from "../../theme/Capella-Button";
@@ -11,17 +11,18 @@ import { useSideBar } from "@/app/context/sidebarContext";
 const SideBar = () => {
   const route = sidebarRoute;
   const sideBar = useSideBar();
+ 
   return (
     <div
       className={clsx(
-        "flex flex-col min-h-screen bg-bg-sidebar  items-center pt-[32px] transition-all duration-700 ease-in-out",
+        "flex flex-col relative h-[100vh] bg-bg-sidebar  items-center pt-[32px] transition-all duration-700 ease-in-out",
         {
           "w-[80px]": sideBar.isCollpase,
           "w-[200px]": !sideBar.isCollpase,
         }
       )}
     >
-      <div className="flex flex-row items-center w-full h-full justify-center gap-x-[2px] ">
+      <div className="flex flex-row items-center w-full justify-center gap-x-[2px] ">
         <div className="">
           <Image
             alt="invalid image"
@@ -41,10 +42,12 @@ const SideBar = () => {
           </div>
         )}
       </div>
-      <CapellaButton className={clsx(" bg-[#FE6226] text-[14px] h-[48px] mt-[16px] ",{
-        "w-[48px]":sideBar.isCollpase,
-        "w-[150px]":!sideBar.isCollpase
-      })}>
+      <CapellaButton
+        className={clsx(" bg-[#FE6226] text-[14px] h-[48px] mt-[16px] transition-all duration-700 ease-in-out", {
+          "w-[48px]": sideBar.isCollpase,
+          "w-[150px]": !sideBar.isCollpase,
+        })}
+      >
         <div className="flex w-full flex-row items-center justify-center gap-x-[14.5px]">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -62,13 +65,14 @@ const SideBar = () => {
           </svg>
           {!sideBar.isCollpase && (
             <>
-              <span className="text-[14px]">Exchange</span>
+              <span className="text-[14px] transition-all duration-700 ease-in-out">Exchange</span>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="14"
                 height="7"
                 viewBox="0 0 14 7"
                 fill="none"
+                className="transition-all duration-700 ease-in-out"
               >
                 <path
                   d="M12.8341 0.5L7.00081 6.33333L1.16748 0.5"
@@ -81,35 +85,42 @@ const SideBar = () => {
           )}
         </div>
       </CapellaButton>
-      <div className="flex w-full flex-col items-center justify-center mt-[46px]  gap-y-[28px]">
+      <div className="flex w-full  flex-col min-h-[0px] h-3/5  overflow-y-auto custom-scrollbar-sidebar items-center justify-center mt-[16px]  gap-y-[16px] px-[16px]">
         {sidebarRoute.map((route) => (
           <Link
-            className="flex w-full"
+            className="flex w-full flex-1"
             href={route.path == "" ? "#" : route.path}
             passHref
             key={route.id}
           >
-            <div className="flex flex-col text-white w-full items-center  justify-center">
+            <div className="flex flex-col text-white w-full items-center justify-center">
               <div
                 key={route?.id}
-                className={clsx("flex flex-row w-full items-center  text-[14px]  gap-x-[14.5px]",{
-                  "ml-[74px] justify-start":!sideBar.isCollpase,
-                  "ml-[0px] place-content-center":sideBar.isCollpase
-                })}
+                className={clsx(
+                  "flex flex-row w-full items-center text-[14px] p-[11px] gap-x-[14.5px] hover:bg-[#252930] rounded-[8px]",
+                  {
+                    " ": !sideBar.isCollpase,
+                    "ml-[0px] place-content-center": sideBar.isCollpase,
+                  }
+                )}
               >
-                {route?.icon}
-                {!sideBar.isCollpase && route?.label}
+                <div>{route?.icon}</div>
+                {!sideBar.isCollpase && (
+                  <>
+                    <div>{route?.label}</div>
+                  </>
+                )}
               </div>
               {route?.underline && (
                 <>
                   {!sideBar.isCollpase && (
-                    <div className="text-white flex w-full ml-[38px] mt-[16px]">
+                    <div className="text-white flex w-full  mt-[16px]">
                       ------------------------
                     </div>
                   )}
                   {sideBar.isCollpase && (
-                    <div className="text-white flex w-full ml-[38px] mt-[16px]">
-                      -------
+                    <div className="text-white flex w-full  mt-[16px] cursor-none">
+                      ------
                     </div>
                   )}
                 </>
@@ -120,34 +131,37 @@ const SideBar = () => {
       </div>
       <div
         onClick={() => sideBar.toggleCollapse(!sideBar.isCollpase)}
-        className={clsx("flex hover:cursor-pointer flex-row items-center justify-center w-full gap-x-[14px]  mt-[300px] mb-[38px]",
+        className={clsx(
+          "flex absolute bottom-[3px]  hover:cursor-pointer items-center justify-center w-full  mb-[38px] px-[16px]",
           {
-            "mr-[40px]":!sideBar.isCollpase,
-            "mr-[0px]":sideBar.isCollpase
+            "": !sideBar.isCollpase,
+            "": sideBar.isCollpase,
           }
         )}
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="14"
-          viewBox="0 0 16 14"
-          fill="none"
-          className={clsx("transition-all duration-700 ease-in-out", {
-            "rotate-180": sideBar.isCollpase,
-            "rotate-0": !sideBar.isCollpase,
-          })}
-        >
-          <path
-            fill-rule="evenodd"
-            clip-rule="evenodd"
-            d="M1.00049 0.000488281C1.26571 0.000488281 1.52006 0.105845 1.70759 0.293381C1.89513 0.480918 2.00049 0.735272 2.00049 1.00049L2.00049 13.0005C2.00049 13.2657 1.89513 13.5201 1.70759 13.7076C1.52006 13.8951 1.26571 14.0005 1.00049 14.0005C0.735272 14.0005 0.480917 13.8951 0.293381 13.7076C0.105844 13.5201 0.000488281 13.2657 0.000488281 13.0005L0.000488281 1.00049C0.000488281 0.735272 0.105844 0.480918 0.293381 0.293381C0.480917 0.105845 0.735272 0.000488281 1.00049 0.000488281ZM8.70749 3.29349C8.89496 3.48102 9.00027 3.73532 9.00027 4.00049C9.00027 4.26565 8.89496 4.51996 8.70749 4.70749L7.41449 6.00049L15.0005 6.00049C15.2657 6.00049 15.5201 6.10585 15.7076 6.29338C15.8951 6.48092 16.0005 6.73527 16.0005 7.00049C16.0005 7.2657 15.8951 7.52006 15.7076 7.70759C15.5201 7.89513 15.2657 8.00049 15.0005 8.00049L7.41449 8.00049L8.70749 9.29349C8.803 9.38574 8.87918 9.49608 8.93159 9.61808C8.984 9.74009 9.01158 9.87131 9.01274 10.0041C9.01389 10.1369 8.98859 10.2685 8.93831 10.3914C8.88803 10.5143 8.81378 10.626 8.71988 10.7199C8.62599 10.8138 8.51434 10.888 8.39144 10.9383C8.26855 10.9886 8.13687 11.0139 8.00409 11.0127C7.87131 11.0116 7.74009 10.984 7.61808 10.9316C7.49608 10.8792 7.38573 10.803 7.29349 10.7075L4.29349 7.70749C4.10602 7.51996 4.0007 7.26565 4.0007 7.00049C4.0007 6.73532 4.10602 6.48102 4.29349 6.29349L7.29349 3.29349C7.48102 3.10602 7.73532 3.0007 8.00049 3.0007C8.26565 3.0007 8.51996 3.10602 8.70749 3.29349Z"
-            fill="white"
-          />
-        </svg>
-        {!sideBar.isCollpase && (
-          <span className="text-white text-[14px]">Collpase</span>
-        )}
+        <div className="flex w-full items-center justify-start p-[11px] gap-x-[10.4px] hover:bg-[#252930] rounded-[8px]">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="14"
+            viewBox="0 0 16 14"
+            fill="none"
+            className={clsx("transition-all duration-700 ease-in-out", {
+              "rotate-180": sideBar.isCollpase,
+              "rotate-0": !sideBar.isCollpase,
+            })}
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M1.00049 0.000488281C1.26571 0.000488281 1.52006 0.105845 1.70759 0.293381C1.89513 0.480918 2.00049 0.735272 2.00049 1.00049L2.00049 13.0005C2.00049 13.2657 1.89513 13.5201 1.70759 13.7076C1.52006 13.8951 1.26571 14.0005 1.00049 14.0005C0.735272 14.0005 0.480917 13.8951 0.293381 13.7076C0.105844 13.5201 0.000488281 13.2657 0.000488281 13.0005L0.000488281 1.00049C0.000488281 0.735272 0.105844 0.480918 0.293381 0.293381C0.480917 0.105845 0.735272 0.000488281 1.00049 0.000488281ZM8.70749 3.29349C8.89496 3.48102 9.00027 3.73532 9.00027 4.00049C9.00027 4.26565 8.89496 4.51996 8.70749 4.70749L7.41449 6.00049L15.0005 6.00049C15.2657 6.00049 15.5201 6.10585 15.7076 6.29338C15.8951 6.48092 16.0005 6.73527 16.0005 7.00049C16.0005 7.2657 15.8951 7.52006 15.7076 7.70759C15.5201 7.89513 15.2657 8.00049 15.0005 8.00049L7.41449 8.00049L8.70749 9.29349C8.803 9.38574 8.87918 9.49608 8.93159 9.61808C8.984 9.74009 9.01158 9.87131 9.01274 10.0041C9.01389 10.1369 8.98859 10.2685 8.93831 10.3914C8.88803 10.5143 8.81378 10.626 8.71988 10.7199C8.62599 10.8138 8.51434 10.888 8.39144 10.9383C8.26855 10.9886 8.13687 11.0139 8.00409 11.0127C7.87131 11.0116 7.74009 10.984 7.61808 10.9316C7.49608 10.8792 7.38573 10.803 7.29349 10.7075L4.29349 7.70749C4.10602 7.51996 4.0007 7.26565 4.0007 7.00049C4.0007 6.73532 4.10602 6.48102 4.29349 6.29349L7.29349 3.29349C7.48102 3.10602 7.73532 3.0007 8.00049 3.0007C8.26565 3.0007 8.51996 3.10602 8.70749 3.29349Z"
+              fill="white"
+            />
+          </svg>
+          {!sideBar.isCollpase && (
+            <span className="text-white text-[14px]">Collpase</span>
+          )}
+        </div>
       </div>
     </div>
   );

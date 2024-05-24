@@ -1,6 +1,5 @@
 "use client";
 
-
 import ExchangeSecurityTable from "./exchangeSecurityTable";
 import CapellaButton from "@/app/component/theme/Capella-Button";
 import Link from "next/link";
@@ -12,7 +11,7 @@ const ExchangeSecurity = () => {
   console.log(exchangeSecurityList.data);
 
   return (
-    <div className="flex w-full min-h-screen flex-col py-[48px] pl-[50px] pr-[50px]">
+    <div className="flex w-full  flex-col py-[48px] pl-[50px] pr-[50px]">
       <div className="flex w-full items-start flex-row">
         <div className="flex w-full font-[400] text-[14px] text-[#FFFFFF] mb-[64px] items-center">
           EXCHANGE SECURITY

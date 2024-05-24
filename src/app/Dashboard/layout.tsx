@@ -11,7 +11,7 @@ const layout = ({ children }: { children: React.ReactNode }) => {
 
         <div className="flex flex-col w-full items-center overflow-x-auto bg-[#252930]">
           <div className="flex w-full h-[64px] overflow-x-auto bg-bg-sidebar"></div>
-          {children}
+          <div className="flex w-full h-[calc(100vh-64px)] overflow-y-auto custom-scrollbar">{children}</div>
         </div>
       </SideBarProvider>
     </div>
