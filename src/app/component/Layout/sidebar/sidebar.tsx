@@ -56,8 +56,8 @@ const SideBar = () => {
             <path
               d="M3.83333 11.3325V1.33252M3.83333 1.33252L0.5 4.66585M3.83333 1.33252L7.16667 4.66585M12.1667 4.66585V14.6659M12.1667 14.6659L15.5 11.3325M12.1667 14.6659L8.83333 11.3325"
               stroke="white"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
           </svg>
           {!sideBar.isCollpase && (
@@ -73,8 +73,8 @@ const SideBar = () => {
                 <path
                   d="M12.8341 0.5L7.00081 6.33333L1.16748 0.5"
                   stroke="white"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 />
               </svg>
             </>
