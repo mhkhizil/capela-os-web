@@ -15,7 +15,7 @@ const SideBar = () => {
   return (
     <div
       className={clsx(
-        "flex flex-col relative h-[100vh] bg-bg-sidebar  items-center pt-[32px] transition-all duration-700 ease-in-out",
+        "flex flex-col relative h-screen bg-bg-sidebar items-center pt-[32px] transition-all duration-700 ease-in-out",
         {
           "w-[80px]": sideBar.isCollpase,
           "w-[200px]": !sideBar.isCollpase,
@@ -42,6 +42,7 @@ const SideBar = () => {
           </div>
         )}
       </div>
+      <div className="flex w-full justify-center">
       <CapellaButton
         className={clsx(" bg-[#FE6226] text-[14px] h-[48px] mt-[16px] transition-all duration-700 ease-in-out", {
           "w-[48px]": sideBar.isCollpase,
@@ -85,15 +86,16 @@ const SideBar = () => {
           )}
         </div>
       </CapellaButton>
-      <div className="flex w-full  flex-col min-h-[0px] h-3/5  overflow-y-auto custom-scrollbar-sidebar items-center justify-center mt-[16px]  gap-y-[16px] px-[16px]">
+      </div>
+      <div className=" w-full flex-grow h-[200vh] flex-col overflow-x-hidden mt-10 hover:overflow-y-auto overflow-y-hidden custom-scrollbar-sidebar items-center justify-center gap-y-[16px] px-[16px]">
         {sidebarRoute.map((route) => (
           <Link
-            className="flex w-full flex-1"
+            className="w-full flex-grow-0 mt-[16px]"
             href={route.path == "" ? "#" : route.path}
             passHref
             key={route.id}
           >
-            <div className="flex flex-col text-white w-full items-center justify-center">
+            <div className="flex-grow-0 flex-col text-white w-full items-center justify-center">
               <div
                 key={route?.id}
                 className={clsx(
@@ -107,19 +109,28 @@ const SideBar = () => {
                 <div>{route?.icon}</div>
                 {!sideBar.isCollpase && (
                   <>
-                    <div>{route?.label}</div>
+                    <div className={clsx("transition-opacity duration-[800ms]",{
+                      "opacity-100":!sideBar.isCollpase,
+                      "opacity-0":sideBar.isCollpase,
+                    })}>{route?.label}</div>
                   </>
                 )}
               </div>
               {route?.underline && (
                 <>
                   {!sideBar.isCollpase && (
-                    <div className="text-white flex w-full  mt-[16px]">
+                    <div className={clsx("text-white flex w-full transition-all duration-1000 ",{
+                      "opacity-100":!sideBar.isCollpase,
+                      "opacity-0":sideBar.isCollpase,
+                    })}>
                       ------------------------
                     </div>
                   )}
                   {sideBar.isCollpase && (
-                    <div className="text-white flex w-full  mt-[16px] cursor-none">
+                    <div className={clsx("text-white flex w-full transition-all duration-1000 cursor-none",{
+                      "opacity-100":sideBar.isCollpase,
+                      "opacity-0":!sideBar.isCollpase,
+                    })}>
                       ------
                     </div>
                   )}
@@ -132,7 +143,7 @@ const SideBar = () => {
       <div
         onClick={() => sideBar.toggleCollapse(!sideBar.isCollpase)}
         className={clsx(
-          "flex absolute bottom-[3px]  hover:cursor-pointer items-center justify-center w-full  mb-[38px] px-[16px]",
+          "flex-shrink-0 mt-[70px]  hover:cursor-pointer items-center justify-center w-full  mb-[38px] px-[16px]",
           {
             "": !sideBar.isCollpase,
             "": sideBar.isCollpase,
@@ -159,7 +170,10 @@ const SideBar = () => {
             />
           </svg>
           {!sideBar.isCollpase && (
-            <span className="text-white text-[14px]">Collpase</span>
+            <span className={clsx("text-white text-[14px] transition-all duration-1000",{
+              "":!sideBar.isCollpase,
+              "":sideBar.isCollpase,
+            })}>Collpase</span>
           )}
         </div>
       </div>

@@ -33,7 +33,7 @@ const TableFrame = ({
   });
 
   return (
-    <div className="flex w-full overflow-x-auto">
+    <div className="flex w-full overflow-x-auto custom-scrollbar">
       <table className={tableElementClassName}>
         <thead className={tableHeadClassName}>
           {table.getHeaderGroups().map((headerGroup) => (

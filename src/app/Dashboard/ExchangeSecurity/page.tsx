@@ -11,7 +11,7 @@ const ExchangeSecurity = () => {
   console.log(exchangeSecurityList.data);
 
   return (
-    <div className="flex w-full  flex-col py-[48px] pl-[50px] pr-[50px]">
+    <div className="flex w-full  flex-col pt-[40px] pl-[50px] pb-[24px] pr-[50px] h-[calc(100vh-64px)] overflow-y-auto custom-scrollbar">
       <div className="flex w-full items-start flex-row">
         <div className="flex w-full font-[400] text-[14px] text-[#FFFFFF] mb-[64px] items-center">
           EXCHANGE SECURITY
@@ -25,7 +25,7 @@ const ExchangeSecurity = () => {
         </div>
       </div>
 
-      <div className="flex w-full flex-col">
+      <div className="flex w-full flex-col ">
         <ExchangeSecurityTable
           isLoading={exchangeSecurityList.isLoading}
           tableData={exchangeSecurityList.data}
