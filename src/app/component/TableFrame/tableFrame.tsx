@@ -7,6 +7,7 @@ import {
   useReactTable,
 } from "@tanstack/react-table";
 import clsx from "clsx";
+import Link from "next/link";
 
 const TableFrame = ({
   tableData,
@@ -66,8 +67,16 @@ const TableFrame = ({
                         cell.id.includes("status"),
                     })}
                   >
-                    <span>{cell.id.includes("icon")}</span>
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    <Link
+                      key={row.id}
+                      href={`/Dashboard/SecurityInput`}
+                      className="flex w-full flex-col"
+                    >
+                      {flexRender(
+                        cell.column.columnDef.cell,
+                        cell.getContext()
+                      )}
+                    </Link>
                   </td>
                 ))}
               </tr>
