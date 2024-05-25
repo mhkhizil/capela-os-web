@@ -5,6 +5,7 @@ export interface RouteConfig {
   path: string;
   icon?: React.ReactNode;
   underline?: boolean;
+  subMenu?: RouteConfig[];
 }
 
 export const sidebarRoute: Array<RouteConfig> = [
@@ -121,7 +122,7 @@ export const sidebarRoute: Array<RouteConfig> = [
   {
     id: "exchange",
     label: "Exchange",
-    path: "/Dashboard/ExchangeSecurity",
+    path: "",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -139,6 +140,52 @@ export const sidebarRoute: Array<RouteConfig> = [
       </svg>
     ),
     underline: false,
+    subMenu: [
+      {
+        id: "exchangeSecurity",
+        label: "Exchange Security",
+        path: "/Dashboard/ExchangeSecurity",
+        icon: (
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+          >
+            <path
+              d="M3.83333 11.3325V1.33252M3.83333 1.33252L0.5 4.66585M3.83333 1.33252L7.16667 4.66585M12.1667 4.66585V14.6659M12.1667 14.6659L15.5 11.3325M12.1667 14.6659L8.83333 11.3325"
+              stroke="white"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        ),
+        underline: false,
+      },
+      {
+        id: "exchangePair",
+        label: "Exchange Pair",
+        path: "",
+        icon: (
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+          >
+            <path
+              d="M3.83333 11.3325V1.33252M3.83333 1.33252L0.5 4.66585M3.83333 1.33252L7.16667 4.66585M12.1667 4.66585V14.6659M12.1667 14.6659L15.5 11.3325M12.1667 14.6659L8.83333 11.3325"
+              stroke="white"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        ),
+        underline: false,
+      },
+    ],
   },
   {
     id: "account",
@@ -161,6 +208,7 @@ export const sidebarRoute: Array<RouteConfig> = [
       </svg>
     ),
     underline: false,
+    
   },
   {
     id: "payment",
