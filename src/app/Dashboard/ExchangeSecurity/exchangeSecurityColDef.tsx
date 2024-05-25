@@ -1,30 +1,31 @@
 import { createColumnHelper } from "@tanstack/react-table";
+import Image from "next/image";
 
 const columnHelper = createColumnHelper<any>();
 export const exchangeSecurityColumnDef = [
-  columnHelper.accessor("logo", {
-    cell: (info) => <span className="text-[14px] font-[400]">{"Logo"}</span>,
+  columnHelper.accessor("icon", {
+    cell: (info) => (<div> <Image className="w-[30px] h-[30px] object-cover rounded-full" src={info.getValue() ? info.getValue():""} alt="" width={20} height={20}/> </div>),
     header: () => <span className="text-[14px] font-[400]">Logo</span>,
   }),
-  columnHelper.accessor("code", {
+  columnHelper.accessor("asset_code", {
     cell: (info) => (
       <span className="text-[14px] font-[400]">{info.getValue()}</span>
     ),
     header: () => <span className="text-[14px] font-[400]">Code</span>,
   }),
-  columnHelper.accessor("name", {
+  columnHelper.accessor("asset_name", {
     cell: (info) => (
       <span className="text-[14px] font-[400]">{info.getValue()}</span>
     ),
     header: () => <span className="text-[14px] font-[400]">Name</span>,
   }),
-  columnHelper.accessor("fsid", {
+  columnHelper.accessor("asset_number", {
     cell: (info) => (
       <span className="text-[14px] font-[400]">{info.getValue()}</span>
     ),
     header: () => <span className="text-[14px] font-[400]">FSID</span>,
   }),
-  columnHelper.accessor("accountCode", {
+  columnHelper.accessor("bureau_account_id", {
     cell: (info) => (
       <span className="text-[14px] font-[400]">{info.getValue()}</span>
     ),
@@ -36,13 +37,13 @@ export const exchangeSecurityColumnDef = [
     ),
     header: () => <span className="text-[14px] font-[400]">Unit</span>,
   }),
-  columnHelper.accessor("subunit", {
+  columnHelper.accessor("sub_division", {
     cell: (info) => (
       <span className="text-[14px] font-[400]">{info.getValue()}</span>
     ),
     header: () => <span className="text-[14px] font-[400]">Subunit</span>,
   }),
-  columnHelper.accessor("acom", {
+  columnHelper.accessor("currency", {
     cell: (info) => (
       <span className="text-[14px] font-[400]">{info.getValue()}</span>
     ),

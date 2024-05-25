@@ -53,6 +53,12 @@ const nextConfig = {
       },
       {
         protocol: "https",
+        hostname: "gx-system-production.s3.ap-southeast-1.amazonaws.com",
+        port: "",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
         hostname: "img.icons8.com",
         port: "",
       },

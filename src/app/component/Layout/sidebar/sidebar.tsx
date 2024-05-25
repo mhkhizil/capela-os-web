@@ -32,7 +32,7 @@ const SideBar = () => {
           </span>
         </div>
       </div>
-      <CapellaButton className="w-[150px] bg-[#FE6226] h-[48px] mt-[16px] ">
+      <CapellaButton className="w-[150px] bg-[#FE6226] text-[14px] h-[48px] mt-[16px] ">
         <div className="flex w-full flex-row items-center justify-center gap-x-[14.5px]">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -48,7 +48,7 @@ const SideBar = () => {
               stroke-linejoin="round"
             />
           </svg>
-          <span>Exchange</span>
+          <span className="text-[14px]">Exchange</span>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="14"
@@ -76,7 +76,7 @@ const SideBar = () => {
             <div className="flex flex-col text-white w-full items-center  justify-center">
               <div
                 key={route?.id}
-                className="flex flex-row w-full items-center ml-[74px] justify-start gap-x-[14.5px]"
+                className="flex flex-row w-full items-center ml-[74px] text-[14px] justify-start gap-x-[14.5px]"
               >
                 {route?.icon}
                 {route?.label}
@@ -90,7 +90,7 @@ const SideBar = () => {
           </Link>
         ))}
       </div>
-      <div className="flex flex-row items-center justify-center w-full gap-x-[14px] mr-[40px] mt-[300px] mb-[38px]">
+      <div className="flex hover:cursor-pointer flex-row items-center justify-center w-full gap-x-[14px] mr-[40px] mt-[300px] mb-[38px]">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="16"
@@ -105,7 +105,7 @@ const SideBar = () => {
             fill="white"
           />
         </svg>
-        <span className="text-white">Collpase</span>
+        <span className="text-white text-[14px]">Collpase</span>
       </div>
     </div>
   );

@@ -5,7 +5,7 @@ import { TerminalApprovalProps } from "@/app/core/data/dto/terminalDto";
 
 import { useRouter } from "next/navigation";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
 const AuthPage = () => {
@@ -15,6 +15,10 @@ const AuthPage = () => {
     setStep(currentStep);
   };
 
+  const organizationSsidRef = useRef<HTMLInputElement>(null);
+  const branchNameRef = useRef<HTMLInputElement>(null);
+  const terminalNameRef = useRef<HTMLInputElement>(null);
+  const terminalRoleRef = useRef<HTMLInputElement>(null);
   const {
     register,
     handleSubmit,
@@ -35,7 +39,7 @@ const AuthPage = () => {
       alert("Request Fail");
     }
   });
-
+  
   return (
     <div className="flex w-full items-center flex-col justify-center gap-y-[16px] mt-[32px]">
       {step == 1 && (
@@ -51,11 +55,18 @@ const AuthPage = () => {
           </div>
 
           <input
+          
             className="w-[300px] h-[48px] rounded-[6px] border-[1px] border-[#363E49] px-[10px]"
             placeholder="Organization SSID"
             {...register("organisation_ssid", {
               required: "branch name is required",
             })}
+            ref={organizationSsidRef}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" ) {
+                branchNameRef.current?.focus();
+              }
+            }}
           />
           <input
             className="w-[300px] h-[48px] rounded-[6px] border-[1px] border-[#363E49] px-[10px]"
@@ -63,11 +74,22 @@ const AuthPage = () => {
             {...register("branch_name", {
               required: "branch name is required",
             })}
+            ref={branchNameRef}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+             
+                stepHandler(2);
+              
+                
+            
+              }
+            }}
           />
           <CapellaButton
             type="button"
             onClick={() => {
               stepHandler(2);
+             
             }}
             className="w-[300px] h-[48px]"
           >
@@ -97,6 +119,12 @@ const AuthPage = () => {
             {...register("terminal_name", {
               required: "branch name is required",
             })}
+            ref={terminalNameRef}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" ) {
+                terminalRoleRef.current?.focus();
+              }
+            }}
           />
           <input
             className="w-[300px] h-[48px] rounded-[6px] border-[1px] border-[#363E49] px-[10px]"
@@ -104,6 +132,13 @@ const AuthPage = () => {
             {...register("terminal_role", {
               required: "branch name is required",
             })}
+            ref={terminalRoleRef}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                onSubmit();
+               
+              }
+            }}
           />
           <CapellaButton
             onClick={onSubmit}
@@ -113,7 +148,7 @@ const AuthPage = () => {
             Request
           </CapellaButton>
           <span className="text-[14px]">
-            Once requested, the application shall be field for assessment.
+            Once requested, the application shall be filed for assessment.
           </span>
         </>
       )}

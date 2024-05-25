@@ -1,6 +1,21 @@
-import React from "react";
+"use client";
+import React, { ChangeEvent, useState } from "react";
 
 const SecurityInput = () => {
+  const [securityInputData,setSecurityInputData]=useState({
+
+  })
+  const handleInputChange = (
+    e: ChangeEvent<HTMLInputElement>
+  ) => {
+    const { name, value } = e.target;
+    
+      setSecurityInputData({
+        ...securityInputData,
+        [name]: value,
+      });
+    
+  };
   return (
     <div className=" w-full flex  items-center justify-center">
       <div className=" w-[50%]"></div>
