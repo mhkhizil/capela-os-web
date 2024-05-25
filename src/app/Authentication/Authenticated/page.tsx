@@ -35,6 +35,27 @@ const AuthenticationPage = () => {
       setHomePage(false);
     }
   };
+  const authenticateHandler = () => {
+    login.mutate({
+      device_uuid: "",
+      ssid: ssidValue,
+      password: passwordValue,
+    });
+    setHomePage(true);
+    setSsid(false);
+    setPassword(false);
+    setOTP(false);
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === 'Enter') {
+      if (ssid) {
+        ssidHandler();
+      } else if (password) {
+        authenticateHandler();
+      }
+    }
+  };
   const terminalDetails = useTerminalDetails();
 
   const login = useLogIn();
@@ -98,7 +119,7 @@ const AuthenticationPage = () => {
         {!homePage && (
           <input
             type={ssid ? `text` : "password"}
-            className={`  placeholder-c-white bg-transparent px-2 border border-[#CAC4D0] ${
+            className={`  placeholder-c-white bg-transparent px-2 border border-[#CAC4D0]  ${
               !OTP ? "mt-[8px] mb-[16px]" : "my-[16px]"
             }   w-[300px] h-[48px] block  rounded-lg `}
             onChange={(e) => {
@@ -106,6 +127,7 @@ const AuthenticationPage = () => {
               password ? setPasswordValue(e.target.value) : "";
               // console.log(passwordValue);
             }}
+            onKeyDown={handleKeyDown}
             value={ssid ? ssidValue : password ? passwordValue : ""}
             placeholder={`${
               ssid ? "SSID #" : password ? "Password" : OTP ? "OTP" : ""
@@ -128,17 +150,7 @@ const AuthenticationPage = () => {
         )}
         {password && (
           <CapellaButton
-            onClick={() => {
-              login.mutate({
-                device_uuid: "",
-                ssid: ssidValue,
-                password: passwordValue,
-              });
-              setHomePage(true);
-              setSsid(false);
-              setPassword(false);
-              setOTP(false);
-            }}
+          onClick={authenticateHandler}
             className=" hover:opacity-80 cursor-pointer rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]"
           >
             Authenticate
