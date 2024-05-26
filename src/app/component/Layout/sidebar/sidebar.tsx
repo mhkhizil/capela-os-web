@@ -167,17 +167,22 @@ const SideBar = () => {
                     }
                   )}
                 >
-                  <ul className="flex  place-content-center flex-col gap-y-2 w-full ">
+                  <ul className="flex  place-content-center flex-col gap-y-2 w-full animate-dropdown">
                     {route?.route.subMenu?.map((sm) => (
                       <li
-                        className="hover:bg-[#252930] rounded-[8px] p-[11px]  items-center"
+                        className="hover:bg-[#252930] rounded-[8px] p-[11px]  items-center "
                         key={sm.id}
                       >
                         <Link
                           href={sm.path === "" ? "#" : sm.path}
                           className=""
                         >
-                          <span className="line-clamp-1 list-disc">{sm.label}</span>
+                          <div className="flex w-full items-center gap-x-2 ml-[13px] ">
+                            {!sideBar.isCollpase && <div className="h-[10px] flex-shrink-0 w-[10px] rounded-full bg-white"></div>}
+                            <span className="line-clamp-1 list-disc">
+                              {sm.label}
+                            </span>
+                          </div>
                         </Link>
                       </li>
                     ))}
