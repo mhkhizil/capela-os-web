@@ -24,6 +24,7 @@ const AuthPage = () => {
     handleSubmit,
     watch,
     formState: { errors, isSubmitting, isValid },
+    setFocus
   } = useForm<TerminalApprovalProps>();
 
   const onSubmit = handleSubmit(async (credentials) => {
@@ -42,7 +43,9 @@ const AuthPage = () => {
   });
   const organizationSsidValue = watch("organisation_ssid");
   return (
-    <div className="flex w-full items-center flex-col justify-center gap-y-[16px] mt-[32px]">
+    <form 
+    onSubmit={onSubmit}
+    className="flex w-full items-center flex-col justify-center gap-y-[16px] mt-[32px]">
       {step == 1 && (
         <>
           <div className="flex flex-col items-center text-[14px] font-normal">
@@ -62,11 +65,11 @@ const AuthPage = () => {
             {...register("organisation_ssid", {
               required: "branch name is required",
             })}
-            ref={organizationSsidRef}
+            // ref={organizationSsidRef}
             onKeyDown={(event) => {
               if (event.key === "Enter" ) {
-                event.preventDefault(); // Prevent default form submission
-                branchNameRef.current?.focus();
+                // branchNameRef.current?.focus();
+                setFocus('branch_name')
               }
             }}
           />
@@ -76,11 +79,13 @@ const AuthPage = () => {
             {...register("branch_name", {
               required: "branch name is required",
             })}
-            ref={branchNameRef}
+            // ref={branchNameRef}
             onKeyDown={(event) => {
               if (event.key === "Enter" ) {
-                event.preventDefault(); // Prevent default form submission
+                event.preventDefault(); 
+                // Prevent default form submission
                 stepHandler(2);
+              
               
                 
             
@@ -121,11 +126,10 @@ const AuthPage = () => {
             {...register("terminal_name", {
               required: "branch name is required",
             })}
-            ref={terminalNameRef}
+            // ref={terminalNameRef}
             onKeyDown={(event) => {
               if (event.key === "Enter" ) {
-                event.preventDefault(); // Prevent default form submission
-                terminalRoleRef.current?.focus();
+                setFocus('terminal_role')
               }
             }}
           />
@@ -135,22 +139,17 @@ const AuthPage = () => {
             {...register("terminal_role", {
               required: "branch name is required",
             })}
-            ref={terminalRoleRef}
+            // ref={terminalRoleRef}
             onKeyDown={(event) => {
              // Prevent default form submission
               if (event.key === "Enter") {
-                console.log("ONsUBMIT");
-                
-                event.preventDefault(); 
-                onSubmit();
+                // onSubmit();
+               
               }
             }}
           />
           <CapellaButton
-            onClick={()=>{
-              console.log("btn is clicked");
-              
-              onSubmit()}}
+            // onClick={onSubmit}
             type="submit"
             className="w-[300px] h-[48px]"
           >
@@ -161,7 +160,7 @@ const AuthPage = () => {
           </span>
         </>
       )}
-    </div>
+    </form>
   );
 };
 
