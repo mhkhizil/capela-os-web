@@ -22,6 +22,7 @@ const AuthPage = () => {
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors, isSubmitting, isValid },
   } = useForm<TerminalApprovalProps>();
 
@@ -39,7 +40,7 @@ const AuthPage = () => {
       alert("Request Fail");
     }
   });
-  
+  const organizationSsidValue = watch("organisation_ssid");
   return (
     <div className="flex w-full items-center flex-col justify-center gap-y-[16px] mt-[32px]">
       {step == 1 && (
@@ -64,6 +65,7 @@ const AuthPage = () => {
             ref={organizationSsidRef}
             onKeyDown={(event) => {
               if (event.key === "Enter" ) {
+                event.preventDefault(); // Prevent default form submission
                 branchNameRef.current?.focus();
               }
             }}
@@ -76,8 +78,8 @@ const AuthPage = () => {
             })}
             ref={branchNameRef}
             onKeyDown={(event) => {
-              if (event.key === "Enter") {
-             
+              if (event.key === "Enter" ) {
+                event.preventDefault(); // Prevent default form submission
                 stepHandler(2);
               
                 
@@ -122,6 +124,7 @@ const AuthPage = () => {
             ref={terminalNameRef}
             onKeyDown={(event) => {
               if (event.key === "Enter" ) {
+                event.preventDefault(); // Prevent default form submission
                 terminalRoleRef.current?.focus();
               }
             }}
@@ -134,15 +137,21 @@ const AuthPage = () => {
             })}
             ref={terminalRoleRef}
             onKeyDown={(event) => {
+             // Prevent default form submission
               if (event.key === "Enter") {
+                console.log("ONsUBMIT");
+                
+                event.preventDefault(); 
                 onSubmit();
-               
               }
             }}
           />
           <CapellaButton
-            onClick={onSubmit}
-            type="button"
+            onClick={()=>{
+              console.log("btn is clicked");
+              
+              onSubmit()}}
+            type="submit"
             className="w-[300px] h-[48px]"
           >
             Request
