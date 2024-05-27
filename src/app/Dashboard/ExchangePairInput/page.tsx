@@ -1,4 +1,5 @@
 "use client";
+import ToggleButton from "@/app/component/theme/ToggleButton";
 import React, { ChangeEvent, useState } from "react";
 
 const ExchangeSecurityInput = () => {
@@ -45,26 +46,119 @@ const ExchangeSecurityInput = () => {
   {/* </div> */}
   <div className="  flex flex-col items-center justify-around">
   <div className=" w-[87%] flex-col items-center justify-center">
-     <div className="  flex items-center justify-around">
-     <div className=" flex justify-start w-[55%]">
+     <div className="h-[50px]  my-4 flex items-center justify-around">
+     <div className=" flex items-center justify-start w-[55%]">
             <p className="text-[#FFFFFF]  font-bold text-[14px]">USDC/ <span className=" font-normal text-[14px]text-[#FFFFFF]">MMK</span></p>
         </div>
-        <div className=" w-[15%] flex justify-start">
-            <p className="text-[#34C85A] font-bold text-[14px]">Active<span className="text-[#FFFFFF] font-normal text-[14px]"> since</span> </p>
+        <div className=" w-[15%] items-center flex justify-start">
+            <p className="text-[#34C85A] font-normal text-[14px]">Active<span className="text-[#FFFFFF] font-normal text-[14px]"> since</span> </p>
         </div>
-        <div className="flex justify-end w-[30%]">
-            <p className="text-[#FFFFFF]  font-bold text-[14px]">00/00/0000 00:00</p>
+        <div className="flex justify-end w-[32%] items-center">
+            <p className="text-[#FFFFFF]  font-normal text-[14px]">00/00/0000 00:00</p>
         </div>
      </div>
-     <div className="  flex items-center justify-around">
-     <div className=" flex justify-start w-[55%]">
-            <p className="text-[#FFFFFF]  font-bold text-[14px]">ACOM (Bureau Fee)</p>
+     <div className=" h-[50px] my-4  flex items-center justify-around">
+     <div className=" flex justify-start w-[55%] items-center">
+            <p className="text-[#FFFFFF]  font-normal text-[14px]">ACOM (Bureau Fee)</p>
         </div>
-        <div className=" w-[15%] flex justify-start">
-            <p className="text-[#34C85A] font-bold text-[14px]">MMK </p>
+        <div className=" w-[15%] flex justify-start items-center">
+            <p className="text-[#FFFFFF] font-normal text-[14px]">MMK </p>
         </div>
-        <div className="flex justify-end w-[30%]">
-        <input className="placeholder-c-white bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] " type="text" />
+        <div className="flex justify-end w-[32%] items-center">
+        <input className=" w-full placeholder-c-white bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] " type="text" />
+        </div>
+     </div>
+     <div className=" h-[50px] my-6  flex items-center justify-around">
+     <div className=" flex justify-start w-[55%] items-center">
+            <p className="text-[#FFFFFF]  font-normal text-[14px]">Regulatory Control</p>
+        </div>
+        <div className=" w-[15%] flex justify-start items-center">
+       
+        </div>
+        <div className="flex justify-end w-[32%] items-center ">
+       <ToggleButton exchangeSecurityInput={true} className=" border border-white bg-[#670500] rounded-3xl w-[75%] h-[48px]"/>
+        </div>
+     </div>
+     <div className=" h-[50px] my-4  flex items-center justify-around">
+     <div className=" flex justify-start w-[55%] items-center">
+            <p className="text-[#FFFFFF]  font-normal text-[14px]">Sell Rate Permitted Maximum</p>
+        </div>
+        <div className=" w-[15%] flex justify-start items-center">
+            <p className="text-[#FFFFFF] font-normal text-[14px]">Ref rate + </p>
+        </div>
+        <div className="flex justify-end w-[32%] items-center">
+        <input className=" w-full placeholder-c-white bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] " type="text" />
+        </div>
+     </div>
+     <div className=" h-[50px] my-4  flex items-center justify-around">
+     <div className=" flex justify-start w-[55%] items-center">
+            <p className="text-[#FFFFFF]  font-normal text-[14px]">Sell Rate Permitted Minimum</p>
+        </div>
+        <div className=" w-[15%] flex justify-start items-center">
+            <p className="text-[#FFFFFF] font-normal text-[14px]">Ref rate - </p>
+        </div>
+        <div className="flex justify-end w-[32%] items-center">
+        <input className=" w-full placeholder-c-white bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] " type="text" />
+        </div>
+     </div>
+     <div className=" h-[50px] my-4  flex items-center justify-around">
+     <div className=" flex justify-start w-[55%] items-center">
+            <p className="text-[#FFFFFF]  font-normal text-[14px]">Buy Rate Permitted Maximum</p>
+        </div>
+        <div className=" w-[15%] flex justify-start items-center">
+            <p className="text-[#FFFFFF] font-normal text-[14px]">Ref rate + </p>
+        </div>
+        <div className="flex justify-end w-[32%] items-center">
+        <input className=" w-full placeholder-c-white bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] " type="text" />
+        </div>
+     </div>
+     <div className=" h-[50px] my-4  flex items-center justify-around">
+     <div className=" flex justify-start w-[55%] items-center">
+            <p className="text-[#FFFFFF]  font-normal text-[14px]">Buy Rate Permitted Minimum</p>
+        </div>
+        <div className=" w-[15%] flex justify-start items-center">
+            <p className="text-[#FFFFFF] font-normal text-[14px]">Ref rate - </p>
+        </div>
+        <div className="flex justify-end w-[32%] items-center">
+        <input className=" w-full placeholder-c-white bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] " type="text" />
+        </div>
+     </div>
+     <div className=" h-[50px] my-4  flex items-center justify-around">
+     <div className=" flex justify-start w-[55%] items-center">
+            <p className="text-[#FFFFFF]  font-normal text-[14px]">Reference Rate</p>
+        </div>
+        <div className=" w-[15%] flex justify-start items-center">
+          
+        </div>
+        <div className="flex justify-end w-[32%] items-center">
+        <select className=" w-full  bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] text-white " ></select>
+        </div>
+     </div>
+     <div className=" h-[50px] my-4  flex items-center justify-around">
+     <div className=" flex justify-start w-[55%] items-center">
+            <p className="text-[#FFFFFF]  font-normal text-[14px]">Reference 1 Name</p>
+        </div>
+    
+        <div className="flex justify-end w-[47%] items-center">
+        <input className=" w-full placeholder-c-white bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] " type="text" />
+        </div>
+     </div>
+     <div className=" h-[50px] my-4  flex items-center justify-around">
+     <div className=" flex justify-start w-[55%] items-center">
+            <p className="text-[#FFFFFF]  font-normal text-[14px]">API Address</p>
+        </div>
+    
+        <div className="flex justify-end w-[47%] items-center">
+        <input className=" w-full placeholder-c-white bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] " type="text" />
+        </div>
+     </div>
+     <div className=" h-[50px] my-4  flex items-center justify-around">
+     <div className=" flex justify-start w-[55%] items-center">
+            <p className="text-[#FFFFFF]  font-normal text-[14px]">API Token</p>
+        </div>
+    
+        <div className="flex justify-end w-[47%] items-center">
+        <input className=" w-full placeholder-c-white bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] " type="text" />
         </div>
      </div>
   </div>
