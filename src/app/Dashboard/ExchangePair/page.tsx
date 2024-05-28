@@ -1,13 +1,14 @@
 'use client'
 
 
+import { useGetAllExchangePair } from "@/app/hooks/exchangePairHooks";
 import ExchangePairTable from "./ExchangePairTable";
 
 
 const ExchangePair = () => {
     
-//   const exchangeSecurityList= useGetAllAssets()
-//   console.log(exchangeSecurityList.data) 
+  const exchangePairList= useGetAllExchangePair()
+  console.log(exchangePairList.data) 
   
   return (
     <div className="flex w-full min-h-screen flex-col py-[48px] pl-[50px] pr-[50px]">
