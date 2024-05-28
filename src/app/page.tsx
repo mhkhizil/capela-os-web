@@ -8,6 +8,7 @@ export default async function Home() {
   let redirectPath = "/Authentication/Unauthenticated";
   try {
     const terminal = await terminalService.getTerminalStatus(getDeviceUUID());
+// console.log(getDeviceUUID());
 
     console.log("---->data form Entry page:" + JSON.stringify(terminal) + "\n");
     if (terminal.isAuthorized) {

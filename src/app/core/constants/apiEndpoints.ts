@@ -22,6 +22,6 @@ export const AssetEndpoint={
   createAsset:"v1/assets"
 }
 export const ExchangePair={
-  getAsset:"/v1/exchange-pairs/",
+  getExchangePair:"v1/exchange-pairs/",
   
 }

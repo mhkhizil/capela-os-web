@@ -10,10 +10,10 @@ import { NextRequest, NextResponse } from "next/server";
  * @param request
  * @returns
  */
-export const GET = async (request: NextRequest) => {
-    
+export const POST = async (request: NextRequest) => {
+  const payLoad = await request.json();
   const exchangePair = new ExchangePairService();
-  const response = await exchangePair.getAll()
+  const response = await exchangePair.getAll(payLoad?.timezone)
   
   
   if (response instanceof AxiosError) {

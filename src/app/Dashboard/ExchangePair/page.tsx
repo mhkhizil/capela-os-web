@@ -7,8 +7,8 @@ import ExchangePairTable from "./ExchangePairTable";
 
 const ExchangePair = () => {
     
-  const exchangePairList= useGetAllExchangePair()
-  console.log(exchangePairList.data) 
+  const exchangePairList= useGetAllExchangePair('Asia/Yangon');
+  console.log(exchangePairList) 
   
   return (
     <div className="flex w-full min-h-screen flex-col py-[48px] pl-[50px] pr-[50px]">

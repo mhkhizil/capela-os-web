@@ -10,10 +10,15 @@ export class ExchangePairService{
     private repository:ExchangePairRepository = new ExchangePairRepository()
     constructor(){}
 
-    public async getAll():Promise<exchangePair[] | null | AxiosError>{
+    public async getAll(timezone:string):Promise<exchangePair[] | null | AxiosError>{
+        const params={
+            timezone:timezone
+        }
+        
+        
         try{
             const response:HttpResponseDto<{title:string;message:string,exchange_pairs:exchangePair[]}>=
-                await this.repository.get(null)
+                await this.repository.get(params)
             if(response.status == 200){
                const result:exchangePair[] | null= response.body?.exchange_pairs || null
                return result
