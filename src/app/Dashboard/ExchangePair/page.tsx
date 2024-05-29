@@ -7,8 +7,8 @@ import ExchangePairTable from "./ExchangePairTable";
 
 const ExchangePair = () => {
     
-  const exchangePairList= useGetAllExchangePair('Asia/Yangon');
-  console.log(exchangePairList) 
+  const {data,isLoading}= useGetAllExchangePair('Asia/Yangon');
+   console.log(data) 
   
   return (
     <div className="flex w-full min-h-screen flex-col py-[48px] pl-[50px] pr-[50px]">
@@ -26,7 +26,7 @@ const ExchangePair = () => {
       </div>
 
       <div className="flex w-full flex-col">
-        <ExchangePairTable tableData={''} isLoading={false}/>
+        <ExchangePairTable isLoading={isLoading} tableData={''}/>
       </div>
       {/* <div className="flex w-full mt-[64px] justify-end">
         <CapellaButton className="w-[180px] h-[48px] border-[2px] text-[14px] border-[#363E49] bg-transparent bg-[#363E49] mr-[20px] ">
