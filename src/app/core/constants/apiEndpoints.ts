@@ -24,4 +24,5 @@ export const AssetEndpoint={
 export const ExchangePair={
   getExchangePair:"v1/exchange-pairs/",
   
-}
+  
+}၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍၍
