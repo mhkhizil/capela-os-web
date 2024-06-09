@@ -41,6 +41,9 @@ const config: Config = {
       },
       animation:{
         dropdown:'dropdown 0.2s ease-in-out'
+      },
+      boxShadow:{
+        'sub-menu': '0px 4px 4px 0px #FFFFF)',
       }
     },
   },

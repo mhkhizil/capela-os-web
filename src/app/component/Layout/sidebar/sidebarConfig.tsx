@@ -142,16 +142,23 @@ export const sidebarRoute: Array<RouteConfig> = [
     underline: false,
     subMenu: [
       {
-        id: "exchangeSecurity",
-        label: "Exchange Security",
+        id: "security",
+        label: "Security",
         path: "/Dashboard/ExchangeSecurity",
         icon: null,
         underline: false,
       },
       {
-        id: "exchangePair",
-        label: "Exchange Pair",
-        path: "",
+        id: "pair",
+        label: "Pair",
+        path: "/Dashboard",
+        icon: null,
+        underline: false,
+      },
+      {
+        id: "rateUpdate",
+        label: "RateUpdate",
+        path: "/Dashboard/Exchange/RateUpdate/Table",
         icon: null,
         underline: false,
       },

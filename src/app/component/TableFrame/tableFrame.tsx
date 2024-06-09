@@ -17,6 +17,7 @@ const TableFrame = ({
   tableHeadClassName = "",
   tableRowClassName = "",
   tableDataCellClassName = "",
+  rowLink = "#"
 }: {
   tableData: any;
   columnDefinition: ColumnDef<any, any>[];
@@ -25,6 +26,7 @@ const TableFrame = ({
   tableHeadClassName?: string;
   tableRowClassName?: string;
   tableDataCellClassName?: string;
+  rowLink?: string;
 }) => {
   const table = useReactTable({
     data: Array.isArray(tableData) ? tableData : [tableData] ?? [],
@@ -57,20 +59,30 @@ const TableFrame = ({
             !isLoading &&
             table?.getRowModel()?.rows?.map((row) => (
               <tr key={row.id} className={tableRowClassName}>
-                {row?.getVisibleCells().map((cell) => (
+                {row?.getVisibleCells().map((cell,i) => (
                   <td
                     key={cell.id}
+                    // className={clsx(`${tableDataCellClassName}`, {
+                    //   "rounded-bl-[4px] rounded-tl-[4px]":
+                    //     cell.id.includes("icon"),
+                    //   "rounded-br-[4px] rounded-tr-[4px]":
+                    //     cell.id.includes("status"),
+                    // })}
                     className={clsx(`${tableDataCellClassName}`, {
                       "rounded-bl-[4px] rounded-tl-[4px]":
-                        cell.id.includes("icon"),
+                        i === 0,
                       "rounded-br-[4px] rounded-tr-[4px]":
-                        cell.id.includes("status"),
+                        i === row?.getVisibleCells().length-1,
                     })}
                   >
                     <Link
                       key={row.id}
-                      href={`/Dashboard/SecurityInput`}
-                      className="flex w-full flex-col"
+                      href={`${rowLink}/${cell.row.original?.id}`}
+                      className={clsx("flex w-full flex-col",
+                        {
+                          "items-start":i === row?.getVisibleCells().length-1,
+                        }
+                      )}
                     >
                       {flexRender(
                         cell.column.columnDef.cell,

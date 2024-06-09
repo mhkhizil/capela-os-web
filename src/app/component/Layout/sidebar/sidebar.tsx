@@ -6,16 +6,29 @@ import Image from "next/image";
 
 import { useSideBar } from "@/app/context/sidebarContext";
 import Link from "next/link";
+import { Tab, useNavTab } from "@/app/context/navTabCcontext";
+import React from "react";
 
 const SideBar = () => {
   const sideBar = useSideBar();
-
+  const navTab = useNavTab();
   const onMainMenuClick = (id: string) => {
     sideBar.routes.map((route) => {
       if (route.route.id == id) {
         route.setSelected(!route.isSelected);
       }
     });
+  };
+
+  const addTab = (id: string, label: string, path: string) => {
+    const newTab: Tab = {
+      id: id + Date.now().toString(),
+      isSelected: true,
+      label: label,
+      path: path,
+    };
+    navTab.onAdd(newTab);
+    // navTab.onSelect(newTab.id)
   };
 
   return (
@@ -100,16 +113,19 @@ const SideBar = () => {
       </div>
       <div className=" w-full flex-grow h-[60vh] flex-col overflow-x-hidden mt-10 overflow-y-auto  custom-scrollbar-sidebar items-center justify-center  px-[16px]">
         {sideBar.routes.map((route) => (
-          <>
-            <div className="w-full flex-grow-0 mt-[16px]">
+          <React.Fragment key={`frag-${route?.route.id}}`}>
+            <div
+              className="w-full flex-grow-0 mt-[16px]"
+              key={`route-${route?.route.id}}`}
+            >
               <div className="flex-grow-0 flex-col text-white w-full items-center justify-center">
                 <div
-                  key={route?.route.id}
+                  key={`click-${route?.route.id}}`}
                   onClick={() => {
                     onMainMenuClick(route.route.id);
                   }}
                   className={clsx(
-                    "flex flex-row w-full items-center text-[14px] p-[11px] gap-x-[14.5px] hover:bg-[#252930] rounded-[8px]",
+                    "flex flex-row w-full items-center text-[14px] p-[11px] gap-x-[14.5px] hover:bg-[#35465E] rounded-[8px]",
                     {
                       " ": !sideBar.isCollpase,
                       "ml-[0px] place-content-center": sideBar.isCollpase,
@@ -167,21 +183,30 @@ const SideBar = () => {
                     }
                   )}
                 >
-                  <ul className="flex  place-content-center flex-col gap-y-2 w-full animate-dropdown">
+                  <ul className="flex  place-content-center flex-col gap-y-2 w-full animate-dropdown pl-[28px]">
                     {route?.route.subMenu?.map((sm) => (
                       <li
-                        className="hover:bg-[#252930] rounded-[8px] p-[11px]  items-center "
+                        className=" rounded-[8px] border-[2px] border-[#1D2127] hover:border-[#363E49]  py-[11px]  pl-[8px] items-center active:bg-[#363E49]"
                         key={sm.id}
                       >
                         <Link
                           href={sm.path === "" ? "#" : sm.path}
                           className=""
+                          onClick={() => addTab(sm.id, sm.label, sm.path)}
+                          key={sm.id}
                         >
-                          <div className="flex w-full items-center gap-x-2 ml-[13px] ">
-                            {!sideBar.isCollpase && <div className="h-[10px] flex-shrink-0 w-[10px] rounded-full bg-white"></div>}
-                            <span className="line-clamp-1 list-disc">
+                          <div className="flex w-full items-center   ">
+                            {/* {!sideBar.isCollpase && <div className="h-[10px] flex-shrink-0 w-[10px] rounded-full bg-white"></div>} */}
+                            <div className="line-clamp-1 list-disc mr-[8px] w-3/4">
                               {sm.label}
-                            </span>
+                            </div>
+                            <div className="flex w-1/4">
+                              {!sideBar.isCollpase && (
+                                <div className="h-[20px] flex flex-shrink-0 w-[20px] rounded-[2px] bg-[#186ADE] items-center justify-center">
+                                  0
+                                </div>
+                              )}
+                            </div>
                           </div>
                         </Link>
                       </li>
@@ -221,13 +246,13 @@ const SideBar = () => {
                 )}
               </div>
             </div>
-          </>
+          </React.Fragment>
         ))}
       </div>
       <div
         onClick={() => sideBar.toggleCollapse(!sideBar.isCollpase)}
         className={clsx(
-          "flex-shrink-0 mt-[120px]  hover:cursor-pointer items-center justify-center w-full  mb-[40px] px-[16px]",
+          "flex-shrink-0 mt-[35px]  hover:cursor-pointer items-center justify-center w-full  mb-[40px] px-[16px]",
           {
             "": !sideBar.isCollpase,
             "": sideBar.isCollpase,
@@ -247,8 +272,8 @@ const SideBar = () => {
             })}
           >
             <path
-              fill-rule="evenodd"
-              clip-rule="evenodd"
+              fillRule="evenodd"
+              clipRule="evenodd"
               d="M1.00049 0.000488281C1.26571 0.000488281 1.52006 0.105845 1.70759 0.293381C1.89513 0.480918 2.00049 0.735272 2.00049 1.00049L2.00049 13.0005C2.00049 13.2657 1.89513 13.5201 1.70759 13.7076C1.52006 13.8951 1.26571 14.0005 1.00049 14.0005C0.735272 14.0005 0.480917 13.8951 0.293381 13.7076C0.105844 13.5201 0.000488281 13.2657 0.000488281 13.0005L0.000488281 1.00049C0.000488281 0.735272 0.105844 0.480918 0.293381 0.293381C0.480917 0.105845 0.735272 0.000488281 1.00049 0.000488281ZM8.70749 3.29349C8.89496 3.48102 9.00027 3.73532 9.00027 4.00049C9.00027 4.26565 8.89496 4.51996 8.70749 4.70749L7.41449 6.00049L15.0005 6.00049C15.2657 6.00049 15.5201 6.10585 15.7076 6.29338C15.8951 6.48092 16.0005 6.73527 16.0005 7.00049C16.0005 7.2657 15.8951 7.52006 15.7076 7.70759C15.5201 7.89513 15.2657 8.00049 15.0005 8.00049L7.41449 8.00049L8.70749 9.29349C8.803 9.38574 8.87918 9.49608 8.93159 9.61808C8.984 9.74009 9.01158 9.87131 9.01274 10.0041C9.01389 10.1369 8.98859 10.2685 8.93831 10.3914C8.88803 10.5143 8.81378 10.626 8.71988 10.7199C8.62599 10.8138 8.51434 10.888 8.39144 10.9383C8.26855 10.9886 8.13687 11.0139 8.00409 11.0127C7.87131 11.0116 7.74009 10.984 7.61808 10.9316C7.49608 10.8792 7.38573 10.803 7.29349 10.7075L4.29349 7.70749C4.10602 7.51996 4.0007 7.26565 4.0007 7.00049C4.0007 6.73532 4.10602 6.48102 4.29349 6.29349L7.29349 3.29349C7.48102 3.10602 7.73532 3.0007 8.00049 3.0007C8.26565 3.0007 8.51996 3.10602 8.70749 3.29349Z"
               fill="white"
             />
