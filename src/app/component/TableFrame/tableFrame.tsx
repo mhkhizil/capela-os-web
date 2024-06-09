@@ -8,6 +8,7 @@ import {
 } from "@tanstack/react-table";
 import clsx from "clsx";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 const TableFrame = ({
   tableData,
@@ -33,6 +34,10 @@ const TableFrame = ({
     columns: columnDefinition,
     getCoreRowModel: getCoreRowModel(),
   });
+  const router=useRouter()
+  const onRowClick=(keyWord:any)=>{
+    router.push("")
+  }
 
   return (
     <div className="flex w-full overflow-x-auto custom-scrollbar">
@@ -77,7 +82,7 @@ const TableFrame = ({
                   >
                     <Link
                       key={row.id}
-                      href={`${rowLink}/${cell.row.original?.id}`}
+                      href={`${rowLink}`}
                       className={clsx("flex w-full flex-col",
                         {
                           "items-start":i === row?.getVisibleCells().length-1,
