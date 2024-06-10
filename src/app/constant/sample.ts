@@ -89,3 +89,70 @@ export const sampleTableData = [
   },
   
 ];
+
+export const sampleRateUpdateTableData = [
+  {
+    logo: "",
+    pair: "ABC",
+    reference: "Security Name",
+    bidding: "0000",
+    asking: "01",
+  },
+
+  {
+    logo: "",
+    pair: "ABC",
+    reference: "Security Name",
+    bidding: "0000",
+    asking: "01",
+  },
+  {
+    logo: "",
+    pair: "ABC",
+    reference: "Security Name",
+    bidding: "0000",
+    asking: "01",
+  },
+  {
+    logo: "",
+    pair: "ABC",
+    reference: "Security Name",
+    bidding: "0000",
+    asking: "01",
+  },
+  {
+    logo: "",
+    pair: "ABC",
+    reference: "Security Name",
+    bidding: "0000",
+    asking: "01",
+  },
+  {
+    logo: "",
+    pair: "ABC",
+    reference: "Security Name",
+    bidding: "0000",
+    asking: "01",
+  },
+  {
+    logo: "",
+    pair: "ABC",
+    reference: "Security Name",
+    bidding: "0000",
+    asking: "01",
+  },
+  {
+    logo: "",
+    pair: "ABC",
+    reference: "Security Name",
+    bidding: "0000",
+    asking: "01",
+  },
+  {
+    logo: "",
+    pair: "ABC",
+    reference: "Security Name",
+    bidding: "0000",
+    asking: "01",
+  },
+];

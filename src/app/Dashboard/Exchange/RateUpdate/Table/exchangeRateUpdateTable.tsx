@@ -16,6 +16,7 @@ const ExchangeRateUpdateTable = ({
   return (
     <div className="flex w-full flex-col font-[400]">
       <TableFrame
+        rowLink="/Dashboard/Exchange/RateUpdate/CreateUpdateForm"
         columnDefinition={columnDef}
         tableData={tableData}
         tableDataCellClassName=" py-4 text-[14px] px-[10px] font-[400] "

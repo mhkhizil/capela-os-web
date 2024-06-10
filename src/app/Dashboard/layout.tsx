@@ -15,7 +15,7 @@ const layout = ({ children }: { children: React.ReactNode }) => {
           <div className="flex flex-col w-full items-center overflow-x-auto bg-[#252930]">
             <div className="flex w-full h-[64px] overflow-x-auto bg-bg-sidebar"></div>
             <NavTab/>
-            <div className="flex w-full h-[calc(100vh-96px)] border-white border-l-[1px] border-t-[1px] overflow-y-auto custom-scrollbar">
+            <div className="flex w-full h-[calc(100vh-96px)] border-white border-l-[1px] border-t-[1px] overflow-y-auto overflow-x-auto custom-scrollbar">
               {children}
             </div>
           </div>
