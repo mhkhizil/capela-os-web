@@ -4,6 +4,8 @@
 import { useGetAllExchangePair } from "@/app/hooks/exchangePairHooks";
 import ExchangePairTable from "./ExchangePairTable";
 import { getDeviceTimeZone } from "@/app/util/getTimeZoneFromDevice";
+import Link from "next/link";
+import CapellaButton from "@/app/component/theme/Capella-Button";
 
 
 
@@ -21,19 +23,19 @@ console.log(data);
         <div className="flex w-full font-[400] text-[14px] text-[#FFFFFF] mb-[64px] items-center">
           EXCHANGE PAIR
         </div>
-        {/* <div className="flex w-full justify-end">
+        <div className="flex w-full justify-end">
           <Link href={"/Dashboard/SecurityInput"}>
             <CapellaButton className="w-[180px] h-[48px] text-[14px] border-[2px] border-[#363E49] bg-transparent bg-[#363E49] mr-[20px] ">
               Create New
             </CapellaButton>
           </Link>
-        </div> */}
+        </div>
       </div>
 
       <div className="flex w-full flex-col">
         <ExchangePairTable tableData={data} isLoading={isLoading}/>
       </div>
-      {/* <div className="flex w-full mt-[64px] justify-end">
+      <div className="flex w-full mt-[64px] justify-end">
         <CapellaButton className="w-[180px] h-[48px] border-[2px] text-[14px] border-[#363E49] bg-transparent bg-[#363E49] mr-[20px] ">
           Cancel
         </CapellaButton>
@@ -43,7 +45,7 @@ console.log(data);
         <CapellaButton className="w-[180px] h-[48px] border-[2px] text-[14px]  border-[#363E49] bg-transparent bg-[#363E49] mr-[48px]">
           Finish
         </CapellaButton>
-      </div> */}
+      </div>
     </div>
   );
 };

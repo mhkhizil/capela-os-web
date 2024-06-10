@@ -6,10 +6,12 @@ import { useState } from "react";
 type ButtonProps = {
   otherProps?: any;
   exchangeSecurityInput?: boolean;
+  exchangeListInput?:boolean,
 } & React.ButtonHTMLAttributes<HTMLButtonElement>;
 
 const ToggleButton = ({
-  exchangeSecurityInput,
+  exchangeSecurityInput=false,
+  exchangeListInput=false,
   otherProps,
   className,
   ...props
@@ -43,6 +45,23 @@ const ToggleButton = ({
           </p>
         </div>
       )}
+      {
+        exchangeListInput && (
+          <div
+          className={clsx(
+            "absolute inset-0 flex items-center justify-center",
+            "pointer-events-none" // Ensure the text doesn't interfere with button clicks
+          )}
+        >
+          <p
+            className={`text-center text-white
+            `}
+          >
+           List
+          </p>
+        </div>
+        )
+      }
 
       <div
         className={clsx(
