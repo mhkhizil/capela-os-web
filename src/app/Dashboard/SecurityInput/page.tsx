@@ -1,6 +1,10 @@
+'use client'
+
+import { useRouter } from "next/navigation";
 import React from "react";
 
 const SecurityInput = () => {
+  const router=useRouter()
   return (
     <div className=" w-full flex  items-center justify-center">
       <div className=" w-[50%]"></div>
@@ -74,8 +78,12 @@ const SecurityInput = () => {
    
     <div className=" py-24 w-[87%] h-[48px] flex items-center justify-between">
     <div className=" flex items-center justify-around">
-    <button className=" rounded-lg me-4 text-[#FFFF] border h-[48px] w-[180px] border-[#363E49]"> Cancel</button>
-    <button className=" rounded-lg text-[#FFFF] h-[48px] w-[180px] border  border-[#363E49]">Back</button>
+    <button 
+    onClick={()=>router.back()}
+    className=" rounded-lg me-4 text-[#FFFF] border h-[48px] w-[180px] border-[#363E49]"> Cancel</button>
+    <button 
+    onClick={()=>router.back()}
+    className=" rounded-lg text-[#FFFF] h-[48px] w-[180px] border  border-[#363E49]">Back</button>
     </div>
     <div>
       <button className=" rounded-lg text-[#FFFF] h-[48px] w-[180px] border border-[#363E49]">Finish</button>

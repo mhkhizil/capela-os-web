@@ -1,6 +1,11 @@
+'use client'
+
 import CapellaButton from "@/app/component/theme/Capella-Button";
+import { useRouter } from "next/navigation";
+
 
 const RateUpdateForm = () => {
+  const router=useRouter()
   return (
     <div className="flex  flex-shrink-0 ">
       <div className="flex w-1/2 flex-col px-[60px] pt-[48px] flex-shrink-0 ">
@@ -318,7 +323,9 @@ const RateUpdateForm = () => {
           </div>
         </div>
         <div className="flex w-full mt-[464px] justify-end pb-[24px]">
-          <CapellaButton className="w-[180px]  h-[48px] border-[2px] text-[14px] border-[#363E49] bg-transparent bg-[#363E49] mr-[208px] hover:bg-[#363E49] focus:outline-none focus:ring-[2px] focus:ring-[#FFFFFF]">
+          <CapellaButton 
+          onClick={()=>router.back()}
+          className="w-[180px]  h-[48px] border-[2px] text-[14px] border-[#363E49] bg-transparent bg-[#363E49] mr-[208px] hover:bg-[#363E49] focus:outline-none focus:ring-[2px] focus:ring-[#FFFFFF]">
             Cancel
           </CapellaButton>
           <CapellaButton className="w-[180px]  h-[48px] border-[2px] text-[14px]  border-[#363E49] bg-transparent bg-[#363E49]  mr-[12px] hover:bg-[#363E49] focus:outline-none focus:ring-[2px] focus:ring-[#FFFFFF]">
