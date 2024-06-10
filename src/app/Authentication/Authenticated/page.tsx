@@ -119,7 +119,7 @@ const AuthenticationPage = () => {
         {!homePage && (
           <input
             type={ssid ? `text` : "password"}
-            className={`  placeholder-c-white bg-transparent px-2 border border-[#CAC4D0]  ${
+            className={`  placeholder-c-white bg-transparent px-2 border border-[#CAC4D0] focus:outline-none ${
               !OTP ? "mt-[8px] mb-[16px]" : "my-[16px]"
             }   w-[300px] h-[48px] block  rounded-lg `}
             onChange={(e) => {

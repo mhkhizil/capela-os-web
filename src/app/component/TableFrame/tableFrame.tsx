@@ -7,6 +7,8 @@ import {
   useReactTable,
 } from "@tanstack/react-table";
 import clsx from "clsx";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 const TableFrame = ({
   tableData,
@@ -16,6 +18,7 @@ const TableFrame = ({
   tableHeadClassName = "",
   tableRowClassName = "",
   tableDataCellClassName = "",
+  rowLink = "#"
 }: {
   tableData: any;
   columnDefinition: ColumnDef<any, any>[];
@@ -24,15 +27,20 @@ const TableFrame = ({
   tableHeadClassName?: string;
   tableRowClassName?: string;
   tableDataCellClassName?: string;
+  rowLink?: string;
 }) => {
   const table = useReactTable({
     data: Array.isArray(tableData) ? tableData : [tableData] ?? [],
     columns: columnDefinition,
     getCoreRowModel: getCoreRowModel(),
   });
+  const router=useRouter()
+  const onRowClick=(keyWord:any)=>{
+    router.push("")
+  }
 
   return (
-    <div className="flex w-full overflow-x-auto">
+    <div className="flex w-full overflow-x-auto custom-scrollbar">
       <table className={tableElementClassName}>
         <thead className={tableHeadClassName}>
           {table.getHeaderGroups().map((headerGroup) => (
@@ -56,9 +64,36 @@ const TableFrame = ({
             !isLoading &&
             table?.getRowModel()?.rows?.map((row) => (
               <tr key={row.id} className={tableRowClassName}>
-                {row?.getVisibleCells().map((cell) => (
-                  <td key={cell.id} className={tableDataCellClassName}>
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                {row?.getVisibleCells().map((cell,i) => (
+                  <td
+                    key={cell.id}
+                    // className={clsx(`${tableDataCellClassName}`, {
+                    //   "rounded-bl-[4px] rounded-tl-[4px]":
+                    //     cell.id.includes("icon"),
+                    //   "rounded-br-[4px] rounded-tr-[4px]":
+                    //     cell.id.includes("status"),
+                    // })}
+                    className={clsx(`${tableDataCellClassName}`, {
+                      "rounded-bl-[4px] rounded-tl-[4px]":
+                        i === 0,
+                      "rounded-br-[4px] rounded-tr-[4px]":
+                        i === row?.getVisibleCells().length-1,
+                    })}
+                  >
+                    <Link
+                      key={row.id}
+                      href={`${rowLink}`}
+                      className={clsx("flex w-full flex-col",
+                        {
+                          "items-start":i === row?.getVisibleCells().length-1,
+                        }
+                      )}
+                    >
+                      {flexRender(
+                        cell.column.columnDef.cell,
+                        cell.getContext()
+                      )}
+                    </Link>
                   </td>
                 ))}
               </tr>

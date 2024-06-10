@@ -22,7 +22,7 @@ export const exchangePairColumnDef = [
             height={20}
           />
           <Image
-            className="w-[30px] h-[30px] object-cover rounded-full absolute right-0    top-6"
+            className="w-[30px] h-[30px] object-cover rounded-full absolute right-[84px]    top-6"
             src={
               info.row.original.quote_security.icon
                 ? info.row.original.quote_security.icon
