@@ -9,13 +9,18 @@ import { NextRequest, NextResponse } from "next/server";
  * @param request
  * @returns
  */
-export const GET = async (request: NextRequest) => {
-    
+export const POST = async (request: NextRequest) => {
+    const payLoad = await request.json();
   const assetService = new AssetService();
-  const response = await assetService.getAll()
+  const response = await assetService.getAsset(payLoad?.id);
+  // console.log(payLoad?.id);
+  
+
   
   
   if (response instanceof AxiosError) {
+
+    
     return NextResponse.json(
       {
         data: { message: response?.response?.statusText ? response?.response?.statusText: response?.response?.data },
@@ -25,6 +30,7 @@ export const GET = async (request: NextRequest) => {
       }
     );
   }
+  // console.log("next error  vvvvvv ");
   return NextResponse.json(
     {
       data: { response },
