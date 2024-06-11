@@ -63,6 +63,7 @@ export class AxiosCustomClient {
     //ToDo:implement refresh token here
     this.instance?.interceptors.request.use(async(config: any) =>  {
       const userData=await getServerSession( authOptions);
+      // console.log("axios token:"+JSON.stringify(userData))
       const token = userData?.user.token;
       if (token) {
         config.headers = {
