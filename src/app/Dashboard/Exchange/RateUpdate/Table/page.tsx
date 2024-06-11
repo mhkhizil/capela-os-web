@@ -9,10 +9,11 @@ import { useGetAllAssets } from "@/app/hooks/assetHooks";
 
 import { sampleRateUpdateTableData } from "@/app/constant/sample";
 import ExchangeRateUpdateTable from "./exchangeRateUpdateTable";
+import { useGetAllExchangeRateUpdateList } from "@/app/hooks/exchangePairHooks";
 
 
 const ExchangeRateUpdate = () => {
-  const exchangeSecurityList = useGetAllAssets();
+  const exchangeSecurityList = useGetAllExchangeRateUpdateList();
   
   console.log(exchangeSecurityList.data);
 
@@ -35,7 +36,7 @@ const ExchangeRateUpdate = () => {
         <ExchangeRateUpdateTable
           isLoading={exchangeSecurityList.isLoading}
           // tableData={exchangeSecurityList.data}
-          tableData={sampleRateUpdateTableData}
+          tableData={exchangeSecurityList.data}
         />
       </div>
       {/* <div className="flex w-full mt-[64px] justify-end">

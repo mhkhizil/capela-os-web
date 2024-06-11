@@ -1,9 +1,10 @@
 "use client";
 import { useGetAsset } from "@/app/hooks/assetHooks";
+import { useRouter } from "next/navigation";
 import React, { ChangeEvent, useState } from "react";
 
 const SecurityInput = ({ params }: { params: { id: string } }) => {
-  
+  const router=useRouter()
   const [securityInputData,setSecurityInputData]=useState({
 
   })

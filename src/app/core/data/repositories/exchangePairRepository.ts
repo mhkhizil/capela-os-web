@@ -19,4 +19,18 @@ export class ExchangePairRepository{
    
         
     }
+    public async getRateUpdateList<T>(
+        props:any
+    ):Promise<HttpResponseDto<T>>{
+        const url:string=`${BaseUrl}/${ExchangePair.getRateUpdateList}`;
+        // const params = {
+        //     timezone: props.timezone,
+        //   };
+        const reqestDto=new HttpRequestDto(url,null,null);
+     
+      
+        return this.httpClient.get(reqestDto,true)
+   
+        
+    }
 }
