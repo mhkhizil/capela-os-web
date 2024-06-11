@@ -1,9 +1,10 @@
 "use client";
 
 import { useGetAllExchangePair } from "@/app/hooks/exchangePairHooks";
-import ExchangePairTable from "./ExchangeListTable";
+
 import { getDeviceTimeZone } from "@/app/util/getTimeZoneFromDevice";
 import CapellaButton from "@/app/component/theme/Capella-Button";
+import ExchangePairTable from "../ExchangePair/ExchangePairTable";
 
 const ExchangePair = () => {
   const timeZone = getDeviceTimeZone();
