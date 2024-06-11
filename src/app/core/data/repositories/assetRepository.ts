@@ -15,4 +15,14 @@ export class AssetRepository{
         console.log(reqestDto.body)
         return this.httpClient.get(reqestDto,true)
     }
+    public async getAsset<T>(
+        props:any
+    ):Promise<HttpResponseDto<T>>{
+        // console.log('repo layer '+props);
+        
+        const url:string=`${BaseUrl}/${AssetEndpoint.getAsset}/${props}`;
+        const reqestDto=new HttpRequestDto(url,null,null)
+        
+        return this.httpClient.get(reqestDto,true)
+    }
 }

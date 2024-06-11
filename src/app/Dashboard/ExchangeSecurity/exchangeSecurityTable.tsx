@@ -22,6 +22,7 @@ const ExchangeSecurityTable = ({
         tableElementClassName="w-full table-auto text-white text-left font-[400]"
         tableHeadClassName=" w-full  text-[14px] font-[400]  border-dotted border-b-[1px] py-[16px] "
         tableRowClassName="text-left text-[14px] font-[400] hover:bg-white hover:text-[#212123] hover:cursor-pointer  rounded-[4px] "
+        keyword='id'
       />
     </div>
   );
