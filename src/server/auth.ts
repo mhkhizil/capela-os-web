@@ -1,4 +1,4 @@
-import { BaseUrl } from "@/app/core/constants/apiEndpoints";
+import { AuthEndpoint, BaseUrl } from "@/app/core/constants/apiEndpoints";
 import { LoginProps } from "@/app/core/data/dto/authDto";
 import { AuthService } from "@/app/core/services/authService";
 import { getDeviceUUID } from "@/app/util/getDeviceUUIdBasedOnSystem";
@@ -9,6 +9,7 @@ import {
   User,
   getServerSession,
 } from "next-auth";
+import jwt from "jsonwebtoken";
 import CredentialsProvider from "next-auth/providers/credentials";
 
 declare module "next-auth" {
@@ -17,22 +18,54 @@ declare module "next-auth" {
       id: string;
       ssid: string;
       uuid: string;
-      token:string
+      token: string;
       // ...other properties
-      
     } & DefaultSession["user"];
   }
-
-  
 }
 
-const refreshToken=async(currentToken:string)=>{
-  try{
-    const response=await fetch(`${BaseUrl}`)
-  }catch(e){
-
+const isTokenExpired = (expire_at: string): boolean => {
+  let expiredDate = new Date(expire_at);
+  const localDate = new Date();
+  let currentDate = new Date(
+    new Date(
+      localDate.getUTCFullYear(),
+      localDate.getUTCMonth(),
+      localDate.getUTCDate(),
+      localDate.getUTCHours(),
+      localDate.getUTCMinutes(),
+      localDate.getUTCSeconds(),
+      localDate.getUTCMilliseconds()
+    )
+  );
+  console.log("expire date:" + expiredDate);
+  console.log("current date:" + currentDate);
+  if (currentDate < expiredDate) {
+    return false;
   }
-}
+  return true;
+};
+
+const refreshToken = async (currentToken: string) => {
+  try {
+    console.log("current token is:"+JSON.stringify(currentToken))
+    const response = await fetch(`${BaseUrl}/${AuthEndpoint.refreshToken}`, {
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${currentToken || ""}`,
+      },
+      method: "POST",
+    });
+    if(!response.ok){
+      console.log("refresh token fail")
+      return currentToken
+    }
+    const tokenData = await response.json();
+   
+    console.log("-------------Refresh Token is:" + JSON.stringify(tokenData));
+    return tokenData
+  } catch (e) {}
+};
 
 const capellaCredentailProvider = CredentialsProvider({
   name: "Credentials",
@@ -83,7 +116,36 @@ export const authOptions: NextAuthOptions = {
       // console.log("session user data:" + JSON.stringify(session));
       return session;
     },
-    async jwt({ token, user }) {
+    async jwt({ token, user }: { token: any; user: any }) {
+      // if (token?.user?.token) {
+      //   const decodedToken: any = jwt.decode(token?.user?.token);
+      //   console.log(decodedToken?.expire_at);
+      //   if (isTokenExpired(decodedToken?.expire_at)) {
+      //     console.log("token is expired")
+      //     const refreshedToken = await refreshToken(token?.user?.token);
+      //     return token={
+      //       ...token,
+      //       user: {
+      //         ...token?.user,
+      //         token: refreshedToken,
+      //       },
+      //     };
+      //   }
+      //   else{
+      //     console.log("token is still valid")
+      //   }
+      // }
+
+      // const refreshedToken = await refreshToken(token?.user?.token);
+      // console.log("token refreh complete:"+refreshedToken)
+          // return token={
+          //   ...token,
+          //   user: {
+          //     ...token?.user,
+          //     token: refreshedToken,
+          //   },
+          // };
+
       user && (token.user = user);
       // console.log("jwt user data:" + JSON.stringify(token.user));
       return token;
