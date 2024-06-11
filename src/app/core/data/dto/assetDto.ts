@@ -9,7 +9,34 @@ export type exchangeSecurity={
     currency: string,
     icon: string,
     bureau_account_id: number,
-    status: string
+    status: string,
+    asset_category?: asset_category,
+    asset_class?: asset_class,
+    asset_type?: asset_type
+}
+export type asset_category={
+    id: number,
+    name: string,
+    description: null,
+    status: string,
+    created_at: null,
+    updated_at: null
+}
+export type asset_class={
+    id: number,
+    name: string,
+    description: null,
+    status: string,
+    created_at: null,
+    updated_at: null
+}
+export type asset_type={
+    id: number,
+    name: string,
+    description: null,
+    status: string,
+    created_at: null,
+    updated_at: null
 }
 
 export class exchangeSecurtyDto{

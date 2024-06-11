@@ -1,6 +1,7 @@
 "use client";
 
 import {
+
   ColumnDef,
   flexRender,
   getCoreRowModel,
@@ -18,7 +19,8 @@ const TableFrame = ({
   tableHeadClassName = "",
   tableRowClassName = "",
   tableDataCellClassName = "",
-  rowLink = "#"
+  rowLink = "#",
+  keyword='',
 }: {
   tableData: any;
   columnDefinition: ColumnDef<any, any>[];
@@ -28,6 +30,7 @@ const TableFrame = ({
   tableRowClassName?: string;
   tableDataCellClassName?: string;
   rowLink?: string;
+  keyword?:string
 }) => {
   const table = useReactTable({
     data: Array.isArray(tableData) ? tableData : [tableData] ?? [],
@@ -80,9 +83,10 @@ const TableFrame = ({
                         i === row?.getVisibleCells().length-1,
                     })}
                   >
-                    <Link
+                    <div
                       key={row.id}
-                      href={`${rowLink}`}
+                      onClick={()=>router.push(`${rowLink}/${row.original.id}`,)}
+                      // href={`${rowLink}`}
                       className={clsx("flex w-full flex-col",
                         {
                           "items-start":i === row?.getVisibleCells().length-1,
@@ -93,7 +97,7 @@ const TableFrame = ({
                         cell.column.columnDef.cell,
                         cell.getContext()
                       )}
-                    </Link>
+                    </div>
                   </td>
                 ))}
               </tr>

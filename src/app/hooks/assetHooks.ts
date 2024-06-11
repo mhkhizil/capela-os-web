@@ -9,7 +9,7 @@ export const useGetAllAssets = () => {
   return useQuery({
     queryKey: ['exchangeSecurity'],
     queryFn: async ():Promise<exchangeSecurity[]> => {
-      const response = await fetch(`/api/assets`, {
+      const response = await fetch(`/api/assets/getAllAssets/`, {
         method: "GET",
         
         
@@ -20,6 +20,31 @@ export const useGetAllAssets = () => {
       const data = await response.json();
             
       return data?.data?.response as exchangeSecurity[];
+      
+    },
+    refetchOnWindowFocus: false,
+    retry: false,
+    
+  });
+};
+export const useGetAsset = (assetId:string) => {
+  return useQuery({
+    queryKey: ['exchangeSecurity',assetId],
+    queryFn: async ({queryKey}):Promise<exchangeSecurity> => {
+      const response = await fetch(`/api/assets/getAsset/`, {
+        method: "POST",
+        body: JSON.stringify({ id:queryKey[1]}),
+        
+      });
+      console.log(queryKey[1]);
+      
+      if (response?.status == 404) {
+        throw new Error("Cannot fetch exchange security asset!");
+      }
+      const data = await response.json();
+            console.log(data);
+            
+      return data?.data?.response as exchangeSecurity;
       
     },
     refetchOnWindowFocus: false,

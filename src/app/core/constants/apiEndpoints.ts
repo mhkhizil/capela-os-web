@@ -19,7 +19,8 @@ export const AuthEndpoint={
 }
 export const AssetEndpoint={
   getAsset:"v1/assets",
-  createAsset:"v1/assets"
+  createAsset:"v1/assets",
+  
 }
 export const ExchangePair={
   getExchangePair:"v1/exchange-pairs/",

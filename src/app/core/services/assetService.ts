@@ -22,4 +22,23 @@ export class AssetService{
             return axiosError;
         }
     }
+    public async getAsset(id:string):Promise<exchangeSecurity | null | AxiosError>{
+     
+        try{
+            const response:HttpResponseDto<{title:string;message:string,exchange_security:exchangeSecurity}>=
+                await this.repository.getAsset(id)
+            if(response.status == 200){
+               const result:exchangeSecurity | null= response.body?.exchange_security || null
+             
+            //    console.log('from service layer '+response?.body?.exchange_security);
+               return result
+            }
+            return null
+        }catch(error){
+            const axiosError = error as AxiosError;
+          
+            return axiosError;
+          
+        }
+    }
 }
