@@ -5,7 +5,7 @@ import { TerminalApprovalProps } from "@/app/core/data/dto/terminalDto";
 
 import { useRouter } from "next/navigation";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
 const AuthPage = () => {
@@ -15,10 +15,16 @@ const AuthPage = () => {
     setStep(currentStep);
   };
 
+  const organizationSsidRef = useRef<HTMLInputElement>(null);
+  const branchNameRef = useRef<HTMLInputElement>(null);
+  const terminalNameRef = useRef<HTMLInputElement>(null);
+  const terminalRoleRef = useRef<HTMLInputElement>(null);
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors, isSubmitting, isValid },
+    setFocus
   } = useForm<TerminalApprovalProps>();
 
   const onSubmit = handleSubmit(async (credentials) => {
@@ -35,9 +41,11 @@ const AuthPage = () => {
       alert("Request Fail");
     }
   });
-
+  const organizationSsidValue = watch("organisation_ssid");
   return (
-    <div className="flex w-full items-center flex-col justify-center gap-y-[16px] mt-[32px]">
+    <form 
+    onSubmit={onSubmit}
+    className="flex w-full items-center flex-col justify-center gap-y-[16px] mt-[32px]">
       {step == 1 && (
         <>
           <div className="flex flex-col items-center text-[14px] font-normal">
@@ -51,11 +59,19 @@ const AuthPage = () => {
           </div>
 
           <input
+          
             className="w-[300px] h-[48px] rounded-[6px] border-[1px] border-[#363E49] px-[10px]"
             placeholder="Organization SSID"
             {...register("organisation_ssid", {
               required: "branch name is required",
             })}
+            // ref={organizationSsidRef}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" ) {
+                // branchNameRef.current?.focus();
+                setFocus('branch_name')
+              }
+            }}
           />
           <input
             className="w-[300px] h-[48px] rounded-[6px] border-[1px] border-[#363E49] px-[10px]"
@@ -63,11 +79,24 @@ const AuthPage = () => {
             {...register("branch_name", {
               required: "branch name is required",
             })}
+            // ref={branchNameRef}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" ) {
+                event.preventDefault(); 
+                // Prevent default form submission
+                stepHandler(2);
+              
+              
+                
+            
+              }
+            }}
           />
           <CapellaButton
             type="button"
             onClick={() => {
               stepHandler(2);
+             
             }}
             className="w-[300px] h-[48px]"
           >
@@ -97,6 +126,12 @@ const AuthPage = () => {
             {...register("terminal_name", {
               required: "branch name is required",
             })}
+            // ref={terminalNameRef}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" ) {
+                setFocus('terminal_role')
+              }
+            }}
           />
           <input
             className="w-[300px] h-[48px] rounded-[6px] border-[1px] border-[#363E49] px-[10px]"
@@ -104,10 +139,18 @@ const AuthPage = () => {
             {...register("terminal_role", {
               required: "branch name is required",
             })}
+            // ref={terminalRoleRef}
+            onKeyDown={(event) => {
+             // Prevent default form submission
+              if (event.key === "Enter") {
+                // onSubmit();
+               
+              }
+            }}
           />
           <CapellaButton
-            onClick={onSubmit}
-            type="button"
+            // onClick={onSubmit}
+            type="submit"
             className="w-[300px] h-[48px]"
           >
             Request
@@ -117,7 +160,7 @@ const AuthPage = () => {
           </span>
         </>
       )}
-    </div>
+    </form>
   );
 };
 

@@ -36,7 +36,6 @@ const ExchangeRateUpdate = () => {
           isLoading={exchangeSecurityList.isLoading}
           // tableData={exchangeSecurityList.data}
           tableData={sampleRateUpdateTableData}
-          
         />
       </div>
       {/* <div className="flex w-full mt-[64px] justify-end">

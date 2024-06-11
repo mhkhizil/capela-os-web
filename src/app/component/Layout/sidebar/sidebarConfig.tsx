@@ -151,7 +151,7 @@ export const sidebarRoute: Array<RouteConfig> = [
       {
         id: "pair",
         label: "Pair",
-        path: "/Dashboard",
+        path: "/Dashboard/ExchangePair",
         icon: null,
         underline: false,
       },

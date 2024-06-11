@@ -1,10 +1,23 @@
-'use client'
-
+"use client";
 import { useRouter } from "next/navigation";
-import React from "react";
+import React, { ChangeEvent, useState } from "react";
 
 const SecurityInput = () => {
   const router=useRouter()
+  const [securityInputData,setSecurityInputData]=useState({
+
+  })
+  const handleInputChange = (
+    e: ChangeEvent<HTMLInputElement>
+  ) => {
+    const { name, value } = e.target;
+    
+      setSecurityInputData({
+        ...securityInputData,
+        [name]: value,
+      });
+    
+  };
   return (
     <div className=" w-full flex  items-center justify-center">
       <div className=" w-[50%]"></div>
