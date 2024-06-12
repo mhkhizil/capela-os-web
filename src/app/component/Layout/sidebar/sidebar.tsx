@@ -111,14 +111,14 @@ const SideBar = () => {
           </div>
         </CapellaButton>
       </div>
-      <div className=" w-full flex-grow h-[60vh] flex-col overflow-x-hidden mt-10 overflow-y-auto  custom-scrollbar-sidebar items-center justify-center  px-[16px]">
+      <div className=" w-full flex-grow h-[60vh] flex-shrink-0 flex-col overflow-x-hidden mt-10 overflow-y-scroll  custom-scrollbar-sidebar items-center justify-center  px-[16px]">
         {sideBar.routes.map((route) => (
           <React.Fragment key={`frag-${route?.route.id}}`}>
             <div
-              className="w-full flex-grow-0 mt-[16px]"
+              className="w-full  mt-[16px] flex-shrink-0"
               key={`route-${route?.route.id}}`}
             >
-              <div className="flex-grow-0 flex-col text-white w-full items-center justify-center">
+              <div className=" flex-col text-white w-full items-center justify-center">
                 <div
                   key={`click-${route?.route.id}}`}
                   onClick={() => {
