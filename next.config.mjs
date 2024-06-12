@@ -11,13 +11,13 @@ const nextConfig = {
   //     ],
   //   };
   // },
-  reactStrictMode:true, //To avoid rerendering twice in development state, please set strict mode false
+  reactStrictMode: true, //To avoid rerendering twice in development state, please set strict mode false
   async headers() {
     return [
       {
         // Routes this applies to
         source: "/api/(.*)",
-        
+
         // Headers
         headers: [
           // Allow for specific domains to have access or * for all
