@@ -1,1 +1,28 @@
-export const BaseUrl = "";
+export const BaseUrl = "http://13.251.167.3:8000";
+
+export const TerminalEndpoint = {
+  createTerminalApproval: "v1/terminals/approval",
+  getTerminalApproval: "v1/terminals/approval",
+  getTerminalStatus: "v1/terminals/status",
+  getTerminalDetails: "v1/terminals/details",
+  
+};
+export const SsidEndpoints = {
+
+
+  getSsidDetails: "v1/ssids/details",
+  
+};
+export const AuthEndpoint={
+  login:"v1/auth/capellaos/login",
+  refreshToken:"v1/auth/refresh-token"
+}
+export const AssetEndpoint={
+  getAsset:"v1/assets",
+  createAsset:"v1/assets",
+  
+}
+export const ExchangePair={
+  getExchangePair:"v1/exchange-pairs/",
+  getRateUpdateList:"v1/exchange-pairs/capellaos"
+}

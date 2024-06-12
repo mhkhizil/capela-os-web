@@ -1,8 +1,12 @@
 "use client";
 
 import CapellaButton from "@/app/component/theme/Capella-Button";
+import { TerminalApprovalProps } from "@/app/core/data/dto/terminalDto";
+
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+
+import { useRef, useState } from "react";
+import { useForm } from "react-hook-form";
 
 const AuthPage = () => {
   const router = useRouter();
@@ -10,11 +14,38 @@ const AuthPage = () => {
   const stepHandler = (currentStep: number) => {
     setStep(currentStep);
   };
-  const requestBtnHandler = (e: any) => {
-    router.push("/Authentication/Unauthenticated/OnboardingMessage");
-  };
+
+  const organizationSsidRef = useRef<HTMLInputElement>(null);
+  const branchNameRef = useRef<HTMLInputElement>(null);
+  const terminalNameRef = useRef<HTMLInputElement>(null);
+  const terminalRoleRef = useRef<HTMLInputElement>(null);
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors, isSubmitting, isValid },
+    setFocus
+  } = useForm<TerminalApprovalProps>();
+
+  const onSubmit = handleSubmit(async (credentials) => {
+    try {
+      const response = await fetch(`/api/terminal/approval`, {
+        method: "post",
+        body: JSON.stringify({ ...credentials }),
+      });
+      const data = await response.json();
+      alert("response data" + JSON.stringify(data));
+      router.push("/Authentication/Unauthenticated/OnboardingMessage/1");
+    } catch (error) {
+      const e = error as Error;
+      alert("Request Fail");
+    }
+  });
+  const organizationSsidValue = watch("organisation_ssid");
   return (
-    <div className="flex w-full items-center flex-col justify-center gap-y-[16px] mt-[32px]">
+    <form 
+    onSubmit={onSubmit}
+    className="flex w-full items-center flex-col justify-center gap-y-[16px] mt-[32px]">
       {step == 1 && (
         <>
           <div className="flex flex-col items-center text-[14px] font-normal">
@@ -28,19 +59,46 @@ const AuthPage = () => {
           </div>
 
           <input
+          
             className="w-[300px] h-[48px] rounded-[6px] border-[1px] border-[#363E49] px-[10px]"
             placeholder="Organization SSID"
+            {...register("organisation_ssid", {
+              required: "branch name is required",
+            })}
+            // ref={organizationSsidRef}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" ) {
+                // branchNameRef.current?.focus();
+                setFocus('branch_name')
+              }
+            }}
           />
           <input
             className="w-[300px] h-[48px] rounded-[6px] border-[1px] border-[#363E49] px-[10px]"
             placeholder="Branch Name"
+            {...register("branch_name", {
+              required: "branch name is required",
+            })}
+            // ref={branchNameRef}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" ) {
+                event.preventDefault(); 
+                // Prevent default form submission
+                stepHandler(2);
+              
+              
+                
+            
+              }
+            }}
           />
           <CapellaButton
             type="button"
             onClick={() => {
               stepHandler(2);
+             
             }}
-            
+            className="w-[300px] h-[48px]"
           >
             Next
           </CapellaButton>
@@ -65,24 +123,44 @@ const AuthPage = () => {
           <input
             className="w-[300px] h-[48px] rounded-[6px] border-[1px] border-[#363E49] px-[10px]"
             placeholder="Terminal Name"
+            {...register("terminal_name", {
+              required: "branch name is required",
+            })}
+            // ref={terminalNameRef}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" ) {
+                setFocus('terminal_role')
+              }
+            }}
           />
           <input
             className="w-[300px] h-[48px] rounded-[6px] border-[1px] border-[#363E49] px-[10px]"
             placeholder="Terminal Role"
+            {...register("terminal_role", {
+              required: "branch name is required",
+            })}
+            // ref={terminalRoleRef}
+            onKeyDown={(event) => {
+             // Prevent default form submission
+              if (event.key === "Enter") {
+                // onSubmit();
+               
+              }
+            }}
           />
           <CapellaButton
-            onClick={requestBtnHandler}
-            type="button"
-            
+            // onClick={onSubmit}
+            type="submit"
+            className="w-[300px] h-[48px]"
           >
             Request
           </CapellaButton>
           <span className="text-[14px]">
-            Once requested, the application shall be field for assessment.
+            Once requested, the application shall be filed for assessment.
           </span>
         </>
       )}
-    </div>
+    </form>
   );
 };
 

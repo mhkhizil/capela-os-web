@@ -1,13 +1,16 @@
 "use client";
 
 import CapellaButton from "@/app/component/theme/Capella-Button";
+
 import { useState } from "react";
 
-const OnboardingMessage = () => {
-  const [step, setStep] = useState<number>(1);
-  const stepHandler = (currentStep: number) => {
-    setStep(currentStep);
-  };
+function closeApp() {
+  close();
+}
+
+const OnboardingMessage = ({ params }: { params: { step: string } }) => {
+  const currentStep = params.step;
+  const [step, setStep] = useState<number>(parseInt(currentStep || "1"));
 
   return (
     <div className="flex w-full flex-col items-center justify-center mt-[80px]">
@@ -26,9 +29,9 @@ const OnboardingMessage = () => {
           <CapellaButton
             type="button"
             onClick={() => {
-              stepHandler(2);
+              closeApp();
             }}
-            className="mt-[80px]"
+            className="mt-[80px] w-[300px] h-[48px]"
           >
             Close
           </CapellaButton>
@@ -49,9 +52,9 @@ const OnboardingMessage = () => {
           <CapellaButton
             type="button"
             onClick={() => {
-              stepHandler(1);
+              closeApp();
             }}
-            className="mt-[80px]"
+            className="mt-[80px] w-[300px] h-[48px]"
           >
             Close
           </CapellaButton>
