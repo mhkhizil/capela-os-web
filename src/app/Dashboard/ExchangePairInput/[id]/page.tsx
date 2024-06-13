@@ -1,8 +1,10 @@
 "use client";
 import ToggleButton from "@/app/component/theme/ToggleButton";
+import { useGetSingleExchangePair } from "@/app/hooks/exchangePairHooks";
+import { getDeviceTimeZone } from "@/app/util/getTimeZoneFromDevice";
 import React, { ChangeEvent, useState } from "react";
 
-const ExchangeSecurityInput = () => {
+const ExchangePairInput = ({ params }: { params: { id: string } }) => {
   const [securityInputData,setSecurityInputData]=useState({
 
   })
@@ -17,6 +19,10 @@ const ExchangeSecurityInput = () => {
       });
     
   };
+//   const timeZone=getDeviceTimeZone();
+  const {data} =useGetSingleExchangePair(params?.id);
+  console.log(data);
+  
   return (
     <div className=" w-full flex  items-center justify-center">
       <div className=" w-[50%]"></div>
@@ -51,10 +57,10 @@ const ExchangeSecurityInput = () => {
             <p className="text-[#FFFFFF]  font-bold text-[14px]">USDC/ <span className=" font-normal text-[14px]text-[#FFFFFF]">MMK</span></p>
         </div>
         <div className=" w-[15%] items-center flex justify-start">
-            <p className="text-[#34C85A] font-normal text-[14px]">Active<span className="text-[#FFFFFF] font-normal text-[14px]"> since</span> </p>
+            <p className="text-[#34C85A] font-normal text-[14px]">{data?.status}<span className="text-[#FFFFFF] font-normal text-[14px]"> since</span> </p>
         </div>
         <div className="flex justify-end w-[32%] items-center">
-            <p className="text-[#FFFFFF]  font-normal text-[14px]">00/00/0000 00:00</p>
+            <p className="text-[#FFFFFF]  font-normal text-[14px]">{data?.created_at?data?.created_at:'00/00/0000 00:00'}</p>
         </div>
      </div>
      <div className=" h-[50px] my-4  flex items-center justify-around">
@@ -65,7 +71,18 @@ const ExchangeSecurityInput = () => {
             <p className="text-[#FFFFFF] font-normal text-[14px]">MMK </p>
         </div>
         <div className="flex justify-end w-[32%] items-center">
-        <input className=" w-full placeholder-c-white bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] " type="text" />
+        <input className=" w-full placeholder-c-white bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] text-white p-2 " type="text" value={data?.acom_margin ?data?.acom_margin :"0.00"} />
+        </div>
+     </div>
+     <div className=" h-[50px] my-4  flex items-center justify-around">
+     <div className=" flex justify-start w-[55%] items-center">
+            <p className="text-[#FFFFFF]  font-normal text-[14px]">Sequence</p>
+        </div>
+        <div className=" w-[15%] flex justify-start items-center">
+            
+        </div>
+        <div className="flex justify-end w-[32%] items-center">
+        <input className=" w-full placeholder-c-white bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] text-white p-2 " type="text" value={data?.sequence?data?.sequence :"0"} />
         </div>
      </div>
      <div className=" h-[50px] my-6  flex items-center justify-around">
@@ -87,7 +104,7 @@ const ExchangeSecurityInput = () => {
             <p className="text-[#FFFFFF] font-normal text-[14px]">Ref rate + </p>
         </div>
         <div className="flex justify-end w-[32%] items-center">
-        <input className=" w-full placeholder-c-white bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] " type="text" />
+        <input disabled className=" w-full placeholder-c-white bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] " type="text" />
         </div>
      </div>
      <div className=" h-[50px] my-4  flex items-center justify-around">
@@ -98,7 +115,7 @@ const ExchangeSecurityInput = () => {
             <p className="text-[#FFFFFF] font-normal text-[14px]">Ref rate - </p>
         </div>
         <div className="flex justify-end w-[32%] items-center">
-        <input className=" w-full placeholder-c-white bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] " type="text" />
+        <input disabled className=" w-full placeholder-c-white bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] " type="text" />
         </div>
      </div>
      <div className=" h-[50px] my-4  flex items-center justify-around">
@@ -109,7 +126,7 @@ const ExchangeSecurityInput = () => {
             <p className="text-[#FFFFFF] font-normal text-[14px]">Ref rate + </p>
         </div>
         <div className="flex justify-end w-[32%] items-center">
-        <input className=" w-full placeholder-c-white bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] " type="text" />
+        <input disabled className=" w-full placeholder-c-white bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] " type="text" />
         </div>
      </div>
      <div className=" h-[50px] my-4  flex items-center justify-around">
@@ -120,7 +137,7 @@ const ExchangeSecurityInput = () => {
             <p className="text-[#FFFFFF] font-normal text-[14px]">Ref rate - </p>
         </div>
         <div className="flex justify-end w-[32%] items-center">
-        <input className=" w-full placeholder-c-white bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] " type="text" />
+        <input disabled className=" w-full placeholder-c-white bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] " type="text" />
         </div>
      </div>
      <div className=" h-[50px] my-4  flex items-center justify-around">
@@ -131,7 +148,7 @@ const ExchangeSecurityInput = () => {
           
         </div>
         <div className="flex justify-end w-[32%] items-center">
-        <select className=" w-full  bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] text-white " ></select>
+        <select disabled className=" w-full  bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] text-white " ></select>
         </div>
      </div>
      <div className=" h-[50px] my-4  flex items-center justify-around">
@@ -140,7 +157,7 @@ const ExchangeSecurityInput = () => {
         </div>
     
         <div className="flex justify-end w-[47%] items-center">
-        <input className=" w-full placeholder-c-white bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] " type="text" />
+        <input disabled className=" w-full placeholder-c-white bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] " type="text" />
         </div>
      </div>
      <div className=" h-[50px] my-4  flex items-center justify-around">
@@ -149,7 +166,7 @@ const ExchangeSecurityInput = () => {
         </div>
     
         <div className="flex justify-end w-[47%] items-center">
-        <input className=" w-full placeholder-c-white bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] " type="text" />
+        <input disabled className=" w-full placeholder-c-white bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] " type="text" />
         </div>
      </div>
      <div className=" h-[50px] my-4  flex items-center justify-around">
@@ -158,7 +175,7 @@ const ExchangeSecurityInput = () => {
         </div>
     
         <div className="flex justify-end w-[47%] items-center">
-        <input className=" w-full placeholder-c-white bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] " type="text" />
+        <input disabled className=" w-full placeholder-c-white bg-transparent  border-2 border-[#CAC4D0]  rounded-lg h-[48px] " type="text" />
         </div>
      </div>
   </div>
@@ -178,4 +195,4 @@ const ExchangeSecurityInput = () => {
   );
 };
 
-export default ExchangeSecurityInput;
+export default ExchangePairInput;

@@ -13,7 +13,22 @@ export class ExchangePairRepository{
             timezone: props.timezone,
           };
         const reqestDto=new HttpRequestDto(url,params,null);
+  
      
+      
+        return this.httpClient.get(reqestDto,true)
+   
+        
+    }
+    public async getSingleExchangePair<T>(
+        id:string
+    ):Promise<HttpResponseDto<T>>{
+        const url:string=`${BaseUrl}/${ExchangePair.getExchangePair}${id}`;
+        // const params = {
+        //     timezone: props.timezone,
+        //   };
+        const reqestDto=new HttpRequestDto(url,null,null);
+        console.log("from repo"+this.httpClient.get(reqestDto,true));
       
         return this.httpClient.get(reqestDto,true)
    

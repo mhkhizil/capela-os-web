@@ -5,6 +5,8 @@ export type exchangePair = {
   acom_margin: number;
   sequence: number;
   status: string;
+  created_at: string | null;
+  updated_at: string;
   base_security: {
     id: number;
     asset_code: string;
