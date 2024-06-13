@@ -1,6 +1,6 @@
 'use client'
-import { useQuery } from "@tanstack/react-query";
-import { exchangePair, exchangeRateUpdate } from "../core/data/dto/exchangePairDto";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { exchangePair, exchangeRateUpdate, exchangeUpdateData } from "../core/data/dto/exchangePairDto";
 
 
 
@@ -42,7 +42,7 @@ export const useGetSingleExchangePair = (id:string) => {
         throw new Error("Cannot fetch exchange pair list!");
       }
       const data = await response.json();
-            console.log("Hook"+data?.data,response);
+            // console.log("Hook"+data?.data,response);
             
       return data?.data?.response as exchangePair;
       
@@ -66,7 +66,7 @@ export const useGetAllExchangeRateUpdateList = () => {
         throw new Error("Cannot fetch exchange pair list!");
       }
       const data = await response.json();
-            console.log("Hook"+data);
+            // console.log("Hook"+data);
             
       return data?.data?.response as exchangeRateUpdate[];
       
@@ -75,4 +75,33 @@ export const useGetAllExchangeRateUpdateList = () => {
     retry: false,
    enabled:true
   });
+};
+export const useUpdateExchangePair = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    {
+      mutationFn: async (updateData: { id: string; data: exchangeUpdateData }) => {
+        
+        const response = await fetch(`/api/exchangePair/updateExchangePair/`, {
+          method: "POST",
+          body: JSON.stringify(updateData),
+        });
+  
+        if (!response.ok) {
+          throw new Error("Failed to update exchange pair!");
+        }
+  
+        const updatedData = await response.json();
+        return updatedData?.data?.response as exchangePair;
+      },
+      onSuccess: () => {
+        queryClient.invalidateQueries({
+          queryKey: ["exchangePair"],
+          refetchType: "active",
+        });
+      },
+    }
+  
+  );
 };

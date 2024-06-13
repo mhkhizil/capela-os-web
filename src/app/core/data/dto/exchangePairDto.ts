@@ -34,6 +34,10 @@ export type exchangePair = {
     status: string;
   };
 };
+export type exchangeUpdateData={
+  acom_margin?: number ,
+  sequence?: number
+}
 export type exchangeRateUpdate = {
   id: number;
   base_security_id: number;
