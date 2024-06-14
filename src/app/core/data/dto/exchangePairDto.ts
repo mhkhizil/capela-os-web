@@ -37,6 +37,12 @@ export type exchangePair = {
 export type exchangeUpdateData={
   acom_margin?: number ,
   sequence?: number
+};
+export type exchangeCreateData={
+  base_security_id: number,
+  quote_security_id: number,
+  acom_margin: number ,
+  sequence: number,
 }
 export type exchangeRateUpdate = {
   id: number;

@@ -1,7 +1,7 @@
 import { HttpClient } from "@/app/util/httpClient";
 import { HttpRequestDto, HttpResponseDto } from "../dto/httpRequestDto";
 import { ExchangePair, BaseUrl } from "../../constants/apiEndpoints";
-import { exchangeUpdateData } from "../dto/exchangePairDto";
+import { exchangeCreateData, exchangeUpdateData } from "../dto/exchangePairDto";
 
 export class ExchangePairRepository{
     protected httpClient: HttpClient = new HttpClient();
@@ -47,6 +47,21 @@ export class ExchangePairRepository{
         console.log("from repo"+this.httpClient.put(reqestDto,true));
       
         return this.httpClient.put(reqestDto,true)
+   
+        
+    }
+    public async createExchangePair<T>(
+       
+        data:exchangeCreateData
+    ):Promise<HttpResponseDto<T>>{
+        const url:string=`${BaseUrl}/${ExchangePair.getExchangePair}`;
+        // const params = {
+        //     timezone: props.timezone,
+        //   };
+        const reqestDto=new HttpRequestDto(url,null,data);
+        // console.log("from repo"+this.httpClient.post(reqestDto,true));
+      
+        return this.httpClient.post(reqestDto,true)
    
         
     }

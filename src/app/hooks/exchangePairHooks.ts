@@ -1,6 +1,7 @@
 'use client'
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { exchangePair, exchangeRateUpdate, exchangeUpdateData } from "../core/data/dto/exchangePairDto";
+import { stringify } from "querystring";
 
 
 
@@ -99,6 +100,37 @@ export const useUpdateExchangePair = () => {
         queryClient.invalidateQueries({
           queryKey: ["exchangePair"],
           refetchType: "active",
+        });
+      },
+    }
+  
+  );
+};
+export const useCreateExchangePair = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation(
+    {
+      mutationFn: async (createData:  exchangeUpdateData ) => {
+        
+        const response = await fetch(`/api/exchangePair/createExchangePair/`, {
+          method: "POST",
+          body: JSON.stringify(createData),
+        });
+        console.log(response);
+        
+  
+        if (!response.ok) {
+          throw new Error("Failed to create exchange pair!");
+        }
+  
+        const createdData = await response.json();
+        return createdData?.data?.response as exchangePair;
+      },
+      onSuccess: () => {
+        queryClient.invalidateQueries({
+          queryKey: ["exchangePair"]
+          
         });
       },
     }
