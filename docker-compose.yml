@@ -7,8 +7,5 @@ services:
       dockerfile: Dockerfile
     ports:
       - "3000:3000"
-    volumes:
-      - ./:/app
-      - /app/node_modules
     environment:
       - NEXTAUTH_SECRET="2htLGoj70Ek3mkvyaEb+cusbxwjpTv+zJ94zPRDPajc="
