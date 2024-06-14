@@ -59,7 +59,7 @@ export class ExchangePairRepository{
         //     timezone: props.timezone,
         //   };
         const reqestDto=new HttpRequestDto(url,null,data);
-        // console.log("from repo"+this.httpClient.post(reqestDto,true));
+        console.log("from repo"+this.httpClient.post(reqestDto,true));
       
         return this.httpClient.post(reqestDto,true)
    
