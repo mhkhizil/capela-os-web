@@ -1,8 +1,8 @@
 'use client'
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 
 import { TransformJson } from "../util/jsonTransformer";
-import { exchangeSecurity } from "../core/data/dto/assetDto";
+import { exchangeSecurity, exchangeSecurityCreateSchema } from "../core/data/dto/assetDto";
 
 
 export const useGetAllAssets = () => {
@@ -27,9 +27,9 @@ export const useGetAllAssets = () => {
     
   });
 };
-export const useGetAsset = (assetId:string) => {
+export const useGetAsset = (updateData:string) => {
   return useQuery({
-    queryKey: ['exchangeSecurity',assetId],
+    queryKey: ['exchangeSecurity',updateData],
     queryFn: async ({queryKey}):Promise<exchangeSecurity> => {
       const response = await fetch(`/api/assets/getAsset/`, {
         method: "POST",
@@ -48,6 +48,64 @@ export const useGetAsset = (assetId:string) => {
       
     },
     refetchOnWindowFocus: false,
+    retry: false,
+    
+  });
+};
+
+export const useUpdateAsset = () => {
+  return useMutation({
+    mutationKey: ['exchangeSecurity'],
+    mutationFn: async (updateData:exchangeSecurity | null):Promise<exchangeSecurity> => {
+      if(!updateData){
+        throw new Error("Data cannot be empty");
+      }
+      const response = await fetch(`/api/assets/updateAsset/`, {
+        method: "PUT",
+        body: JSON.stringify(updateData),
+        
+      });
+      
+      
+      if (response?.status == 404) {
+        throw new Error("Cannot fetch exchange security asset!");
+      }
+      const data = await response.json();
+            console.log(data);
+            
+      return data?.data?.response as exchangeSecurity;
+      
+    },
+    
+    retry: false,
+    
+  });
+};
+
+export const UseCreateUpdateAsset = () => {
+  return useMutation({
+    mutationKey: ['exchangeSecurity'],
+    mutationFn: async (updateData:exchangeSecurityCreateSchema | null):Promise<exchangeSecurity> => {
+      if(!updateData){
+        throw new Error("Data cannot be empty");
+      }
+      const response = await fetch(`/api/assets/createAsset/`, {
+        method: "POST",
+        body: JSON.stringify(updateData),
+        
+      });
+      
+      
+      if (response?.status == 404) {
+        throw new Error("Cannot fetch exchange security asset!");
+      }
+      const data = await response.json();
+            console.log(data);
+            
+      return data?.data?.response as exchangeSecurity;
+      
+    },
+    
     retry: false,
     
   });
