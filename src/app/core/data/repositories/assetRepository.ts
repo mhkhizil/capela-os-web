@@ -1,6 +1,12 @@
 import { HttpClient } from "@/app/util/httpClient";
 import { HttpRequestDto, HttpResponseDto } from "../dto/httpRequestDto";
-import { AssetEndpoint, BaseUrl } from "../../constants/apiEndpoints";
+import {
+  AssetCategoryEndpoint,
+  AssetClassEndpoint,
+  AssetEndpoint,
+  AssetTypeEndpoint,
+  BaseUrl,
+} from "../../constants/apiEndpoints";
 import {
   exchangeSecurity,
   exchangeSecurityCreateSchema,
@@ -63,7 +69,7 @@ export class AssetRepository {
     //     currency: props.currency,
     //     bureau_account_id: props.bureau_account_id
     // }
-    console.log(props)
+    // console.log(props)
     const body = {
       ...props,
     };
@@ -71,5 +77,54 @@ export class AssetRepository {
     const reqestDto = new HttpRequestDto(url, null, body);
 
     return this.httpClient.post(reqestDto, true);
+  }
+
+  public async getExchangeSecurityClassesByCategoryId<T>(
+    id: string
+  ): Promise<HttpResponseDto<T>> {
+    // console.log('repo layer '+props);
+
+    const url: string = `${BaseUrl}/${AssetCategoryEndpoint.getCategory}/${id}/asset-classes`;
+    const reqestDto = new HttpRequestDto(url, null, null);
+
+    return this.httpClient.get(reqestDto, true);
+  }
+  public async getExchangeSecurityTypesByClassesId<T>(
+    id: string
+  ): Promise<HttpResponseDto<T>> {
+    // console.log('repo layer '+props);
+
+    const url: string = `${BaseUrl}/${AssetClassEndpoint.getAsset}/${id}/types`;
+    const reqestDto = new HttpRequestDto(url, null, null);
+
+    return this.httpClient.get(reqestDto, true);
+  }
+  
+
+  public async getAllAssetCategories<T>(): Promise<HttpResponseDto<T>> {
+    // console.log('repo layer '+props);
+
+    const url: string = `${BaseUrl}/${AssetCategoryEndpoint.getCategory}`;
+    const reqestDto = new HttpRequestDto(url, null, null);
+    console.log(reqestDto.body)
+    return this.httpClient.get(reqestDto, true);
+  }
+
+  public async getAllAssetClasses<T>(): Promise<HttpResponseDto<T>> {
+    // console.log('repo layer '+props);
+
+    const url: string = `${BaseUrl}/${AssetClassEndpoint.getAsset}`;
+    const reqestDto = new HttpRequestDto(url, null, null);
+
+    return this.httpClient.get(reqestDto, true);
+  }
+
+  public async getAllAssetTypes<T>(): Promise<HttpResponseDto<T>> {
+    // console.log('repo layer '+props);
+
+    const url: string = `${BaseUrl}/${AssetTypeEndpoint.getAssetTypes}`;
+    const reqestDto = new HttpRequestDto(url, null, null);
+
+    return this.httpClient.get(reqestDto, true);
   }
 }

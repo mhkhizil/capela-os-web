@@ -2,7 +2,7 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 
 import { TransformJson } from "../util/jsonTransformer";
-import { exchangeSecurity, exchangeSecurityCreateSchema } from "../core/data/dto/assetDto";
+import { asset_category, asset_class, asset_type, exchangeSecurity, exchangeSecurityCreateSchema } from "../core/data/dto/assetDto";
 
 
 export const useGetAllAssets = () => {
@@ -36,13 +36,13 @@ export const useGetAsset = (updateData:string) => {
         body: JSON.stringify({ id:queryKey[1]}),
         
       });
-      console.log(queryKey[1]);
+      
       
       if (response?.status == 404) {
         throw new Error("Cannot fetch exchange security asset!");
       }
       const data = await response.json();
-            console.log(data);
+            
             
       return data?.data?.response as exchangeSecurity;
       
@@ -108,5 +108,69 @@ export const UseCreateUpdateAsset = () => {
     
     retry: false,
     
+  });
+};
+
+export const useGetAllAssetTypes = () => {
+  return useQuery({
+    queryKey: ["asset_type"],
+    queryFn: async (): Promise<asset_type[]> => {
+      const response = await fetch(`/api/asset-types/getAllAssetTypes`, {
+        method: "GET",
+      });
+      if (response?.status == 404) {
+        throw new Error("Cannot fetch asset types!");
+      }
+      const data = await response.json();
+      
+      return data?.data?.response as asset_type[];
+    },
+    refetchOnWindowFocus: false,
+    retry: false,
+    
+  });
+};
+
+export const useGetAllAssetCategories = () => {
+  return useQuery({
+    queryKey: ["asset_type"],
+    queryFn: async (): Promise<asset_category[]> => {
+      const response = await fetch(`/api/asset-category/getAllAssetCategories`, {
+        method: "GET",
+      });
+      if (response?.status == 404) {
+        throw new Error("Cannot fetch asset types!");
+      }
+      const data = await response.json();
+      
+      return data?.data?.response as asset_category[];
+    },
+    refetchOnWindowFocus: false,
+    retry: false,
+    
+  });
+};
+
+export const useGetAssetClassesByCategoryId = (id:number | null) => {
+  return useQuery({
+    queryKey: ["asset_class_by_categoryId",id],
+    queryFn: async (): Promise<asset_class[]> => {
+      console.log("calling classes")
+      const response = await fetch(`/api/asset-category/getAssetClassesByCategoryId`, {
+        method: "POST",
+        body: JSON.stringify({id:id}),
+      });
+      if (response?.status == 404) {
+        console.log("error occurs")
+        throw new Error("Cannot fetch asset classes!");
+      }
+      const data = await response.json();
+      console.log(data)
+      return data?.data?.response as asset_class[];
+    },
+    
+    refetchOnWindowFocus: false,
+    retry: false,
+    enabled: id ?  true:false
   });
 };

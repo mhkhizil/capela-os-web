@@ -22,6 +22,18 @@ export const AssetEndpoint={
   createAsset:"v1/assets",
   updateAsset:"v1/assets",
 }
+export const AssetCategoryEndpoint={
+  getCategory:"v1/asset-categories",
+  
+}
+export const AssetClassEndpoint={
+  getAsset:"v1/assets-classes",
+  
+}
+export const AssetTypeEndpoint={
+  getAssetTypes:"v1/asset-types",
+  
+}
 export const ExchangePair={
   getExchangePair:"v1/exchange-pairs/",
   getRateUpdateList:"v1/exchange-pairs/capellaos"

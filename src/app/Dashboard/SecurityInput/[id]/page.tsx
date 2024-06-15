@@ -2,10 +2,15 @@
 import CapellaSelect, {
   SelectOption,
 } from "@/app/component/CapellaSelect/CapellaSelect";
-import { exchangeSecurity } from "@/app/core/data/dto/assetDto";
 import {
-  UseCreateUpdateAsset,
+  asset_category,
+  asset_class,
+  exchangeSecurity,
+} from "@/app/core/data/dto/assetDto";
+import {
+  useGetAllAssetCategories,
   useGetAsset,
+  useGetAssetClassesByCategoryId,
   useUpdateAsset,
 } from "@/app/hooks/assetHooks";
 import { useRouter } from "next/navigation";
@@ -15,9 +20,12 @@ import Image from "next/image";
 
 const SecurityInput = ({ params }: { params: { id: string } }) => {
   const [categories, setCategories] = useState<SelectOption[]>([]);
+  const [selectedCategory, setSelectedCategory] = useState<asset_category>();
+  const [selectedClass, setSelectedClass] = useState<asset_class>();
   const [types, setTypes] = useState<SelectOption[]>([]);
   const [classes, setClasses] = useState<SelectOption[]>([]);
   const router = useRouter();
+
   const {
     register,
     handleSubmit,
@@ -28,35 +36,66 @@ const SecurityInput = ({ params }: { params: { id: string } }) => {
   } = useForm<exchangeSecurity>();
   const { data } = useGetAsset(params.id);
   const updateSecurityData = useUpdateAsset();
-  const createSecurityData = UseCreateUpdateAsset();
+  const assetCategoryList = useGetAllAssetCategories();
+  const assetClassList = useGetAssetClassesByCategoryId(
+    selectedCategory?.id || null
+  );
+  useEffect(() => {
+    const currentCategories = assetCategoryList.data?.map((type) => {
+      return {
+        label: type.name,
+        value: type.id.toString(),
+      };
+    });
+    if (currentCategories) {
+      setCategories(currentCategories);
+    }
+  }, [assetCategoryList.data]);
+
+  useEffect(() => {
+    console.log("class list changes");
+    if (assetClassList?.data) {
+      const currentClasses = assetClassList.data?.map((type) => {
+        return {
+          label: type.name,
+          value: type.id.toString(),
+        };
+      });
+      if (currentClasses) {
+        setClasses(currentClasses);
+      }
+      
+        setSelectedClass(assetClassList?.data?.[0]);
+     
+    }
+  }, [assetClassList.data]);
 
   const updateData = () => {
     updateSecurityData.mutate(data || null);
   };
   const submitUpdateData = handleSubmit(async (credentials) => {
     updateSecurityData.mutate(credentials);
-    // createSecurityData.mutate({
-    //   security_code: "test code",
-    //   security_name: "test name",
-    //   security_number: "91",
-    //   bureau_account_id: 1234,
-    //   currency: "test currency",
-    //   asset_type_id: 0,
-    //   issuer: "test issuer",
-    //   sub_division: "test sub division",
-    //   unit: "test unit",
-    // });
   });
 
   useEffect(() => {
     reset(data);
+    setSelectedCategory(data?.asset_category);
+    setSelectedClass(data?.asset_class);
   }, [data, reset]);
 
   const onCategorySelected = (selectedValue: string) => {
-    console.log(selectedValue);
+    setSelectedCategory(
+      assetCategoryList?.data?.filter(
+        (category) => category.id === parseInt(selectedValue)
+      )[0]
+    );
   };
   const onClassSelected = (selectedValue: string) => {
-    console.log(selectedValue);
+    setSelectedClass(
+      assetClassList?.data?.filter(
+        (currentClass) => currentClass.id === parseInt(selectedValue)
+      )[0]
+    );
   };
   const onTypeSelected = (selectedValue: string) => {
     console.log(selectedValue);
@@ -73,13 +112,13 @@ const SecurityInput = ({ params }: { params: { id: string } }) => {
             </div>
           </div> */}
           <div className=" w-[50%] relative h-[240px]">
-            <div className="flex absolute bottom-0  w-[80%] h-[230px] border-2 border-white items-center justify-center">
+            <div className="flex absolute bottom-0  w-[80%] h-[230px] border-[1px] flex-col border-white items-center justify-center rounded-[8px] gap-y-[10px]">
               {data && (
                 <Image
                   className={`  w-[150px] h-[150px] object-cover rounded-full`}
                   width={40}
                   height={40}
-                  src={data?.icon}
+                  src={data?.icon ? data?.icon:""}
                   alt=""
                 />
               )}
@@ -110,6 +149,17 @@ const SecurityInput = ({ params }: { params: { id: string } }) => {
         <div className=" flex flex-col items-start justify-start">
           <div className="flex w-full flex-col  gap-y-[15px] ">
             <div className="h-[48px] flex items-center justify-between ">
+              <div className="  text-[#FFFFFF] ">Security Number</div>
+              <input
+                className="rounded-lg h-[48px] placeholder-c-white bg-transparent w-[39%] border-2 border-[#CAC4D0] text-white p-2 "
+                type="text"
+                {...register("asset_number", {
+                  required: "security number is required",
+                })}
+                // value={data?.asset_name}
+              />
+            </div>
+            <div className="h-[48px] flex items-center justify-between ">
               <div className="  text-[#FFFFFF] ">Financial Security Name</div>
               <input
                 className="rounded-lg h-[48px] placeholder-c-white bg-transparent w-[39%] border-2 border-[#CAC4D0] text-white p-2 "
@@ -138,7 +188,11 @@ const SecurityInput = ({ params }: { params: { id: string } }) => {
               <div className="flex w-[39%]">
                 <CapellaSelect
                   onSelect={onCategorySelected}
-                  // options={categories}
+                  options={categories}
+                  value={{
+                    value: selectedCategory?.id.toString() || "",
+                    label: selectedCategory?.name || "",
+                  }}
                 />
               </div>
             </div>
@@ -147,7 +201,11 @@ const SecurityInput = ({ params }: { params: { id: string } }) => {
               <div className=" w-[39%]">
                 <CapellaSelect
                   onSelect={onClassSelected}
-                  // options={classes}
+                  options={classes}
+                  value={{
+                    value: selectedClass?.id.toString() || "",
+                    label: selectedClass?.name || "",
+                  }}
                 />
               </div>
             </div>
@@ -156,7 +214,11 @@ const SecurityInput = ({ params }: { params: { id: string } }) => {
               <div className=" w-[39%]">
                 <CapellaSelect
                   onSelect={onTypeSelected}
-                  //  options={types}
+                  options={types}
+                  value={{
+                    value: data?.asset_type?.id.toString() || "",
+                    label: data?.asset_type?.name || "",
+                  }}
                 />
               </div>
             </div>

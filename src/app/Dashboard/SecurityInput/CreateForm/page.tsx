@@ -3,11 +3,13 @@ import CapellaSelect, {
   SelectOption,
 } from "@/app/component/CapellaSelect/CapellaSelect";
 import {
+  asset_type,
   exchangeSecurity,
   exchangeSecurityCreateSchema,
 } from "@/app/core/data/dto/assetDto";
 import {
   UseCreateUpdateAsset,
+  useGetAllAssetTypes,
   useGetAsset,
   useUpdateAsset,
 } from "@/app/hooks/assetHooks";
@@ -15,6 +17,7 @@ import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import Image from "next/image";
+import { useQuery } from "@tanstack/react-query";
 
 const SecurityInputCreateForm = () => {
   const [categories, setCategories] = useState<SelectOption[]>([]);
@@ -28,13 +31,23 @@ const SecurityInputCreateForm = () => {
     formState: { errors, isSubmitting, isValid },
     setFocus,
     reset,
+    setValue,
   } = useForm<exchangeSecurityCreateSchema>();
 
+  const assetTypes = useGetAllAssetTypes();
+  // console.log(assetTypes.data)
+  useEffect(() => {
+    const currentTypes = assetTypes.data?.map((type) => {
+      return {
+        label: type.name,
+        value: type.id.toString(),
+      };
+    });
+    if (currentTypes) setTypes(currentTypes);
+  }, [assetTypes.data]);
   const createSecurityData = UseCreateUpdateAsset();
 
   const submitUpdateData = handleSubmit(async (credentials) => {
-    console.log(errors)
-    console.log(credentials)
     // createSecurityData.mutate({
     //   security_code: "test code",
     //   security_name: "test name",
@@ -46,6 +59,12 @@ const SecurityInputCreateForm = () => {
     //   sub_division: "test sub division",
     //   unit: "test unit",
     // });
+    credentials.currency = "sdf";
+    credentials.security_number = "12";
+
+    console.log(credentials);
+    // credentials.bureau_account_id=null
+    createSecurityData.mutate(credentials);
   });
 
   const onCategorySelected = (selectedValue: string) => {
@@ -55,6 +74,7 @@ const SecurityInputCreateForm = () => {
     console.log(selectedValue);
   };
   const onTypeSelected = (selectedValue: string) => {
+    setValue("asset_type_id", parseInt(selectedValue));
     console.log(selectedValue);
   };
 
@@ -63,13 +83,9 @@ const SecurityInputCreateForm = () => {
       <div className="flex w-[50%] "></div>
       <div className="flex min-w-[50%]  flex-col pl-[20px]  pr-[40px] flex-shrink-0">
         <div className="flex-shrink-0 flex items-end justify-start mb-[32px]">
-          {/* <div className=" w-[50%] h-[240px]   border-2 border-[#CAC4D0] rounded-lg">
-            <div className="  text-center my-14 font-light  text-8xl text-[#FFFFFF]">
-              +
-            </div>
-          </div> */}
+          
           <div className=" w-[50%] relative h-[240px]">
-            <div className="flex absolute bottom-0  w-[80%] h-[230px] border-2 border-white items-center justify-center">
+            <div className="flex absolute bottom-0  w-[80%] h-[230px] border-[1px] flex-col border-white items-center justify-center rounded-[8px] gap-y-[10px]">
               {/* {data && (
                 <Image
                   className={`  w-[150px] h-[150px] object-cover rounded-full`}
@@ -79,6 +95,29 @@ const SecurityInputCreateForm = () => {
                   alt=""
                 />
               )} */}
+              <div className="  text-center  font-light  text-[14px] text-[#FFFFFF]">
+                upload
+              </div>
+              <div className=" flex w-full items-center justify-center text-center  font-light  text-[14px] text-[#FFFFFF]">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="36"
+                  height="34"
+                  viewBox="0 0 36 34"
+                  fill="none"
+                >
+                  <path
+                    d="M17.9999 1.61539V32.3846M34.6666 17H1.33325"
+                    stroke="white"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+              <div className="  text-center  font-light  text-[14px] text-[#FFFFFF]">
+                Icon
+              </div>
             </div>
           </div>
           <div className="w-[60%] flex-col items-center justify-end ">
@@ -105,6 +144,17 @@ const SecurityInputCreateForm = () => {
         </div>
         <div className=" flex flex-col items-start justify-start">
           <div className="flex w-full flex-col  gap-y-[15px] ">
+          <div className="h-[48px] flex items-center justify-between ">
+              <div className="  text-[#FFFFFF] ">Security Number</div>
+              <input
+                className="rounded-lg h-[48px] placeholder-c-white bg-transparent w-[39%] border-2 border-[#CAC4D0] text-white p-2 "
+                type="text"
+                {...register("security_number", {
+                  required: "security number is required",
+                })}
+                // value={data?.asset_name}
+              />
+            </div>
             <div className="h-[48px] flex items-center justify-between ">
               <div className="  text-[#FFFFFF] ">Financial Security Name</div>
               <input
@@ -150,10 +200,7 @@ const SecurityInputCreateForm = () => {
             <div className="h-[48px] flex items-center justify-between">
               <div className="  text-[#FFFFFF] ">Type</div>
               <div className=" w-[39%]">
-                <CapellaSelect
-                  onSelect={onTypeSelected}
-                  //  options={types}
-                />
+                <CapellaSelect onSelect={onTypeSelected} options={types} />
               </div>
             </div>
             <div className="h-[48px] flex items-center justify-between">

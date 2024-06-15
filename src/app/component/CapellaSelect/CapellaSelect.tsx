@@ -10,7 +10,7 @@ const defaultOptions = [
   { value: "options 2", label: "options 2" },
   { value: "options 3", label: "options 3" },
 ];
-const CapellaSelect = ({onSelect,options=defaultOptions,defaultValue={value:"",label:""}}:{onSelect:(selectedValue:string)=>void,options?:SelectOption[],defaultValue?:SelectOption}) => {
+const CapellaSelect = ({onSelect,options=defaultOptions,value={value:"",label:""}}:{onSelect:(selectedValue:string)=>void,options?:SelectOption[],value?:SelectOption}) => {
   const onChange = (selectedOption: any) => {
     onSelect(selectedOption?.value || "")
   };
@@ -19,8 +19,8 @@ const CapellaSelect = ({onSelect,options=defaultOptions,defaultValue={value:"",l
       <Select
         options={options}
         onChange={onChange}
-        defaultValue={{value:"",label:""}}
-        
+        value={value}
+        // value={}
         styles={{
           control: (base, props) => ({
             ...base,
