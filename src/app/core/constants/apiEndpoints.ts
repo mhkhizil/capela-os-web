@@ -26,3 +26,8 @@ export const ExchangePair={
   getExchangePair:"v1/exchange-pairs/",
   getRateUpdateList:"v1/exchange-pairs/capellaos"
 }
+
+export const OrderBooksEndpoint={
+  getOrderBooks:'v1/order-books',
+  updateExchangeRate:'v1/order-books'
+}
