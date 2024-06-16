@@ -3,6 +3,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 
 import { TransformJson } from "../util/jsonTransformer";
 import { asset_category, asset_class, asset_type, exchangeSecurity, exchangeSecurityCreateSchema } from "../core/data/dto/assetDto";
+import { useRouter } from "next/navigation";
 
 
 export const useGetAllAssets = () => {
@@ -54,6 +55,7 @@ export const useGetAsset = (updateData:string) => {
 };
 
 export const useUpdateAsset = () => {
+  const router=useRouter()
   return useMutation({
     mutationKey: ['exchangeSecurity'],
     mutationFn: async (updateData:exchangeSecurity | null):Promise<exchangeSecurity> => {
@@ -78,11 +80,15 @@ export const useUpdateAsset = () => {
     },
     
     retry: false,
-    
-  });
+    onSettled:()=>{
+      router.push(`/Dashboard/ExchangeSecurity`)
+    }
+  },
+);
 };
 
 export const UseCreateUpdateAsset = () => {
+  const router=useRouter()
   return useMutation({
     mutationKey: ['exchangeSecurity'],
     mutationFn: async (updateData:exchangeSecurityCreateSchema | null):Promise<exchangeSecurity> => {
@@ -107,7 +113,9 @@ export const UseCreateUpdateAsset = () => {
     },
     
     retry: false,
-    
+    onSettled:()=>{
+      router.push(`/Dashboard/ExchangeSecurity`)
+    }
   });
 };
 
