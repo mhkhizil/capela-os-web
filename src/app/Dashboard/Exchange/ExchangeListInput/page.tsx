@@ -20,6 +20,18 @@ const ExchangeListInput = () => {
       [name]: value,
     });
   };
+  function handleAddClick() {
+    setInputController((prevInputController) => [
+      ...prevInputController,
+      { id: prevInputController.length + 1 },
+    ]);
+  }
+
+function handleRemoveClick(id:number) {
+  setInputController((prevInputController) =>
+    prevInputController.filter((item) => item.id !== id)
+  );
+}
   useEffect(() => {
     if (currentInput !== previousInput) {
       setdeleteController3(true);
@@ -459,7 +471,7 @@ const ExchangeListInput = () => {
         <p className="text-black  font-normal text-[14px]">
           Do you want to delete ?
         </p>
-        <p className="text-red-500  underline  font-normal text-[14px]">
+        <p onClick={()=>handleRemoveClick(input?.id)} className="text-red-500  underline  font-normal text-[14px]">
           Delete
         </p>
       </div>
@@ -469,15 +481,10 @@ const ExchangeListInput = () => {
               ))}
                 <div className=" h-[50px] my-4  flex items-center justify-around">
                   <div
-                    onClick={() => {
-                      setInputController((prevInputController) => [
-                        ...prevInputController,
-                        { id: prevInputController.length + 1 }, 
-                      ]);
-                    }}
-                    className=" flex justify-start w-[55%] items-center"
+                    onClick={handleAddClick}
+                    className=" cursor-pointer flex justify-start w-[55%] items-center"
                   >
-                    <p className="text-[#FFFFFF]  font-normal text-[20px]  border border-white p-1 text-start rounded-md">
+                    <p className=" cursor-pointer text-[#FFFFFF]  font-normal text-[20px]  border border-white p-1 text-start rounded-md">
                       +
                     </p>
                   </div>
@@ -719,7 +726,7 @@ const ExchangeListInput = () => {
         <p className="text-black  font-normal text-[14px]">
           Do you want to delete ?
         </p>
-        <p className="text-red-500  underline  font-normal text-[14px]">
+        <p onClick={()=>handleRemoveClick(input?.id)} className=" cursor-pointer text-red-500  underline  font-normal text-[14px]">
           Delete
         </p>
       </div>
@@ -729,12 +736,7 @@ const ExchangeListInput = () => {
               ))}
                 <div className=" h-[50px] my-4  flex items-center justify-around">
                   <div
-                    onClick={() => {
-                      setInputController((prevInputController) => [
-                        ...prevInputController,
-                        { id: prevInputController.length + 1 }, 
-                      ]);
-                    }}
+                    onClick={handleAddClick}
                     className=" flex justify-start w-[55%] items-center"
                   >
                     <p className="text-[#FFFFFF]  font-normal text-[20px]  border border-white p-1 text-start rounded-md">
