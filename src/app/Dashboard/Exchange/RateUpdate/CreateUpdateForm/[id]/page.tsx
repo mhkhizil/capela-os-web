@@ -5,7 +5,7 @@ import CapellaSelect, {
 } from "@/app/component/CapellaSelect/CapellaSelect";
 import CapellaButton from "@/app/component/theme/Capella-Button";
 import { createExchangeRateSchema } from "@/app/core/data/dto/orderBookDto";
-import { useGetAsset } from "@/app/hooks/assetHooks";
+
 import {
   useCreateExchangeRate,
   useGetBidAndAskList,
@@ -56,26 +56,23 @@ const RateUpdateForm = ({ params }: { params: { id: string } }) => {
     }
   };
 
-  const spreadDifference = () => {
-    let a: number = parseInt(
-      bidAskData?.data?.askList?.[0]?.listed_rate_display || "0"
-    );
-    let b: number = parseInt(
-      bidAskData?.data?.bidList?.[0]?.listed_rate_display || "0"
-    );
-    console.log(a - b);
-    return a - b;
+  const spreadDifferenceToFloat = (result: number) => {
+    return;
   };
 
+  if (!bidAskData?.data) {
+    return <></>;
+  }
+
   return (
-    <form className="flex  flex-shrink-0 " onSubmit={onSubmit}>
+    <form className=" flex  flex-shrink-0" onSubmit={onSubmit}>
       <div className="flex w-1/2 flex-col px-[60px] pt-[48px] flex-shrink-0 ">
         <div className="flex w-full font-[400] text-[14px] text-[#FFFFFF] mb-[112px] items-center">
           EXCHANGE RATE
         </div>
 
         {/* Ask data */}
-        <div className="flex w-full font-[400] text-[14px] text-[#FFFFFF] mb-[32px] ">
+        <div className="flex w-full font-[400] text-[14px] text-[#FFFFFF] mb-[32px]">
           <div className="flex  flex-col gap-y-[16px] w-full ">
             {repeat(9)?.map((index, i) => (
               <div className="flex w-full items-center" key={index + i}>
@@ -125,8 +122,29 @@ const RateUpdateForm = ({ params }: { params: { id: string } }) => {
           <div className="flex w-full justify-end border-t-[1px] border-b-[1px] border-spacing-1 border-dotted py-[16px]">
             <div className="mr-[80px]">Spread</div>
             <div className="mr-[63px]">0.00%</div>
-            {bidAskData?.isLoading && <div>{0}</div>}
-            {!bidAskData?.isLoading && <div>{spreadDifference()}</div>}
+
+            {!bidAskData?.isLoading && (
+              <div className="w-[9%] flex justify-end flex-shrink">
+                {(
+                  parseFloat(
+                    bidAskData?.data?.askList?.[0]?.listed_rate_display
+                      ? bidAskData?.data?.askList?.[0]?.listed_rate_display.replace(
+                          ",",
+                          ""
+                        )
+                      : "0"
+                  ) -
+                  parseFloat(
+                    bidAskData?.data?.bidList?.[0]?.listed_rate_display
+                      ? bidAskData?.data?.bidList?.[0]?.listed_rate_display.replace(
+                          ",",
+                          ""
+                        )
+                      : "0"
+                  )
+                ).toFixed(2)}
+              </div>
+            )}
           </div>
         </div>
 
@@ -173,7 +191,7 @@ const RateUpdateForm = ({ params }: { params: { id: string } }) => {
           </div>
         </div>
       </div>
-      <div className="flex w-1/2 flex-col pl-[60px] pr-[50px] pt-[128px] flex-shrink-0 ">
+      <div className="flex w-1/2 flex-col pl-[60px]  pt-[128px]  flex-shrink-0">
         <div className="flex w-full font-[400] text-[14px] text-[#FFFFFF] mb-[29px] items-center">
           My Last Update
         </div>
@@ -221,11 +239,11 @@ const RateUpdateForm = ({ params }: { params: { id: string } }) => {
             <div>traded or cancelled</div>
           </div>
         </div>
-        <div className="flex w-full mt-[464px] justify-end pb-[24px]">
+        <div className="flex w-full mt-[464px] justify-end pb-[24px] pr-[80px]">
           <CapellaButton
             type="button"
             onClick={() => router.back()}
-            className="w-[180px]  h-[48px] border-[2px] text-[14px] border-[#363E49] bg-transparent bg-[#363E49] mr-[208px] hover:bg-[#363E49] focus:outline-none focus:ring-[2px] focus:ring-[#FFFFFF]"
+            className="w-[180px]  h-[48px] border-[2px] text-[14px] border-[#363E49] bg-transparent bg-[#363E49] mr-[98px] hover:bg-[#363E49] focus:outline-none focus:ring-[2px] focus:ring-[#FFFFFF]"
           >
             Cancel
           </CapellaButton>
@@ -236,6 +254,7 @@ const RateUpdateForm = ({ params }: { params: { id: string } }) => {
             Submit
           </CapellaButton>
           <CapellaButton
+            onClick={() => router.back()}
             type="button"
             className="w-[180px]  h-[48px] border-[2px] text-[14px]  border-[#363E49] bg-transparent bg-[#363E49] mr-[3px] hover:bg-[#363E49] focus:outline-none focus:ring-[2px] focus:ring-[#FFFFFF]"
           >
