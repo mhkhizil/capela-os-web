@@ -35,6 +35,30 @@ export class ExchangeListService {
       return axiosError;
     }
   }
+  public async getSingleExchangePairList(
+ id:string
+  ): Promise<exchangeList | null | AxiosError> {
+    // const params = {
+    //   timezone: timezone,
+    // };
+
+    try {
+      const response: HttpResponseDto<{
+        title: string;
+        message: string;
+        exchange_pair_listing: exchangeList;
+      }> = await this.repository.getSingleExchangePairList(id);
+      if (response.status == 200) {
+        const result: exchangeList | null =
+          response.body?.exchange_pair_listing || null;
+        return result;
+      }
+      return null;
+    } catch (error) {
+      const axiosError = error as AxiosError;
+      return axiosError;
+    }
+  }
   // public async getAllRateUpdateList(
     
   // ): Promise<exchangePair[] | null | AxiosError> {

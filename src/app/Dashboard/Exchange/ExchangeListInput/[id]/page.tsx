@@ -1,5 +1,6 @@
 "use client";
 import ToggleButton from "@/app/component/theme/ToggleButton";
+import { useGetSingleExchangeList } from "@/app/hooks/exchangeListHooks";
 import React, { ChangeEvent, useEffect, useState } from "react";
 
 const ExchangeListInput = () => {
@@ -12,6 +13,9 @@ const ExchangeListInput = () => {
   const [deleteController1, setdeleteController1] = useState(false);
   const [deleteController2, setdeleteController2] = useState(false);
   const [deleteController3, setdeleteController3] = useState(false);
+  const {data}=useGetSingleExchangeList("1");
+  console.log(data);
+  
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
 

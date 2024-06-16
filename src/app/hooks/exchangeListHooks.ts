@@ -30,6 +30,29 @@ export const useGetAllExchangeList = () => {
    enabled:true
   });
 };
+export const useGetSingleExchangeList = (id:string) => {
+  return useQuery({
+    queryKey: ['exchangeList',id],
+    queryFn: async ({queryKey}):Promise<exchangeList> => {
+      const response = await fetch(`/api/exchangeList/getSingleExchangeList`, {
+        method: "POST",
+        body: JSON.stringify({ id:queryKey[1]}),
+        
+      });
+      if (response?.status == 404) {
+        throw new Error("Cannot fetch exchange  list!");
+      }
+      const data = await response.json();
+            console.log("Hook"+data);
+            
+      return data?.data?.response as exchangeList;
+      
+    },
+    refetchOnWindowFocus: false,
+    retry: false,
+   enabled:true
+  });
+};
 
 // export const useGetAllExchangeRateUpdateList = () => {
 //   return useQuery({

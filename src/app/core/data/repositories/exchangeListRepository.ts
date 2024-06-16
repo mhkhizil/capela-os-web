@@ -21,6 +21,22 @@ export class ExchangeListRepository{
    
         
     }
+    public async getSingleExchangePairList<T>(
+        id:string
+    ):Promise<HttpResponseDto<T>>{
+        const url:string=`${BaseUrl}/${ExchangeList.getExchangeList}${id}`;
+        console.log(url);
+        
+        // const params = {
+        //     timezone: props.timezone,
+        //   };
+        const reqestDto=new HttpRequestDto(url,null,null);
+     
+      
+        return this.httpClient.get(reqestDto,true)
+   
+        
+    }
     // public async getRateUpdateList<T>(
     //     props:any
     // ):Promise<HttpResponseDto<T>>{
