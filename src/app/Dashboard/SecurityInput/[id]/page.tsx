@@ -73,7 +73,7 @@ const SecurityInput = ({ params }: { params: { id: string } }) => {
   }, [assetClassList.data]);
 
   useEffect(() => {
-    console.log(assetTypeList.data)
+    
     if (assetTypeList?.data) {
       const currentTypes = assetTypeList.data?.map((type) => {
         return {
@@ -93,6 +93,9 @@ const SecurityInput = ({ params }: { params: { id: string } }) => {
     updateSecurityData.mutate(data || null);
   };
   const submitUpdateData = handleSubmit(async (credentials) => {
+    credentials.asset_category=selectedCategory
+    credentials.asset_class=selectedClass
+    credentials.asset_type=selectedType
     updateSecurityData.mutate(credentials);
   });
 

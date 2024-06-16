@@ -155,7 +155,7 @@ export const useGetAssetClassesByCategoryId = (id:number | null) => {
   return useQuery({
     queryKey: ["asset_class_by_categoryId",id],
     queryFn: async (): Promise<asset_class[]> => {
-      console.log("calling classes")
+      
       const response = await fetch(`/api/asset-category/getAssetClassesByCategoryId`, {
         method: "POST",
         body: JSON.stringify({id:id}),
@@ -165,7 +165,7 @@ export const useGetAssetClassesByCategoryId = (id:number | null) => {
         throw new Error("Cannot fetch asset classes!");
       }
       const data = await response.json();
-      console.log(data)
+      
       return data?.data?.response as asset_class[];
     },
     
@@ -189,7 +189,7 @@ export const useGetAssetTypesByClassId = (id:number | null) => {
         throw new Error("Cannot fetch asset classes!");
       }
       const data = await response.json();
-      console.log(data)
+      
       return data?.data?.response as asset_type[];
     },
     

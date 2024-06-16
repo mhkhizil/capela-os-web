@@ -3,14 +3,19 @@ import CapellaSelect, {
   SelectOption,
 } from "@/app/component/CapellaSelect/CapellaSelect";
 import {
+  asset_category,
+  asset_class,
   asset_type,
   exchangeSecurity,
   exchangeSecurityCreateSchema,
 } from "@/app/core/data/dto/assetDto";
 import {
   UseCreateUpdateAsset,
+  useGetAllAssetCategories,
   useGetAllAssetTypes,
   useGetAsset,
+  useGetAssetClassesByCategoryId,
+  useGetAssetTypesByClassId,
   useUpdateAsset,
 } from "@/app/hooks/assetHooks";
 import { useRouter } from "next/navigation";
@@ -21,6 +26,9 @@ import { useQuery } from "@tanstack/react-query";
 
 const SecurityInputCreateForm = () => {
   const [categories, setCategories] = useState<SelectOption[]>([]);
+  const [selectedCategory, setSelectedCategory] = useState<asset_category>();
+  const [selectedClass, setSelectedClass] = useState<asset_class>();
+  const [selectedType, setSelectedType] = useState<asset_type>();
   const [types, setTypes] = useState<SelectOption[]>([]);
   const [classes, setClasses] = useState<SelectOption[]>([]);
   const router = useRouter();
@@ -34,56 +42,101 @@ const SecurityInputCreateForm = () => {
     setValue,
   } = useForm<exchangeSecurityCreateSchema>();
 
-  const assetTypes = useGetAllAssetTypes();
-  // console.log(assetTypes.data)
+  const assetCategoryList = useGetAllAssetCategories();
+  const assetClassList = useGetAssetClassesByCategoryId(
+    selectedCategory?.id || null
+  );
+  const assetTypeList = useGetAssetTypesByClassId(selectedClass?.id || null);
+
   useEffect(() => {
-    const currentTypes = assetTypes.data?.map((type) => {
+    const currentCategories = assetCategoryList.data?.map((category) => {
       return {
-        label: type.name,
-        value: type.id.toString(),
+        label: category.name,
+        value: category.id.toString(),
       };
     });
-    if (currentTypes) setTypes(currentTypes);
-  }, [assetTypes.data]);
+    if (currentCategories) {
+      setCategories(currentCategories);
+    }
+    if(assetCategoryList.data){
+      if(assetCategoryList.data?.length > 0){
+        setSelectedCategory(assetCategoryList.data[0])
+      }
+    }
+  }, [assetCategoryList.data]);
+
+  useEffect(() => {
+    if (assetClassList?.data) {
+      const currentClasses = assetClassList.data?.map((currentClass) => {
+        return {
+          label: currentClass.name,
+          value: currentClass.id.toString(),
+        };
+      });
+      if (currentClasses) {
+        setClasses(currentClasses);
+      }
+
+      setSelectedClass(assetClassList?.data?.[0]);
+    }
+  }, [assetClassList.data]);
+
+  useEffect(() => {
+    
+    if (assetTypeList?.data) {
+      const currentTypes = assetTypeList.data?.map((type) => {
+        return {
+          label: type.name,
+          value: type.id.toString(),
+        };
+      });
+      if (currentTypes) {
+        setTypes(currentTypes);
+      }
+
+      setSelectedType(assetTypeList?.data?.[0]);
+      setValue("asset_type_id", assetTypeList?.data?.[0].id);
+    }
+  }, [assetTypeList.data,setValue]);
+  
   const createSecurityData = UseCreateUpdateAsset();
 
-  const submitUpdateData = handleSubmit(async (credentials) => {
-    // createSecurityData.mutate({
-    //   security_code: "test code",
-    //   security_name: "test name",
-    //   security_number: "91",
-    //   bureau_account_id: 1234,
-    //   currency: "test currency",
-    //   asset_type_id: 0,
-    //   issuer: "test issuer",
-    //   sub_division: "test sub division",
-    //   unit: "test unit",
-    // });
-    credentials.currency = "sdf";
-    credentials.security_number = "12";
+  const submitCreateData = handleSubmit(async (credentials) => {
+    credentials.currency = "None";
 
     console.log(credentials);
-    // credentials.bureau_account_id=null
+
     createSecurityData.mutate(credentials);
   });
 
   const onCategorySelected = (selectedValue: string) => {
-    console.log(selectedValue);
+    setSelectedCategory(
+      assetCategoryList?.data?.filter(
+        (category) => category.id === parseInt(selectedValue)
+      )[0]
+    );
   };
   const onClassSelected = (selectedValue: string) => {
-    console.log(selectedValue);
+    setSelectedClass(
+      assetClassList?.data?.filter(
+        (currentClass) => currentClass.id === parseInt(selectedValue)
+      )[0]
+    );
   };
   const onTypeSelected = (selectedValue: string) => {
     setValue("asset_type_id", parseInt(selectedValue));
-    console.log(selectedValue);
+    setSelectedType(
+      assetTypeList?.data?.filter(
+        (currentType) => currentType.id === parseInt(selectedValue)
+      )[0]
+    );
   };
 
   return (
-    <form className="flex  flex-shrink-0" onSubmit={submitUpdateData}>
+    <form className="flex  flex-shrink-0" onSubmit={submitCreateData}>
       <div className="flex w-[50%] "></div>
       <div className="flex min-w-[50%]  flex-col pl-[20px]  pr-[40px] flex-shrink-0">
         <div className="flex-shrink-0 flex items-end justify-start mb-[32px]">
-          
           <div className=" w-[50%] relative h-[240px]">
             <div className="flex absolute bottom-0  w-[80%] h-[230px] border-[1px] flex-col border-white items-center justify-center rounded-[8px] gap-y-[10px]">
               {/* {data && (
@@ -144,7 +197,7 @@ const SecurityInputCreateForm = () => {
         </div>
         <div className=" flex flex-col items-start justify-start">
           <div className="flex w-full flex-col  gap-y-[15px] ">
-          <div className="h-[48px] flex items-center justify-between ">
+            <div className="h-[48px] flex items-center justify-between ">
               <div className="  text-[#FFFFFF] ">Security Number</div>
               <input
                 className="rounded-lg h-[48px] placeholder-c-white bg-transparent w-[39%] border-2 border-[#CAC4D0] text-white p-2 "
@@ -184,7 +237,11 @@ const SecurityInputCreateForm = () => {
               <div className="flex w-[39%]">
                 <CapellaSelect
                   onSelect={onCategorySelected}
-                  // options={categories}
+                  options={categories}
+                  value={{
+                    value: selectedCategory?.id.toString() || "",
+                    label: selectedCategory?.name || "",
+                  }}
                 />
               </div>
             </div>
@@ -193,14 +250,25 @@ const SecurityInputCreateForm = () => {
               <div className=" w-[39%]">
                 <CapellaSelect
                   onSelect={onClassSelected}
-                  // options={classes}
+                  options={classes}
+                  value={{
+                    value: selectedClass?.id.toString() || "",
+                    label: selectedClass?.name || "",
+                  }}
                 />
               </div>
             </div>
             <div className="h-[48px] flex items-center justify-between">
               <div className="  text-[#FFFFFF] ">Type</div>
               <div className=" w-[39%]">
-                <CapellaSelect onSelect={onTypeSelected} options={types} />
+                <CapellaSelect
+                  onSelect={onTypeSelected}
+                  options={types}
+                  value={{
+                    value: selectedType?.id.toString() || "",
+                    label: selectedType?.name || "",
+                  }}
+                />
               </div>
             </div>
             <div className="h-[48px] flex items-center justify-between">
