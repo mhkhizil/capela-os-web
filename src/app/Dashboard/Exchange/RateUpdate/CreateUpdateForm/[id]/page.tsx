@@ -32,7 +32,6 @@ const RateUpdateForm = ({ params }: { params: { id: string } }) => {
   const updateExchangeRate = useCreateExchangeRate();
 
   const onSubmit = handleSubmit(async (credentials) => {
-    
     updateExchangeRate.mutate(credentials);
   });
   const sideOptions: SelectOption[] = [
@@ -57,6 +56,17 @@ const RateUpdateForm = ({ params }: { params: { id: string } }) => {
     }
   };
 
+  const spreadDifference = () => {
+    let a: number = parseInt(
+      bidAskData?.data?.askList?.[0]?.listed_rate_display || "0"
+    );
+    let b: number = parseInt(
+      bidAskData?.data?.bidList?.[0]?.listed_rate_display || "0"
+    );
+    console.log(a - b);
+    return a - b;
+  };
+
   return (
     <form className="flex  flex-shrink-0 " onSubmit={onSubmit}>
       <div className="flex w-1/2 flex-col px-[60px] pt-[48px] flex-shrink-0 ">
@@ -68,45 +78,42 @@ const RateUpdateForm = ({ params }: { params: { id: string } }) => {
         <div className="flex w-full font-[400] text-[14px] text-[#FFFFFF] mb-[32px] ">
           <div className="flex  flex-col gap-y-[16px] w-full ">
             {repeat(9)?.map((index, i) => (
-              <>
-                <div className="flex w-full items-center" key={index}>
-                  <div className="flex w-full flex-cols-6 mr-[285px] flex-shrink-0">
-                    <div className="mr-[25px] flex-shrink-0">{9 - i}</div>
-                    <div className="mr-[15px] w-[20%] flex-shrink-0 flex justify-center">
-                      {bidAskData?.data?.askList?.[8 - i]
-                        ? bidAskData?.data?.askList?.[8 - i]?.date
-                        : "--"}
-                    </div>
-                    <div className="mr-[35px] w-[10%] flex-shrink-0 flex justify-center">
-                      {bidAskData?.data?.askList?.[8 - i]
-                        ? bidAskData?.data?.askList?.[8 - i]?.document_no
-                        : "--"}
-                    </div>
+              <div className="flex w-full items-center" key={index + i}>
+                <div className="flex w-full flex-cols-6 mr-[285px] flex-shrink-0">
+                  <div className="mr-[25px] flex-shrink-0">{9 - i}</div>
+                  <div className="mr-[15px] w-[20%] flex-shrink-0 flex justify-center">
+                    {bidAskData?.data?.askList?.[8 - i]
+                      ? bidAskData?.data?.askList?.[8 - i]?.date
+                      : "--"}
+                  </div>
+                  <div className="mr-[35px] w-[10%] flex-shrink-0 flex justify-center">
+                    {bidAskData?.data?.askList?.[8 - i]
+                      ? bidAskData?.data?.askList?.[8 - i]?.document_no
+                      : "--"}
+                  </div>
 
-                    <div className="flex-shrink-0 w-[10%] flex justify-center">
+                  <div className="flex-shrink-0 w-[10%] flex justify-center">
+                    {bidAskData?.data?.askList?.[8 - i]
+                      ? bidAskData?.data?.askList?.[8 - i]?.from_source_display
+                      : "--"}
+                  </div>
+                  <div className=""></div>
+                  <div className="flex w-full justify-end flex-grow">
+                    <div className="mr-[63px] flex justify-end w-[15%]">
                       {bidAskData?.data?.askList?.[8 - i]
                         ? bidAskData?.data?.askList?.[8 - i]
-                            ?.from_source_display
+                            ?.available_quantity_display
                         : "--"}
                     </div>
-                    <div className=""></div>
-                    <div className="flex w-full justify-end flex-grow">
-                      <div className="mr-[63px] flex justify-end w-[15%]">
-                        {bidAskData?.data?.askList?.[8 - i]
-                          ? bidAskData?.data?.askList?.[8 - i]
-                              ?.available_quantity_display
-                          : "--"}
-                      </div>
-                      <div className="flex justify-end w-[10%]">
-                        {bidAskData?.data?.askList?.[8 - i]
-                          ? bidAskData?.data?.askList?.[8 - i]
-                              ?.listed_rate_display
-                          : "--"}
-                      </div>
+                    <div className="flex justify-end w-[10%]">
+                      {bidAskData?.data?.askList?.[8 - i]
+                        ? bidAskData?.data?.askList?.[8 - i]
+                            ?.listed_rate_display
+                        : "--"}
                     </div>
                   </div>
                 </div>
-              </>
+              </div>
             ))}
           </div>
         </div>
@@ -118,7 +125,8 @@ const RateUpdateForm = ({ params }: { params: { id: string } }) => {
           <div className="flex w-full justify-end border-t-[1px] border-b-[1px] border-spacing-1 border-dotted py-[16px]">
             <div className="mr-[80px]">Spread</div>
             <div className="mr-[63px]">0.00%</div>
-            <div>0.00</div>
+            {bidAskData?.isLoading && <div>{0}</div>}
+            {!bidAskData?.isLoading && <div>{spreadDifference()}</div>}
           </div>
         </div>
 
@@ -126,43 +134,41 @@ const RateUpdateForm = ({ params }: { params: { id: string } }) => {
         <div className="flex w-full font-[400] text-[14px] text-[#FFFFFF] mt-[32px]">
           <div className="flex  flex-col gap-y-[16px] w-full ">
             {repeat(9)?.map((index, i) => (
-              <>
-                <div className="flex w-full items-center" key={index}>
-                  <div className="flex w-full flex-cols-6 mr-[285px] flex-shrink-0">
-                    <div className="mr-[25px] flex-shrink-0">{i + 1}</div>
-                    <div className="mr-[15px] w-[20%] flex-shrink-0 flex justify-center">
-                      {bidAskData?.data?.bidList?.[i]
-                        ? bidAskData?.data?.bidList?.[i]?.date
-                        : "--"}
-                    </div>
-                    <div className="mr-[35px] w-[10%] flex-shrink-0 flex justify-center">
-                      {bidAskData?.data?.bidList?.[i]
-                        ? bidAskData?.data?.bidList?.[i]?.document_no
-                        : "--"}
-                    </div>
+              <div className="flex w-full items-center" key={i}>
+                <div className="flex w-full flex-cols-6 mr-[285px] flex-shrink-0">
+                  <div className="mr-[25px] flex-shrink-0">{i + 1}</div>
+                  <div className="mr-[15px] w-[20%] flex-shrink-0 flex justify-center">
+                    {bidAskData?.data?.bidList?.[i]
+                      ? bidAskData?.data?.bidList?.[i]?.date
+                      : "--"}
+                  </div>
+                  <div className="mr-[35px] w-[10%] flex-shrink-0 flex justify-center">
+                    {bidAskData?.data?.bidList?.[i]
+                      ? bidAskData?.data?.bidList?.[i]?.document_no
+                      : "--"}
+                  </div>
 
-                    <div className="flex-shrink-0 w-[10%] flex justify-center">
+                  <div className="flex-shrink-0 w-[10%] flex justify-center">
+                    {bidAskData?.data?.bidList?.[i]
+                      ? bidAskData?.data?.bidList?.[i]?.from_source_display
+                      : "--"}
+                  </div>
+                  <div className=""></div>
+                  <div className="flex w-full justify-end flex-grow">
+                    <div className="mr-[63px] flex justify-end w-[15%]">
                       {bidAskData?.data?.bidList?.[i]
-                        ? bidAskData?.data?.bidList?.[i]?.from_source_display
+                        ? bidAskData?.data?.bidList?.[i]
+                            ?.available_quantity_display
                         : "--"}
                     </div>
-                    <div className=""></div>
-                    <div className="flex w-full justify-end flex-grow">
-                      <div className="mr-[63px] flex justify-end w-[15%]">
-                        {bidAskData?.data?.bidList?.[i]
-                          ? bidAskData?.data?.bidList?.[i]
-                              ?.available_quantity_display
-                          : "--"}
-                      </div>
-                      <div className="flex justify-end w-[10%]">
-                        {bidAskData?.data?.bidList?.[i]
-                          ? bidAskData?.data?.bidList?.[i]?.listed_rate_display
-                          : "--"}
-                      </div>
+                    <div className="flex justify-end w-[10%]">
+                      {bidAskData?.data?.bidList?.[i]
+                        ? bidAskData?.data?.bidList?.[i]?.listed_rate_display
+                        : "--"}
                     </div>
                   </div>
                 </div>
-              </>
+              </div>
             ))}
           </div>
         </div>
@@ -192,7 +198,11 @@ const RateUpdateForm = ({ params }: { params: { id: string } }) => {
           <div className="grid grid-cols-2 items-center">
             <div className="">Side</div>
             <div className="w-[300px]">
-              <CapellaSelect onSelect={onSideSelect} options={sideOptions} value={selectedSide}/>
+              <CapellaSelect
+                onSelect={onSideSelect}
+                options={sideOptions}
+                value={selectedSide}
+              />
             </div>
           </div>
           <div className="grid grid-cols-2 items-center">

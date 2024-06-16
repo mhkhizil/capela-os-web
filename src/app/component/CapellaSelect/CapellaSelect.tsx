@@ -1,3 +1,4 @@
+'use client'
 import Select, { components } from "react-select";
 
 export type SelectOption={
