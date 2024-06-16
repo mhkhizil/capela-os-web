@@ -54,3 +54,10 @@ export type Setting= {
     cash_balance_amount_display: string|null;
     update_rate_amount_display: string|null;
   }
+  export type exchangePairListUpdateData ={
+    asom_margin: 0,
+    abom_margin: 0,
+    base_account_id: 0,
+    quote_account_id: 0,
+    lot_settings: []
+  }
