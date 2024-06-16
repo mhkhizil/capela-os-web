@@ -49,3 +49,8 @@ export type exchangeList = {
   };
   lot_settings: [];
 };
+export type Setting= {
+    id: number;
+    cash_balance_amount_display: string|null;
+    update_rate_amount_display: string|null;
+  }
