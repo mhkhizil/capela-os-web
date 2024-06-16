@@ -52,7 +52,7 @@ export class HttpClient {
       const axiosInstance: AxiosInstance = this.client.createInstance();
       const response = await axiosInstance.post<T>(
         `${httpDto.url}`,
-        JSON.stringify(httpDto.body),
+        httpDto.body,
         {
           params: httpDto.parameters,
         }
@@ -67,7 +67,7 @@ export class HttpClient {
         this.client.createInstanceWithToken();
       const response = await axiosInstance.post<T>(
         `${httpDto.url}`,
-        JSON.stringify(httpDto.body),
+      httpDto.body,
         {
           params: httpDto.parameters,
         }
@@ -90,7 +90,7 @@ export class HttpClient {
       const axiosInstance: AxiosInstance = this.client.createInstance();
       const response = await axiosInstance.put<T>(
         `${httpDto.url}`,
-        JSON.stringify(httpDto.body),
+        httpDto.body,
         {
           params: httpDto.parameters,
         }
@@ -105,7 +105,7 @@ export class HttpClient {
         this.client.createInstanceWithToken();
       const response = await axiosInstance.put<T>(
         `${httpDto.url}`,
-        JSON.stringify(httpDto.body),
+        httpDto.body,
         {
           params: httpDto.parameters,
         }

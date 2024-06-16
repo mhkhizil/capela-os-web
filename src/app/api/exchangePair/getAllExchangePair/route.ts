@@ -14,6 +14,7 @@ export const POST = async (request: NextRequest) => {
   const payLoad = await request.json();
   const exchangePair = new ExchangePairService();
   const response = await exchangePair.getAll(payLoad?.timezone)
+  // console.log("from INDEX HOOK"+response);
   
   
   if (response instanceof AxiosError) {
