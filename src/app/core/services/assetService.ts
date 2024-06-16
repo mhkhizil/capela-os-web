@@ -147,15 +147,15 @@ export class AssetService {
 
   public async getExchangeSecurityTypesByClassesId(
     id: string
-  ): Promise<asset_class[] | null | AxiosError> {
+  ): Promise<asset_type[] | null | AxiosError> {
     try {
       const response: HttpResponseDto<{
         title: string;
         message: string;
-        asset_types: asset_class[];
+        asset_types: asset_type[];
       }> = await this.repository.getExchangeSecurityTypesByClassesId(id);
       if (response.status == 200) {
-        const result: asset_class[] | null = response.body?.asset_types || null;
+        const result: asset_type[] | null = response.body?.asset_types || null;
 
         //    console.log('from service layer '+response?.body?.exchange_security);
         return result;

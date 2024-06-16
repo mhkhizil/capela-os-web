@@ -174,3 +174,27 @@ export const useGetAssetClassesByCategoryId = (id:number | null) => {
     enabled: id ?  true:false
   });
 };
+
+export const useGetAssetTypesByClassId = (id:number | null) => {
+  return useQuery({
+    queryKey: ["asset_type_by_classId",id],
+    queryFn: async (): Promise<asset_type[]> => {
+      
+      const response = await fetch(`/api/asset-class/getAssetTypesByClassId`, {
+        method: "POST",
+        body: JSON.stringify({id:id}),
+      });
+      if (response?.status == 404) {
+        console.log("error occurs")
+        throw new Error("Cannot fetch asset classes!");
+      }
+      const data = await response.json();
+      console.log(data)
+      return data?.data?.response as asset_type[];
+    },
+    
+    refetchOnWindowFocus: false,
+    retry: false,
+    enabled: id ?  true:false
+  });
+};

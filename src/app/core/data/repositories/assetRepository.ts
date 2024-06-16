@@ -94,7 +94,7 @@ export class AssetRepository {
   ): Promise<HttpResponseDto<T>> {
     // console.log('repo layer '+props);
 
-    const url: string = `${BaseUrl}/${AssetClassEndpoint.getAsset}/${id}/types`;
+    const url: string = `${BaseUrl}/${AssetClassEndpoint.getClass}/${id}/types`;
     const reqestDto = new HttpRequestDto(url, null, null);
 
     return this.httpClient.get(reqestDto, true);
@@ -113,7 +113,7 @@ export class AssetRepository {
   public async getAllAssetClasses<T>(): Promise<HttpResponseDto<T>> {
     // console.log('repo layer '+props);
 
-    const url: string = `${BaseUrl}/${AssetClassEndpoint.getAsset}`;
+    const url: string = `${BaseUrl}/${AssetClassEndpoint.getClass}`;
     const reqestDto = new HttpRequestDto(url, null, null);
 
     return this.httpClient.get(reqestDto, true);

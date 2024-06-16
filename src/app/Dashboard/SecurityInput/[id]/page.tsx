@@ -5,12 +5,14 @@ import CapellaSelect, {
 import {
   asset_category,
   asset_class,
+  asset_type,
   exchangeSecurity,
 } from "@/app/core/data/dto/assetDto";
 import {
   useGetAllAssetCategories,
   useGetAsset,
   useGetAssetClassesByCategoryId,
+  useGetAssetTypesByClassId,
   useUpdateAsset,
 } from "@/app/hooks/assetHooks";
 import { useRouter } from "next/navigation";
@@ -22,6 +24,7 @@ const SecurityInput = ({ params }: { params: { id: string } }) => {
   const [categories, setCategories] = useState<SelectOption[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<asset_category>();
   const [selectedClass, setSelectedClass] = useState<asset_class>();
+  const [selectedType, setSelectedType] = useState<asset_type>();
   const [types, setTypes] = useState<SelectOption[]>([]);
   const [classes, setClasses] = useState<SelectOption[]>([]);
   const router = useRouter();
@@ -40,11 +43,12 @@ const SecurityInput = ({ params }: { params: { id: string } }) => {
   const assetClassList = useGetAssetClassesByCategoryId(
     selectedCategory?.id || null
   );
+  const assetTypeList = useGetAssetTypesByClassId(selectedClass?.id || null);
   useEffect(() => {
-    const currentCategories = assetCategoryList.data?.map((type) => {
+    const currentCategories = assetCategoryList.data?.map((category) => {
       return {
-        label: type.name,
-        value: type.id.toString(),
+        label: category.name,
+        value: category.id.toString(),
       };
     });
     if (currentCategories) {
@@ -53,22 +57,37 @@ const SecurityInput = ({ params }: { params: { id: string } }) => {
   }, [assetCategoryList.data]);
 
   useEffect(() => {
-    console.log("class list changes");
     if (assetClassList?.data) {
-      const currentClasses = assetClassList.data?.map((type) => {
+      const currentClasses = assetClassList.data?.map((currentClass) => {
         return {
-          label: type.name,
-          value: type.id.toString(),
+          label: currentClass.name,
+          value: currentClass.id.toString(),
         };
       });
       if (currentClasses) {
         setClasses(currentClasses);
       }
-      
-        setSelectedClass(assetClassList?.data?.[0]);
-     
+
+      setSelectedClass(assetClassList?.data?.[0]);
     }
   }, [assetClassList.data]);
+
+  useEffect(() => {
+    console.log(assetTypeList.data)
+    if (assetTypeList?.data) {
+      const currentTypes = assetTypeList.data?.map((type) => {
+        return {
+          label: type.name,
+          value: type.id.toString(),
+        };
+      });
+      if (currentTypes) {
+        setTypes(currentTypes);
+      }
+
+      setSelectedType(assetTypeList?.data?.[0]);
+    }
+  }, [assetTypeList.data]);
 
   const updateData = () => {
     updateSecurityData.mutate(data || null);
@@ -81,6 +100,7 @@ const SecurityInput = ({ params }: { params: { id: string } }) => {
     reset(data);
     setSelectedCategory(data?.asset_category);
     setSelectedClass(data?.asset_class);
+    setSelectedType(data?.asset_type);
   }, [data, reset]);
 
   const onCategorySelected = (selectedValue: string) => {
@@ -98,7 +118,11 @@ const SecurityInput = ({ params }: { params: { id: string } }) => {
     );
   };
   const onTypeSelected = (selectedValue: string) => {
-    console.log(selectedValue);
+    setSelectedType(
+      assetTypeList?.data?.filter(
+        (currentType) => currentType.id === parseInt(selectedValue)
+      )[0]
+    );
   };
 
   return (
@@ -118,7 +142,7 @@ const SecurityInput = ({ params }: { params: { id: string } }) => {
                   className={`  w-[150px] h-[150px] object-cover rounded-full`}
                   width={40}
                   height={40}
-                  src={data?.icon ? data?.icon:""}
+                  src={data?.icon ? data?.icon : ""}
                   alt=""
                 />
               )}
@@ -216,8 +240,8 @@ const SecurityInput = ({ params }: { params: { id: string } }) => {
                   onSelect={onTypeSelected}
                   options={types}
                   value={{
-                    value: data?.asset_type?.id.toString() || "",
-                    label: data?.asset_type?.name || "",
+                    value: selectedType?.id.toString() || "",
+                    label: selectedType?.name || "",
                   }}
                 />
               </div>
