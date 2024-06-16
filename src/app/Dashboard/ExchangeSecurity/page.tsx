@@ -19,7 +19,7 @@ const ExchangeSecurity = () => {
           EXCHANGE SECURITY
         </div>
         <div className="flex w-full justify-end">
-          <Link href={"/Dashboard/SecurityInput"}>
+          <Link href={"/Dashboard/SecurityInput/CreateForm"}>
             <CapellaButton className="w-[180px] h-[48px] text-[14px] border-[2px] border-[#363E49] bg-transparent bg-[#363E49] mr-[20px] hover:bg-[#363E49]">
               Create New
             </CapellaButton>

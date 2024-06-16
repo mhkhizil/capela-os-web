@@ -20,6 +20,18 @@ export const AuthEndpoint={
 export const AssetEndpoint={
   getAsset:"v1/assets",
   createAsset:"v1/assets",
+  updateAsset:"v1/assets",
+}
+export const AssetCategoryEndpoint={
+  getCategory:"v1/asset-categories",
+  
+}
+export const AssetClassEndpoint={
+  getClass:"v1/asset-classes",
+  
+}
+export const AssetTypeEndpoint={
+  getAssetTypes:"v1/asset-types",
   
 }
 export const ExchangePair={
