@@ -27,6 +27,6 @@ export const ExchangePair={
   getRateUpdateList:"v1/exchange-pairs/capellaos"
 }
 export const ExchangeList={
-  getExchangePair:"/v1/listings/",
+  getExchangeList:"v1/listings/",
 
 }

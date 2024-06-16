@@ -8,7 +8,9 @@ export class ExchangeListRepository{
     public async get<T>(
         
     ):Promise<HttpResponseDto<T>>{
-        const url:string=`${BaseUrl}/${ExchangeList.getExchangePair}`;
+        const url:string=`${BaseUrl}/${ExchangeList.getExchangeList}`;
+        console.log(url);
+        
         // const params = {
         //     timezone: props.timezone,
         //   };

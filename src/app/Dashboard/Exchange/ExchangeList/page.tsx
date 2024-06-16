@@ -5,10 +5,11 @@ import ExchangePairTable from "./ExchangeListTable";
 import { getDeviceTimeZone } from "@/app/util/getTimeZoneFromDevice";
 import CapellaButton from "@/app/component/theme/Capella-Button";
 import ExchangeListTable from "./ExchangeListTable";
+import { useGetAllExchangeList } from "@/app/hooks/exchangeListHooks";
 
 const ExchangeList = () => {
-  const timeZone = getDeviceTimeZone();
-  const { data, isLoading } = useGetAllExchangePair(timeZone);
+  
+  const { data, isLoading } = useGetAllExchangeList();
   console.log(data);
 
   // console.log(timeZone);
