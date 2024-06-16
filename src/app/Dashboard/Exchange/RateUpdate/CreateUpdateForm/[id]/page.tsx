@@ -191,7 +191,7 @@ const RateUpdateForm = ({ params }: { params: { id: string } }) => {
           </div>
         </div>
       </div>
-      <div className="flex w-1/2 flex-col pl-[60px]  pt-[128px]  flex-shrink-0">
+      <div className="flex w-1/2 flex-col pl-[60px]  pt-[128px] pr-[30px]  ">
         <div className="flex w-full font-[400] text-[14px] text-[#FFFFFF] mb-[29px] items-center">
           My Last Update
         </div>
@@ -239,7 +239,7 @@ const RateUpdateForm = ({ params }: { params: { id: string } }) => {
             <div>traded or cancelled</div>
           </div>
         </div>
-        <div className="flex w-full mt-[464px] justify-end pb-[24px] pr-[80px]">
+        <div className="flex w-full mt-[464px] justify-end pb-[24px] ">
           <CapellaButton
             type="button"
             onClick={() => router.back()}
