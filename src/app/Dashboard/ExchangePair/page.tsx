@@ -24,7 +24,7 @@ console.log(data);
           EXCHANGE PAIR
         </div>
         <div className="flex w-full justify-end">
-          <Link href={"/Dashboard/SecurityInput"}>
+          <Link href={"/Dashboard/ExchangePairInput"}>
             <CapellaButton className="w-[180px] h-[48px] text-[14px] border-[2px] border-[#363E49] bg-transparent bg-[#363E49] mr-[20px] ">
               Create New
             </CapellaButton>

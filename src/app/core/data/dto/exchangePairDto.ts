@@ -5,6 +5,8 @@ export type exchangePair = {
   acom_margin: number;
   sequence: number;
   status: string;
+  created_at: string | null;
+  updated_at: string;
   base_security: {
     id: number;
     asset_code: string;
@@ -32,6 +34,16 @@ export type exchangePair = {
     status: string;
   };
 };
+export type exchangeUpdateData={
+  acom_margin?: number ,
+  sequence?: number
+};
+export type exchangeCreateData={
+  base_security_id: number,
+  quote_security_id: number,
+  acom_margin: number ,
+  sequence: number,
+}
 export type exchangeRateUpdate = {
   id: number;
   base_security_id: number;

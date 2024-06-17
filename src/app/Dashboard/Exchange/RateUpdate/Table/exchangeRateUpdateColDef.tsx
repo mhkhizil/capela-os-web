@@ -5,7 +5,7 @@ const columnHelper = createColumnHelper<any>();
 export const exchangeRateUpdateColumnDef = [
   columnHelper.accessor("logo", {
     cell: (info) => (
-      <div className="relative flex shrink-0 w-[150px] h-[80px] ">
+      <div className="relative flex shrink-0 w-[150px] h-[80px] items-center">
         {" "}
         <Image
           className="w-[50px] h-[50px] object-cover rounded-full"
@@ -19,7 +19,7 @@ export const exchangeRateUpdateColumnDef = [
           height={20}
         ></Image>
         <Image
-          className="w-[30px] h-[30px] object-cover rounded-full absolute right-[94px]  top-6"
+          className="w-[30px] h-[30px] object-cover rounded-full absolute right-[100px]  top-[35px] bottom-1"
           src={
             info.row.original.quote_security?.icon
               ? info.row.original.quote_security?.icon

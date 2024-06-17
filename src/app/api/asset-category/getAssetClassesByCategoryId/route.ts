@@ -1,7 +1,4 @@
-
-
 import { AssetService } from "@/app/core/services/assetService";
-import { ExchangePairService } from "@/app/core/services/exchangePairService";
 import { AxiosError } from "axios";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -12,14 +9,17 @@ import { NextRequest, NextResponse } from "next/server";
  */
 export const POST = async (request: NextRequest) => {
   const payLoad = await request.json();
-  const exchangePair = new ExchangePairService();
-  const response = await exchangePair.getAll(payLoad?.timezone)
-  
-  
+  const assetService = new AssetService();
+  const response = await assetService.getExchangeSecurityClassesByCategoryId(payLoad?.id);
+
   if (response instanceof AxiosError) {
     return NextResponse.json(
       {
-        data: { message: response?.response?.statusText ? response?.response?.statusText: response?.response?.data },
+        data: {
+          message: response?.response?.statusText
+            ? response?.response?.statusText
+            : response?.response?.data,
+        },
       },
       {
         status: response.response?.status,
@@ -35,4 +35,3 @@ export const POST = async (request: NextRequest) => {
     }
   );
 };
-
