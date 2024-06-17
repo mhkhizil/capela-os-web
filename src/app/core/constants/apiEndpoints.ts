@@ -37,3 +37,7 @@ export const OrderBooksEndpoint={
   getOrderBooks:'v1/order-books',
   updateExchangeRate:'v1/order-books'
 }
+export const ExchangeList={
+  getExchangeList:"v1/listings/",
+
+}
