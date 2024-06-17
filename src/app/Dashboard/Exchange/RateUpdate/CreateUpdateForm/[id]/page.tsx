@@ -32,6 +32,7 @@ const RateUpdateForm = ({ params }: { params: { id: string } }) => {
   const updateExchangeRate = useCreateExchangeRate();
 
   const onSubmit = handleSubmit(async (credentials) => {
+    credentials.exchange_pair_id=parseInt(params.id)
     updateExchangeRate.mutate(credentials);
   });
   const sideOptions: SelectOption[] = [

@@ -1,5 +1,6 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { OrderBooksRateUpdateResponseSchema, createExchangeRateSchema } from "../core/data/dto/orderBookDto";
+import { useRouter } from "next/navigation";
 
 export const useGetBidAndAskList = (id: number) => {
   return useQuery({
@@ -27,6 +28,7 @@ export const useGetBidAndAskList = (id: number) => {
 };
 
 export const useCreateExchangeRate=()=>{
+  const rotuer=useRouter()
   return useMutation({
     mutationKey:["createExchangeRate"],
     mutationFn:async(createData:createExchangeRateSchema)=>{
@@ -42,6 +44,9 @@ export const useCreateExchangeRate=()=>{
       const data = await response.json();
 
       return data?.data?.response as any;
+    },
+    onSettled:()=>{
+      // rotuer.push(`/Dashboard/Exchange/RateUpdate/Table`)
     }
   })
 }

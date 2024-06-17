@@ -44,6 +44,7 @@ export type OrderBooksRateUpdateResponseSchema={
 }
 
 export type createExchangeRateSchema={
+  exchange_pair_id:number,
   side:"bid" | "ask",
   rate:number
 }

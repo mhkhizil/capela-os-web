@@ -13,6 +13,7 @@ export const POST = async (request: NextRequest) => {
   const payLoad = await request.json();
   const orderBookService = new OrderBookService();
   const createData: createExchangeRateSchema = {
+    exchange_pair_id:payLoad?.exchange_pair_id,
     rate: payLoad?.rate,
     side: payLoad?.side,
   };
