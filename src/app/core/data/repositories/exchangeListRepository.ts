@@ -1,6 +1,7 @@
 import { HttpClient } from "@/app/util/httpClient";
 import { HttpRequestDto, HttpResponseDto } from "../dto/httpRequestDto";
 import { ExchangePair, BaseUrl, ExchangeList } from "../../constants/apiEndpoints";
+import { exchangePairListUpdateData } from "../dto/exchangeListDto";
 
 export class ExchangeListRepository{
     protected httpClient: HttpClient = new HttpClient();
@@ -37,6 +38,22 @@ export class ExchangeListRepository{
    
         
     }
+    public async updateExchangeList<T>(
+        id:string,
+        data:exchangePairListUpdateData
+    ):Promise<HttpResponseDto<T>>{
+        const url:string=`${BaseUrl}/${ExchangeList.getExchangeList}${id}`;
+        // const params = {
+        //     timezone: props.timezone,
+        //   };
+        const reqestDto=new HttpRequestDto(url,null,data);
+        // console.log("from repo"+this.httpClient.put(reqestDto,true));
+      
+        return this.httpClient.put(reqestDto,true)
+   
+        
+    }
+
     // public async getRateUpdateList<T>(
     //     props:any
     // ):Promise<HttpResponseDto<T>>{

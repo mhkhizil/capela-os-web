@@ -1,7 +1,7 @@
 "use client";
 import ToggleButton from "@/app/component/theme/ToggleButton";
 import { Setting } from "@/app/core/data/dto/exchangeListDto";
-import { useGetSingleExchangeList } from "@/app/hooks/exchangeListHooks";
+import { useGetSingleExchangeList, useUpdateExchangePairList } from "@/app/hooks/exchangeListHooks";
 import React, { ChangeEvent, useEffect, useState } from "react";
 
 const ExchangeListInput = ({ params }: { params: { id: string } }) => {
@@ -15,7 +15,7 @@ const ExchangeListInput = ({ params }: { params: { id: string } }) => {
   const [deleteController2, setdeleteController2] = useState(false);
   const [deleteController3, setdeleteController3] = useState(false);
   const { data } = useGetSingleExchangeList(params?.id);
-
+const result=useUpdateExchangePairList()
 
   const lotSettings = data?.lot_settings;
   const extractedData = lotSettings?.map((setting:Setting) => ({
@@ -851,7 +851,13 @@ setInputController(extractedData)
               </button>
             </div>
             <div>
-              <button className=" rounded-lg text-[#FFFF] h-[48px] w-[180px] border border-[#363E49]">
+              <button onClick={()=>result.mutate({id:'1',data:{
+  "asom_margin": 0,
+  "abom_margin": 0,
+  "base_account_id": 0,
+  "quote_account_id": 0,
+  "lot_settings": []
+}})} className=" rounded-lg text-[#FFFF] h-[48px] w-[180px] border border-[#363E49]">
                 Update
               </button>
             </div>

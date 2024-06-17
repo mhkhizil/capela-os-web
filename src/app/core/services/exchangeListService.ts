@@ -5,15 +5,13 @@ import { AssetRepository } from "../data/repositories/assetRepository";
 import { ExchangePairRepository } from "../data/repositories/exchangePairRepository";
 import { exchangePair, exchangeRateUpdate } from "../data/dto/exchangePairDto";
 import { ExchangeListRepository } from "../data/repositories/exchangeListRepository";
-import { exchangeList } from "../data/dto/exchangeListDto";
+import { exchangeList, exchangePairListUpdateData } from "../data/dto/exchangeListDto";
 
 export class ExchangeListService {
   private repository: ExchangeListRepository = new ExchangeListRepository();
   constructor() {}
 
-  public async getAll(
- 
-  ): Promise<exchangeList[] | null | AxiosError> {
+  public async getAll(): Promise<exchangeList[] | null | AxiosError> {
     // const params = {
     //   timezone: timezone,
     // };
@@ -36,7 +34,7 @@ export class ExchangeListService {
     }
   }
   public async getSingleExchangePairList(
- id:string
+    id: string
   ): Promise<exchangeList | null | AxiosError> {
     // const params = {
     //   timezone: timezone,
@@ -59,8 +57,37 @@ export class ExchangeListService {
       return axiosError;
     }
   }
+  public async updateExchangeList(
+    id: string,
+    data:exchangePairListUpdateData
+    // timezone: string
+  ): Promise<exchangePairListUpdateData | null | AxiosError> {
+    // const params = {
+    //   timezone: timezone,
+    // };
+    // console.log("from service----" + id +data?.sequence);
+    try {
+      const response: HttpResponseDto<{
+        title: string;
+        message: string;
+        exchange_pair: exchangePairListUpdateData;
+      }> = await this.repository.updateExchangeList(id,data);
+     
+      if (response.status == 200) {
+  
+
+        const result: exchangePairListUpdateData | null =
+          response.body?.exchange_pair || null;
+        return result;
+      }
+      return null;
+    } catch (error) {
+      const axiosError = error as AxiosError;
+      return axiosError;
+    }
+  }
   // public async getAllRateUpdateList(
-    
+
   // ): Promise<exchangePair[] | null | AxiosError> {
   //   // const params = {
   //   //   timezone: timezone,

@@ -1,7 +1,7 @@
 'use client'
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { exchangePair, exchangeRateUpdate } from "../core/data/dto/exchangePairDto";
-import { exchangeList } from "../core/data/dto/exchangeListDto";
+import { exchangeList, exchangePairListUpdateData } from "../core/data/dto/exchangeListDto";
 
 
 
@@ -53,7 +53,35 @@ export const useGetSingleExchangeList = (id:string) => {
    enabled:true
   });
 };
+export const useUpdateExchangePairList = () => {
+  const queryClient = useQueryClient();
 
+  return useMutation(
+    {
+      mutationFn: async (updateData: { id: string; data: exchangePairListUpdateData }) => {
+        
+        const response = await fetch(`/api/exchangeList/updateExchangeList/`, {
+          method: "POST",
+          body: JSON.stringify(updateData),
+        });
+  
+        if (!response.ok) {
+          throw new Error("Failed to update exchange pair list!");
+        }
+  
+        const updatedData = await response.json();
+        return updatedData?.data?.response as exchangeList;
+      },
+      onSuccess: () => {
+        queryClient.invalidateQueries({
+          queryKey: ["exchangePair"],
+          refetchType: "active",
+        });
+      },
+    }
+  
+  );
+};
 // export const useGetAllExchangeRateUpdateList = () => {
 //   return useQuery({
 //     queryKey: ['exchangeRateUpdateList'],
