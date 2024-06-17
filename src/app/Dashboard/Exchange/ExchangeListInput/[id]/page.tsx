@@ -1,11 +1,13 @@
 "use client";
 import ToggleButton from "@/app/component/theme/ToggleButton";
-import { Setting } from "@/app/core/data/dto/exchangeListDto";
+import { exchangeList, exchangePairListUpdateData, Setting } from "@/app/core/data/dto/exchangeListDto";
+import { exchangeUpdateData } from "@/app/core/data/dto/exchangePairDto";
 import { useGetSingleExchangeList, useUpdateExchangePairList } from "@/app/hooks/exchangeListHooks";
 import React, { ChangeEvent, useEffect, useState } from "react";
 
 const ExchangeListInput = ({ params }: { params: { id: string } }) => {
   const [securityInputData, setSecurityInputData] = useState({});
+  const [updateData,setUpdateData]=useState<exchangePairListUpdateData|{}>({});
   const [inputController, setInputController] = useState<{ id: number,volume:string|null,increment:string|null }[]>([]);
   const [currentInput, setCurrentInput] = useState<number>();
   const [previousInput, setPreviousInput] = useState<number>();
@@ -14,7 +16,7 @@ const ExchangeListInput = ({ params }: { params: { id: string } }) => {
   const [deleteController1, setdeleteController1] = useState(false);
   const [deleteController2, setdeleteController2] = useState(false);
   const [deleteController3, setdeleteController3] = useState(false);
-  const { data } = useGetSingleExchangeList(params?.id);
+  const { data }:{ data?:exchangeList}  = useGetSingleExchangeList(params?.id);
 const result=useUpdateExchangePairList()
 
   const lotSettings = data?.lot_settings;
@@ -23,14 +25,23 @@ const result=useUpdateExchangePairList()
     volume: setting?.cash_balance_amount_display,
     increment: setting?.update_rate_amount_display
   }))?? [];
+  useEffect(()=>{
+setUpdateData({
+  asom_margin: data?.asom_margin?data?.asom_margin:0.00,
+  abom_margin: data?.abom_margin?data?.abom_margin:0.00,
+  base_account_id: data?.base_account?.id,
+  quote_account_id: data?.quote_account?.id,
+  lot_settings: []
+})
+  },[data])
 useEffect(()=>{
 setInputController(extractedData)
 },[data])
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
 
-    setSecurityInputData({
-      ...securityInputData,
+    setUpdateData({
+      ...updateData,
       [name]: value,
     });
   };
