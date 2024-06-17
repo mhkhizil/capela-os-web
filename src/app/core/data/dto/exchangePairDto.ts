@@ -19,6 +19,30 @@ export type exchangePair = {
     icon: string;
     bureau_account_id: number;
     status: string;
+    asset_category: {
+          id: number,
+          name: string,
+          description: string,
+          status: string,
+          created_at: string,
+          updated_at: string
+        },
+        asset_class: {
+          id: number,
+          name: string,
+          description: string,
+          status: string,
+          created_at: string,
+          updated_at: string
+        },
+        asset_type: {
+          id: number,
+          name: string,
+          description: string,
+          status: string,
+          created_at: string,
+          updated_at: string
+        }
   };
   quote_security: {
     id: number;
@@ -32,6 +56,30 @@ export type exchangePair = {
     icon: string;
     bureau_account_id: number;
     status: string;
+    asset_category: {
+          id: number,
+          name: string,
+          description: string,
+          status: string,
+          created_at: string,
+          updated_at: string
+        },
+        asset_class: {
+          id: number,
+          name: string,
+          description: string,
+          status: string,
+          created_at: string,
+          updated_at: string
+        },
+        asset_type: {
+          id: number,
+          name: string,
+          description: string,
+          status: string,
+          created_at: string,
+          updated_at: string
+        }
   };
 };
 export type exchangeUpdateData={

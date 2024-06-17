@@ -1,16 +1,17 @@
 {
-  "name": "capella_os_with_next",
+  "name": "capella_os",
   "version": "0.1.0",
   "private": true,
   "main": "main/main.js",
   "author": "Grumman Holdings",
-  "description": "Electron + NextJS project",
+  "description": "Capella OS",
   "scripts": {
     "dev": "next dev",
     "electron": "concurrently -n \"NEXT,ELECTRON\" -c \"yellow,blue\" --kill-others \"next dev\" \"electron .\"",
-    "build": "next build && electron-builder",
+    "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "dist": "electron-builder -w"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.28.6",
@@ -24,7 +25,8 @@
     "next-auth": "^4.24.5",
     "react": "^18",
     "react-dom": "^18",
-    "react-hook-form": "^7.51.2"
+    "react-hook-form": "^7.51.2",
+    "react-select": "^5.8.0"
   },
   "devDependencies": {
     "@types/jsonwebtoken": "^9.0.6",

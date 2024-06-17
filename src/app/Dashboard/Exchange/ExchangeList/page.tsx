@@ -4,10 +4,12 @@ import { useGetAllExchangePair } from "@/app/hooks/exchangePairHooks";
 import ExchangePairTable from "./ExchangeListTable";
 import { getDeviceTimeZone } from "@/app/util/getTimeZoneFromDevice";
 import CapellaButton from "@/app/component/theme/Capella-Button";
+import ExchangeListTable from "./ExchangeListTable";
+import { useGetAllExchangeList } from "@/app/hooks/exchangeListHooks";
 
 const ExchangeList = () => {
-  const timeZone = getDeviceTimeZone();
-  const { data, isLoading } = useGetAllExchangePair(timeZone);
+  
+  const { data, isLoading } = useGetAllExchangeList();
   console.log(data);
 
   // console.log(timeZone);
@@ -28,7 +30,7 @@ const ExchangeList = () => {
       </div>
 
       <div className="flex w-full flex-col">
-        <ExchangePairTable tableData={data} isLoading={isLoading} />
+        <ExchangeListTable tableData={data} isLoading={isLoading} />
       </div>
       <div className="flex w-full mt-[64px] justify-end">
         <CapellaButton className="w-[180px] h-[48px] border-[2px] text-[14px] border-[#363E49] bg-transparent bg-[#363E49] mr-[20px] ">

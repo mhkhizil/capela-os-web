@@ -13,5 +13,7 @@ RUN npm install
 # Copy the content of the local src directory to the working directory
 COPY . .
 
+RUN npm run build
+
 # Specify the command to run on container start
-CMD [ "npm", "run", "dev" ]
+CMD [ "npm", "run", "start" ]
