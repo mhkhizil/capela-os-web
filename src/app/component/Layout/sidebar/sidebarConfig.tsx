@@ -162,6 +162,13 @@ export const sidebarRoute: Array<RouteConfig> = [
         icon: null,
         underline: false,
       },
+      {
+        id: "listinge",
+        label: "Listing",
+        path: "/Dashboard/Exchange/ExchangeList",
+        icon: null,
+        underline: false,
+      },
     ],
   },
   {
