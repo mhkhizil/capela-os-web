@@ -1,14 +1,13 @@
 import { redirect } from "next/navigation";
-import { TerminalService } from "../core/services/terminalService";
-import { getDeviceUUID } from "../util/getDeviceUUIdBasedOnSystem";
+import { TerminalService } from "../../core/services/terminalService";
+import { getDeviceUUID } from "../../util/getDeviceUUIdBasedOnSystem";
 
-
-export default async function TerminalAuth() {
+export default async function TerminalAuth({params}:{params:{uuid:string}}) {
   const terminalService = new TerminalService();
   let redirectPath = "/Authentication/Unauthenticated";
   try {
-    const terminal = await terminalService.getTerminalStatus(getDeviceUUID());
-// console.log(getDeviceUUID());
+    const terminal = await terminalService.getTerminalStatus(params.uuid);
+    // console.log(getDeviceUUID());
 
     console.log("---->data form Entry page:" + JSON.stringify(terminal) + "\n");
     if (terminal.isAuthorized) {
