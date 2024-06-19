@@ -72,6 +72,7 @@ export class ExchangeListService {
         message: string;
         exchange_pair: exchangePairListUpdateData;
       }> = await this.repository.updateExchangeList(id,data);
+     console.log("from service"+response.body?.message);
      
       if (response.status == 200) {
   

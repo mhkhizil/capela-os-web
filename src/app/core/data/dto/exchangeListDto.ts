@@ -57,7 +57,12 @@ export type Setting= {
   export type exchangePairListUpdateData ={
     asom_margin?: number,
     abom_margin?: number,
-    base_account_id: number,
-    quote_account_id: number,
-    lot_settings: []
+    base_account_id?: number,
+    quote_account_id?: number ,
+    lot_settings?: lot_settings[]
+  }
+  export type lot_settings={
+    id:number,
+    cash_balance_amount: string |number,
+    update_rate_amount: string |number
   }

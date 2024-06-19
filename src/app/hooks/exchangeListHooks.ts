@@ -74,7 +74,7 @@ export const useUpdateExchangePairList = () => {
       },
       onSuccess: () => {
         queryClient.invalidateQueries({
-          queryKey: ["exchangePair"],
+          queryKey: ["exchangeList"],
           refetchType: "active",
         });
       },
