@@ -1,10 +1,11 @@
 {
   "name": "capella_os",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
   "main": "main/main.js",
   "author": "Grumman Holdings",
   "description": "Capella OS",
+  "productName": "Capella OS",
   "scripts": {
     "dev": "next dev",
     "electron": "concurrently -n \"NEXT,ELECTRON\" -c \"yellow,blue\" --kill-others \"next dev\" \"electron .\"",
