@@ -2,6 +2,7 @@ import { HttpClient } from "@/app/util/httpClient";
 import { HttpRequestDto, HttpResponseDto } from "../dto/httpRequestDto";
 import { ExchangePair, BaseUrl, ExchangeList } from "../../constants/apiEndpoints";
 import { exchangePairListUpdateData } from "../dto/exchangeListDto";
+import { stringify } from "querystring";
 
 export class ExchangeListRepository{
     protected httpClient: HttpClient = new HttpClient();
@@ -47,6 +48,8 @@ export class ExchangeListRepository{
         //     timezone: props.timezone,
         //   };
         const reqestDto=new HttpRequestDto(url,null,data);
+        console.log("from repo update"+url +data?.lot_settings?.map((i)=>typeof(i.update_rate_amount)));
+        
         // console.log("from repo"+this.httpClient.put(reqestDto,true));
       
         return this.httpClient.put(reqestDto,true)

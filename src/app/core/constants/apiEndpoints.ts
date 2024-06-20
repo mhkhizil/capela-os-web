@@ -1,4 +1,4 @@
-export const BaseUrl = "https://api.grummanholdings.com";
+export const BaseUrl = "http://13.251.167.3:8000";
 
 export const TerminalEndpoint = {
   createTerminalApproval: "v1/terminals/approval",

@@ -1,10 +1,11 @@
 {
   "name": "capella_os",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
   "main": "main/main.js",
   "author": "Grumman Holdings",
   "description": "Capella OS",
+  "productName": "Capella OS",
   "scripts": {
     "dev": "next dev",
     "electron": "concurrently -n \"NEXT,ELECTRON\" -c \"yellow,blue\" --kill-others \"next dev\" \"electron .\"",
@@ -23,6 +24,7 @@
     "jsonwebtoken": "^9.0.2",
     "next": "14.1.3",
     "next-auth": "^4.24.5",
+    "node-machine-id": "^1.1.12",
     "react": "^18",
     "react-dom": "^18",
     "react-hook-form": "^7.51.2",

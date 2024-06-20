@@ -8,3 +8,7 @@ contextBridge.exposeInMainWorld("electronAPI", {
         ipcRenderer.send(channel, args);
     }
 });
+
+ipcRenderer.on("machine-id", (event, id) => {
+    window.machineId = id;
+  });
