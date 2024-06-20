@@ -1,5 +1,5 @@
 # Use the official Node.js image as a parent image
-FROM node:21-alpine
+FROM public.ecr.aws/docker/library/node:21.7.3-alpine
 
 # Set the working directory in the container
 WORKDIR /app
