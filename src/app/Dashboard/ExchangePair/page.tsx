@@ -6,15 +6,16 @@ import ExchangePairTable from "./ExchangePairTable";
 import { getDeviceTimeZone } from "@/app/util/getTimeZoneFromDevice";
 import Link from "next/link";
 import CapellaButton from "@/app/component/theme/Capella-Button";
+import { useRouter } from "next/navigation";
 
 
 
 const ExchangePair = () => {
   const timeZone=getDeviceTimeZone();
   const {data ,isLoading}= useGetAllExchangePair(timeZone);
-console.log(data);
+// console.log(data);
 
-  
+  const router=useRouter();
   // console.log(timeZone);
   
   return (
@@ -36,10 +37,10 @@ console.log(data);
         <ExchangePairTable tableData={data} isLoading={isLoading}/>
       </div>
       <div className="flex w-full mt-[64px] justify-end">
-        <CapellaButton className="w-[180px] h-[48px] border-[2px] text-[14px] border-[#363E49] bg-transparent bg-[#363E49] mr-[20px] ">
+        <CapellaButton onClick={()=>router.push('/Dashboard')} className="w-[180px] h-[48px] border-[2px] text-[14px] border-[#363E49] bg-transparent bg-[#363E49] mr-[20px] ">
           Cancel
         </CapellaButton>
-        <CapellaButton className="w-[180px] h-[48px] border-[2px] text-[14px]  border-[#363E49] bg-transparent bg-[#363E49]  mr-[180px]">
+        <CapellaButton onClick={()=>router.push('/Dashboard')} className="w-[180px] h-[48px] border-[2px] text-[14px]  border-[#363E49] bg-transparent bg-[#363E49]  mr-[180px]">
           Back
         </CapellaButton>
         <CapellaButton className="w-[180px] h-[48px] border-[2px] text-[14px]  border-[#363E49] bg-transparent bg-[#363E49] mr-[48px]">
