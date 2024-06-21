@@ -1,4 +1,5 @@
 "use client";
+import CapellaButton from "@/app/component/theme/Capella-Button";
 import ToggleButton from "@/app/component/theme/ToggleButton";
 import {
   exchangeList,
@@ -10,10 +11,12 @@ import {
   useGetSingleExchangeList,
   useUpdateExchangePairList,
 } from "@/app/hooks/exchangeListHooks";
+import { useRouter } from "next/navigation";
 import { stringify } from "querystring";
 import React, { ChangeEvent, useEffect, useState } from "react";
 
 const ExchangeListInput = ({ params }: { params: { id: string } }) => {
+  const router =useRouter()
   const [securityInputData, setSecurityInputData] = useState({});
   const [updateData, setUpdateData] = useState<exchangePairListUpdateData >(
     {
@@ -290,11 +293,11 @@ const ExchangeListInput = ({ params }: { params: { id: string } }) => {
                   </div>
                 </div>
 
-                {updateData?.lot_settings?.map((input) => (
+                {updateData?.lot_settings?.map((input,i) => (
                   <div key={input.id} className=" h-[50px] my-4  flex items-center justify-around">
                     <div className=" flex justify-start w-[55%] items-center">
                       <p className="text-[#FFFFFF]  font-normal text-[14px]">
-                        {input?.id}
+                      {i+1}
                       </p>
                     </div>
                     <div className=" w-[15%] flex justify-start items-center">
@@ -510,11 +513,11 @@ const ExchangeListInput = ({ params }: { params: { id: string } }) => {
                     </p>
                   </div>
                 </div>
-                {updateData2?.lot_settings?.map((input) => (
+                {updateData2?.lot_settings?.map((input,i) => (
                   <div key={input?.id} className=" h-[50px] my-4  flex items-center justify-around">
                     <div className=" flex justify-start w-[55%] items-center">
                       <p className="text-[#FFFFFF]  font-normal text-[14px]">
-                        {input?.id}
+                        {i+1}
                       </p>
                     </div>
                     <div className=" w-[15%] flex justify-start items-center">
@@ -648,11 +651,11 @@ const ExchangeListInput = ({ params }: { params: { id: string } }) => {
 
           <div className=" py-24 w-[87%] h-[48px] flex items-center justify-between">
             <div className=" flex items-center justify-around">
-              <button className=" rounded-lg me-4 text-[#FFFF] border h-[48px] w-[180px] border-[#363E49]">
+              <button onClick={()=>router.push ('/Dashboard/Exchange/ExchangeList/')} className=" rounded-lg me-4 text-[#FFFF] border h-[48px] w-[180px] border-[#363E49]">
                 {" "}
                 Cancel
               </button>
-              <button className=" rounded-lg text-[#FFFF] h-[48px] w-[180px] border  border-[#363E49]">
+              <button onClick={()=>router.push ('/Dashboard/Exchange/ExchangeList/')} className=" rounded-lg text-[#FFFF] h-[48px] w-[180px] border  border-[#363E49]">
                 Back
               </button>
             </div>
