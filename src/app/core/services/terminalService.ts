@@ -9,6 +9,7 @@ import {
   TerminalLoginProps,
 } from "../data/dto/terminalDto";
 import { HttpResponseDto } from "../data/dto/httpRequestDto";
+import { stringify } from "querystring";
 
 export class TerminalService {
   private repository: TerminalRepository = new TerminalRepository();
@@ -110,6 +111,8 @@ export class TerminalService {
     try {
       const response: HttpResponseDto<{title:string,message:string,data:TerminalDetails}> =
         await this.repository.GetTerminalDetails(params);
+        console.log("repsonse from api"+stringify(response));
+        
       if (response.status == 200) {
         const TerminalDetails: TerminalDetails | null = response.body?.data || null;
         return TerminalDetails;
