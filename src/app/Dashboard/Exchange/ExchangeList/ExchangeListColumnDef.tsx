@@ -3,38 +3,35 @@ import Image from "next/image";
 
 const columnHelper = createColumnHelper<any>();
 export const exchangeListColumnDef = [
-  columnHelper.accessor("base_security.icon", {
-    cell: (info) => {
-      console.log(info?.row.original);
 
-      return (
-        <div className="relative inline-block">
-          {" "}
-          <Image
-            className="w-[50px] h-[50px] object-cover rounded-full"
-            src={
-              info.row.original.exchange_pair.base_security.icon
-                ? info.row.original.exchange_pair.base_security.icon
-                : ""
-            }
-            alt=""
-            width={20}
-            height={20}
-          />
-          <Image
-            className="w-[30px] h-[30px] object-cover rounded-full absolute left-5  top-6"
-            src={
-              info.row.original.exchange_pair.quote_security.icon
-                ? info.row.original.exchange_pair.quote_security.icon
-                : ""
-            }
-            alt=""
-            width={20}
-            height={20}
-          />
-        </div>
-      );
-    },
+  columnHelper.accessor("base_security.icon", {
+    cell: (info) => (
+      <div className="relative flex shrink-0 w-[150px] h-[80px] items-center">
+        {" "}
+        <Image
+          className="w-[50px] h-[50px] object-cover rounded-full"
+          src={
+            info.row.original.exchange_pair.base_security?.icon
+              ?  info.row.original.exchange_pair.base_security?.icon
+              : ""
+          }
+          alt=""
+          width={20}
+          height={20}
+        ></Image>
+        <Image
+          className="w-[30px] h-[30px] object-cover rounded-full absolute right-[100px]  top-[35px] bottom-1"
+          src={
+            info.row.original.exchange_pair.quote_security?.icon
+              ?  info.row.original.exchange_pair.quote_security?.icon
+              : ""
+          }
+          alt=""
+          width={20}
+          height={20}
+        />
+      </div>
+    ),
     header: () => <span className="text-[14px] font-[400]">Logo</span>,
   }),
   columnHelper.accessor("pair", {
