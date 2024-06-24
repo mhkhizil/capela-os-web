@@ -13,13 +13,15 @@ import { stringify } from "querystring";
 
 export class TerminalService {
   private repository: TerminalRepository = new TerminalRepository();
-  constructor() {}
+  constructor() { }
 
-  public async getTerminalStatus(uuid: string): Promise<Terminal> {
+  public async getTerminalStatus(uuid: string | null): Promise<Terminal> {
     const params: TermainalProps = {
       uuid: uuid,
     };
+
     const terminal = new Terminal(params, false);
+
     try {
       const response: HttpResponseDto<{ title: string; message: string }> =
         await this.repository.GetTerminalStatus(params);
@@ -30,10 +32,12 @@ export class TerminalService {
         terminal.isAuthorized = true;
         return terminal as Terminal;
       }
+
       if (response.status == 202) {
         terminal.status = "Pending";
         terminal.isAuthorized = false;
       }
+
       return terminal;
     } catch (error) {
       const axiosError = error as AxiosError;
@@ -109,10 +113,9 @@ export class TerminalService {
       uuid: uuid,
     };
     try {
-      const response: HttpResponseDto<{title:string,message:string,data:TerminalDetails}> =
+      const response: HttpResponseDto<{ title: string, message: string, data: TerminalDetails }> =
         await this.repository.GetTerminalDetails(params);
-        console.log("repsonse from api"+stringify(response));
-        
+
       if (response.status == 200) {
         const TerminalDetails: TerminalDetails | null = response.body?.data || null;
         return TerminalDetails;
