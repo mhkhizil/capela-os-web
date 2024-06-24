@@ -38,7 +38,7 @@ const appServe = app.isPackaged ? serve({
   directory: path.join(__dirname, "../out")
 }) : null;
 
-const url = "https://capellaos.grummanholdings.com/Auth/";
+const url = "https://capellaos.grummanholdings.com/auth";
 
 const createWindow = async () => {
   const win = new BrowserWindow({
@@ -53,7 +53,7 @@ const createWindow = async () => {
 
   uuid = getDeviceUUID();
 
-  win.loadURL(url + uuid);
+  win.loadURL(url + "?device_uuid=" + uuid);
 
   win.webContents.on("did-fail-load", (e, code, desc) => {
     win.webContents.reloadIgnoringCache();
