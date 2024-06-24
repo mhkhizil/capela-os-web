@@ -651,11 +651,11 @@ const ExchangeListInput = ({ params }: { params: { id: string } }) => {
 
           <div className=" py-24 w-[87%] h-[48px] flex items-center justify-between">
             <div className=" flex items-center justify-around">
-              <button onClick={()=>router.push ('/Dashboard/Exchange/ExchangeList/')} className=" rounded-lg me-4 text-[#FFFF] border h-[48px] w-[180px] border-[#363E49]">
+              <button onClick={()=>router.push ('/Dashboard/Exchange/ExchangeList/')} className="hover:bg-[#363E49]  rounded-lg me-4 text-[#FFFF] border h-[48px] w-[180px] border-[#363E49]">
                 {" "}
                 Cancel
               </button>
-              <button onClick={()=>router.push ('/Dashboard/Exchange/ExchangeList/')} className=" rounded-lg text-[#FFFF] h-[48px] w-[180px] border  border-[#363E49]">
+              <button onClick={()=>router.push ('/Dashboard/Exchange/ExchangeList/')} className="hover:bg-[#363E49]  rounded-lg text-[#FFFF] h-[48px] w-[180px] border  border-[#363E49]">
                 Back
               </button>
             </div>
@@ -671,7 +671,7 @@ const ExchangeListInput = ({ params }: { params: { id: string } }) => {
                   }
                  
                 }}
-                className=" rounded-lg text-[#FFFF] h-[48px] w-[180px] border border-[#363E49]"
+                className="hover:bg-[#363E49]  rounded-lg text-[#FFFF] h-[48px] w-[180px] border border-[#363E49]"
               >
                 Update
               </button>
