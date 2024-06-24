@@ -649,7 +649,7 @@ const ExchangeListInput = ({ params }: { params: { id: string } }) => {
      </div> */}
           </div>
 
-          <div className=" py-24 w-[87%] h-[48px] flex items-center justify-between">
+          {/* <div className=" py-24 w-[87%] h-[48px] flex items-center justify-between">
             <div className=" flex items-center justify-around">
               <button onClick={()=>router.push ('/Dashboard/Exchange/ExchangeList/')} className="hover:bg-[#363E49]  rounded-lg me-4 text-[#FFFF] border h-[48px] w-[180px] border-[#363E49]">
                 {" "}
@@ -675,6 +675,37 @@ const ExchangeListInput = ({ params }: { params: { id: string } }) => {
               >
                 Update
               </button>
+            </div>
+          </div> */}
+          <div className=" py-24 w-[87%] h-[48px] flex items-center justify-between">
+            <div className=" flex items-center justify-around">
+            <CapellaButton onClick={()=>router.push ('/Dashboard/Exchange/ExchangeList/')} className="hover:bg-[#363E49]  w-[180px] h-[48px] border-[2px] text-[14px] border-[#363E49] bg-transparent bg-[#363E49] mr-[20px] ">
+          Cancel
+        </CapellaButton>
+        <CapellaButton onClick={()=>router.push ('/Dashboard/Exchange/ExchangeList/')} className="hover:bg-[#363E49]  w-[180px] h-[48px] border-[2px] text-[14px]  border-[#363E49] bg-transparent bg-[#363E49]  mr-[180px]">
+          Back
+        </CapellaButton>
+       
+            </div>
+            <div>
+            <CapellaButton    onClick={() => {
+                  if (buyState) {
+                    result.mutate({ id: params?.id, data: (updateData) });
+                  setUpdateData({});
+                  }else{
+                    result.mutate({ id: params?.id, data: updateData2 });
+                    setUpdateData2({});
+                  }
+                 
+                }}className="hover:bg-[#363E49]  w-[180px] h-[48px] border-[2px] text-[14px]  border-[#363E49] bg-transparent bg-[#363E49] ">
+         Update
+        </CapellaButton>
+              {/* <button
+             
+                className="hover:bg-[#363E49]  rounded-lg text-[#FFFF] h-[48px] w-[180px] border border-[#363E49]"
+              >
+                Update
+              </button> */}
             </div>
           </div>
         </div>
