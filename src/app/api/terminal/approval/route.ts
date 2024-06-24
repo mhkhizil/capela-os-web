@@ -14,8 +14,9 @@ import { NextResponse, type NextRequest } from "next/server";
  */
 export const GET = async (request: NextRequest) => {
   // Return Response
+  const payLoad = await request.json();
   const terminal = new TerminalService();
-  const response = await terminal.getTerminalStatus(getDeviceUUID());
+  const response = await terminal.getTerminalStatus(payLoad?.device_uuid);
   return NextResponse.json(
     {
       data: response,
@@ -34,7 +35,7 @@ export const POST = async (request: NextRequest) => {
   // Get JSON payload
   const payLoad = await request.json();
   const approvalProps: TerminalApprovalProps = {
-    device_uuid: getDeviceUUID(),
+    device_uuid:  payLoad?.device_uuid || "",
     organisation_ssid: payLoad?.organisation_ssid || "",
     branch_name: payLoad?.branch_name,
     terminal_name: payLoad?.terminal_name || "",
