@@ -115,7 +115,7 @@ export class TerminalService {
     try {
       const response: HttpResponseDto<{ title: string, message: string, data: TerminalDetails }> =
         await this.repository.GetTerminalDetails(params);
-
+      
       if (response.status == 200) {
         const TerminalDetails: TerminalDetails | null = response.body?.data || null;
         return TerminalDetails;

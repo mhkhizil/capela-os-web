@@ -6,9 +6,10 @@ import { getDeviceTimeZone } from "@/app/util/getTimeZoneFromDevice";
 import CapellaButton from "@/app/component/theme/Capella-Button";
 import ExchangeListTable from "./ExchangeListTable";
 import { useGetAllExchangeList } from "@/app/hooks/exchangeListHooks";
+import { useRouter } from "next/navigation";
 
 const ExchangeList = () => {
-  
+  const router =useRouter();
   const { data, isLoading } = useGetAllExchangeList();
   console.log(data);
 
@@ -33,13 +34,13 @@ const ExchangeList = () => {
         <ExchangeListTable tableData={data} isLoading={isLoading} />
       </div>
       <div className="flex w-full mt-[64px] justify-end">
-        <CapellaButton className="w-[180px] h-[48px] border-[2px] text-[14px] border-[#363E49] bg-transparent bg-[#363E49] mr-[20px] ">
+        <CapellaButton onClick={()=>router.push('/Dashboard')} className="hover:bg-[#363E49]  w-[180px] h-[48px] border-[2px] text-[14px] border-[#363E49] bg-transparent bg-[#363E49] mr-[20px] ">
           Cancel
         </CapellaButton>
-        <CapellaButton className="w-[180px] h-[48px] border-[2px] text-[14px]  border-[#363E49] bg-transparent bg-[#363E49]  mr-[180px]">
+        <CapellaButton onClick={()=>router.push('/Dashboard')} className="hover:bg-[#363E49]  w-[180px] h-[48px] border-[2px] text-[14px]  border-[#363E49] bg-transparent bg-[#363E49]  mr-[180px]">
           Back
         </CapellaButton>
-        <CapellaButton className="w-[180px] h-[48px] border-[2px] text-[14px]  border-[#363E49] bg-transparent bg-[#363E49] mr-[48px]">
+        <CapellaButton className="hover:bg-[#363E49]  w-[180px] h-[48px] border-[2px] text-[14px]  border-[#363E49] bg-transparent bg-[#363E49] mr-[48px]">
           Finish
         </CapellaButton>
       </div>

@@ -232,7 +232,7 @@ const ExchangePairInput = ({ params }: { params: { id: string } }) => {
                   {
                     assetData?.map((data)=>{
                       return(
-                       <option className=" max-w-[100%] bg-bg-authenticated text-white" value={data?.id}>{data?.asset_name}({data?.asset_code})</option>
+                       <option key={data?.id} className=" max-w-[100%] bg-bg-authenticated text-white" value={data?.id}>{data?.asset_name}({data?.asset_code})</option>
                       )
                     })
                   }
@@ -255,7 +255,7 @@ const ExchangePairInput = ({ params }: { params: { id: string } }) => {
                   {
                     assetData?.map((data)=>{
                       return(
-                       <option className=" max-w-[100%] bg-bg-authenticated text-white" value={data?.id}>{data?.asset_name}({data?.asset_code})</option>
+                       <option key={data?.id} className=" max-w-[100%] bg-bg-authenticated text-white" value={data?.id}>{data?.asset_name}({data?.asset_code})</option>
                       )
                     })
                   }
