@@ -119,7 +119,7 @@ export class ExchangePairService {
     }
   }
   public async getAllRateUpdateList(): Promise<
-    exchangePair[] | null | AxiosError
+  exchangeRateUpdate[] | null | AxiosError
   > {
     // const params = {
     //   timezone: timezone,
@@ -132,7 +132,7 @@ export class ExchangePairService {
         exchange_pairs: exchangeRateUpdate[];
       }> = await this.repository.getRateUpdateList(null);
       if (response.status == 200) {
-        const result: exchangePair[] | null =
+        const result: exchangeRateUpdate[] | null =
           response.body?.exchange_pairs || null;
         return result;
       }
