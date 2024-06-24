@@ -277,11 +277,11 @@ const ExchangePairInput = ({ params }: { params: { id: string } }) => {
 
           <div className=" py-24 w-[87%] h-[48px] flex items-center justify-between">
             <div className=" flex items-center justify-around">
-              <button className=" rounded-lg me-4 text-[#FFFF] border h-[48px] w-[180px] border-[#363E49]">
+              <button onClick={()=>router.push('/Dashboard/ExchangePair')} className=" rounded-lg me-4 text-[#FFFF] border h-[48px] w-[180px] border-[#363E49]">
                 {" "}
                 Cancel
               </button>
-              <button className=" rounded-lg text-[#FFFF] h-[48px] w-[180px] border  border-[#363E49]">
+              <button  onClick={()=>router.push('/Dashboard/ExchangePair')}  className=" rounded-lg text-[#FFFF] h-[48px] w-[180px] border  border-[#363E49]">
                 Back
               </button>
             </div>
