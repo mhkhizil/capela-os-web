@@ -85,7 +85,7 @@ const ExchangeListInput = ({ params }: { params: { id: string } }) => {
   });
  
    
-  }, [inputController]);
+  }, [inputController,data]);
 
   const handleInputChange = (
     e: ChangeEvent<HTMLInputElement | HTMLSelectElement>

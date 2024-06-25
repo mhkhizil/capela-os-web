@@ -2,22 +2,23 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { TerminalService } from "../core/services/terminalService";
+import { Suspense, useEffect } from "react";
 
-export default function TerminalAuth() {
+const TerminalAuth = () => {
   const searchParams = useSearchParams();
-  const terminalService = new TerminalService();
+  
   const router = useRouter();
   const deviceUuid = searchParams.get("device_uuid");
 
-  terminalService
-    .getTerminalStatus(deviceUuid)
-    .then((data) => {
+  useEffect(()=>{
+    const terminalService = new TerminalService();
+    terminalService.getTerminalStatus(deviceUuid).then((data) => {
       let redirectPath = "/Authentication/Unauthenticated";
       if (!deviceUuid) {
         redirectPath = "/Authentication/Unauthenticated";
         router.push(`${redirectPath}?device_uuid=${deviceUuid}`);
       }
-
+  
       try {
         console.log("---->data form Entry page:" + JSON.stringify(data) + "\n");
         if (data?.isAuthorized) {
@@ -34,6 +35,17 @@ export default function TerminalAuth() {
       } finally {
         router.push(`${redirectPath}?device_uuid=${deviceUuid}`);
       }
-
     });
-}
+  },[deviceUuid, router])
+
+  return <></>;
+};
+
+const SuspendTerminalAuth = () => {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <TerminalAuth />
+    </Suspense>
+  );
+};
+export default SuspendTerminalAuth;

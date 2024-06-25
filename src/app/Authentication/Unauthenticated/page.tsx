@@ -5,7 +5,7 @@ import { TerminalApprovalProps } from "@/app/core/data/dto/terminalDto";
 
 import { useRouter, useSearchParams } from "next/navigation";
 
-import { useRef, useState } from "react";
+import { Suspense, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
 const AuthPage = () => {
@@ -167,4 +167,13 @@ const AuthPage = () => {
   );
 };
 
-export default AuthPage;
+
+const SuspendAuthenticationPage = () => {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <AuthPage />
+    </Suspense>
+  );
+};
+
+export default SuspendAuthenticationPage;
