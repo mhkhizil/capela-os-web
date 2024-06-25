@@ -1,3 +1,5 @@
+'use client'
+
 import AuthenticatedLogin from "@/app/component/Authenticated/login"
 import { getDeviceUUID } from "@/app/util/getDeviceUUIdBasedOnSystem"
 import { useSearchParams } from "next/navigation";
