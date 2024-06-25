@@ -1,5 +1,5 @@
 export type TermainalProps = {
-  uuid: string;
+  uuid: string | null;
 };
 export type TerminalLoginProps = {
   terminalProps: TermainalProps;

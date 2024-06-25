@@ -53,21 +53,21 @@ export const exchangeListColumnDef = [
       <span className="text-[14px] font-[400]">Accounts</span>
     ),
   }),
-  columnHelper.accessor("reg_rate", {
-    cell: (info) => (
-      // <span className="text-[14px] font-[400]">{info.getValue()}</span>
-      <p></p>
-    ),
-    header: () => (
-      <span className="text-[14px] font-[400]">Lot 1 Volume</span>
-    ),
-  }),
-  columnHelper.accessor("ref_rate", {
-    cell: (info) => (
-      <span className="text-[14px] font-[400]">{info.getValue()}</span>
-    ),
-    header: () => <span className="text-[14px] font-[400]">Lot2 Increment</span>,
-  }),
+  // columnHelper.accessor("reg_rate", {
+  //   cell: (info) => (
+  //     // <span className="text-[14px] font-[400]">{info.getValue()}</span>
+  //     <p></p>
+  //   ),
+  //   header: () => (
+  //     <span className="text-[14px] font-[400]">Lot 1 Volume</span>
+  //   ),
+  // }),
+  // columnHelper.accessor("ref_rate", {
+  //   cell: (info) => (
+  //     <span className="text-[14px] font-[400]">{info.getValue()}</span>
+  //   ),
+  //   header: () => <span className="text-[14px] font-[400]">Lot2 Increment</span>,
+  // }),
   columnHelper.accessor("ref1", {
     cell: (info) => (
       <div className=" flex-1 items-center justify-center">

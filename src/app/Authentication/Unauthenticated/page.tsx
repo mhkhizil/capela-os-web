@@ -3,12 +3,14 @@
 import CapellaButton from "@/app/component/theme/Capella-Button";
 import { TerminalApprovalProps } from "@/app/core/data/dto/terminalDto";
 
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
-import { useRef, useState } from "react";
+import { Suspense, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
 const AuthPage = () => {
+  const searchParams = useSearchParams();
+  const deviceUuid = searchParams.get('device_uuid');
   const router = useRouter();
   const [step, setStep] = useState<number>(1);
   const stepHandler = (currentStep: number) => {
@@ -29,6 +31,7 @@ const AuthPage = () => {
 
   const onSubmit = handleSubmit(async (credentials) => {
     try {
+      credentials.device_uuid=deviceUuid || ""
       const response = await fetch(`/api/terminal/approval`, {
         method: "post",
         body: JSON.stringify({ ...credentials }),
@@ -164,4 +167,13 @@ const AuthPage = () => {
   );
 };
 
-export default AuthPage;
+
+const SuspendAuthenticationPage = () => {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <AuthPage />
+    </Suspense>
+  );
+};
+
+export default SuspendAuthenticationPage;
