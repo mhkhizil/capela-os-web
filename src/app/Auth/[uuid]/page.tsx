@@ -1,8 +1,7 @@
 import { redirect } from "next/navigation";
 import { TerminalService } from "../../core/services/terminalService";
-import { getDeviceUUID } from "../../util/getDeviceUUIdBasedOnSystem";
 
-export default async function TerminalAuth({params}:{params:{uuid:string}}) {
+export default async function TerminalAuth({ params }: { params: { uuid: string } }) {
   const terminalService = new TerminalService();
   let redirectPath = "/Authentication/Unauthenticated";
   try {

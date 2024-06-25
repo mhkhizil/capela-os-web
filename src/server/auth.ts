@@ -1,7 +1,7 @@
 import { AuthEndpoint, BaseUrl } from "@/app/core/constants/apiEndpoints";
 import { LoginProps } from "@/app/core/data/dto/authDto";
 import { AuthService } from "@/app/core/services/authService";
-import { getDeviceUUID } from "@/app/util/getDeviceUUIdBasedOnSystem";
+
 import { AxiosError } from "axios";
 import {
   DefaultSession,
@@ -73,7 +73,7 @@ const capellaCredentailProvider = CredentialsProvider({
     try {
       const authService = new AuthService();
       const loginProps: LoginProps = {
-        device_uuid: getDeviceUUID(),
+        device_uuid: credentials?.device_uuid || "",
         ssid: credentials?.ssid || "",
         password: credentials?.password || "",
       };
@@ -86,7 +86,7 @@ const capellaCredentailProvider = CredentialsProvider({
       } else {
         const user = {
           id: credentials?.ssid || "",
-          uuid: getDeviceUUID(),
+          uuid: credentials?.device_uuid || "",
           ssid: credentials?.ssid || "",
           token: response?.access_token || "",
         };
@@ -150,6 +150,7 @@ export const authOptions: NextAuthOptions = {
       // console.log("jwt user data:" + JSON.stringify(token.user));
       return token;
     },
+    
   },
   pages: {
     signIn: "/Authentication/Authenticated",
