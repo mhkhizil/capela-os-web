@@ -25,7 +25,8 @@ export const AssetEndpoint = {
 
 export const AssetCategoryEndpoint = {
   getCategory: "v1/asset-categories",
-}
+};
+
 export const AssetClassEndpoint = {
   getClass: "v1/asset-classes",
 };
