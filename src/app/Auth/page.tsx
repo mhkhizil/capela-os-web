@@ -2,13 +2,13 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { TerminalService } from "../core/services/terminalService";
-import { useEffect, useState } from "react";
+
 import { Terminal } from "../core/data/dto/terminalDto";
 
 export default function TerminalAuth() {
   const searchParams = useSearchParams();
   const terminalService = new TerminalService();
-  const [terminal, setTerminal] = useState<Terminal | null>();
+
   const router = useRouter();
 
   const deviceUuid = searchParams.get("device_uuid");
@@ -22,9 +22,7 @@ export default function TerminalAuth() {
       }
 
       try {
-        console.log(
-          "---->data form Entry page:" + JSON.stringify(terminal) + "\n"
-        );
+        console.log("---->data form Entry page:" + JSON.stringify(data) + "\n");
         if (data?.isAuthorized) {
           redirectPath = "/Authentication/Authenticated";
         } else if (data?.status == "Pending") {
