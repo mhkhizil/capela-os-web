@@ -1,4 +1,4 @@
-export const BaseUrl = "http://13.251.167.3:8000";
+export const BaseUrl = "https://api.grummanholdings.com";
 
 export const TerminalEndpoint = {
   createTerminalApproval: "v1/terminals/approval",
@@ -31,6 +31,13 @@ export const AssetClassEndpoint = {
   getClass: "v1/asset-classes",
 }
 
+export const AssetCategoryEndpoint = {
+  getCategory: "v1/asset-categories",
+}
+export const AssetClassEndpoint = {
+  getClass: "v1/asset-classes",
+}
+
 export const AssetTypeEndpoint = {
   getAssetTypes: "v1/asset-types",
 }
@@ -47,5 +54,4 @@ export const OrderBooksEndpoint = {
 
 export const ExchangeList = {
   getExchangeList: "v1/listings/",
-
 }
