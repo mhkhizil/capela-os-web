@@ -15,7 +15,7 @@ import { stringify } from "querystring";
 export const GET = async (request: NextRequest) => {
   // const payLoad = await request.json();
   const exchangeList = new ExchangeListService();
-  console.log(request);
+  // console.log(request);
   
   const response = await exchangeList.getAll()
   

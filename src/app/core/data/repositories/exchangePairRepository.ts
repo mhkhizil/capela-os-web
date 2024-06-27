@@ -29,7 +29,7 @@ export class ExchangePairRepository{
         //     timezone: props.timezone,
         //   };
         const reqestDto=new HttpRequestDto(url,null,null);
-        // console.log("from repo"+this.httpClient.get(reqestDto,true));
+        
       
         return this.httpClient.get(reqestDto,true)
    
@@ -44,7 +44,7 @@ export class ExchangePairRepository{
         //     timezone: props.timezone,
         //   };
         const reqestDto=new HttpRequestDto(url,null,data);
-        console.log("from repo"+this.httpClient.put(reqestDto,true));
+        
       
         return this.httpClient.put(reqestDto,true)
    
@@ -59,7 +59,7 @@ export class ExchangePairRepository{
         //     timezone: props.timezone,
         //   };
         const reqestDto=new HttpRequestDto(url,null,data);
-        console.log("from repo"+this.httpClient.post(reqestDto,true));
+        
       
         return this.httpClient.post(reqestDto,true)
    

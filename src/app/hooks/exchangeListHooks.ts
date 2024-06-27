@@ -20,7 +20,7 @@ export const useGetAllExchangeList = () => {
         throw new Error("Cannot fetch exchange  list!");
       }
       const data = await response.json();
-            console.log("Hook"+data);
+            // console.log("Hook"+data);
             
       return data?.data?.response as exchangeList[];
       

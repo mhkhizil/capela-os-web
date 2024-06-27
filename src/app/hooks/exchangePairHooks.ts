@@ -20,7 +20,7 @@ export const useGetAllExchangePair = (timezone:string) => {
         throw new Error("Cannot fetch exchange pair list!");
       }
       const data = await response.json();
-            console.log("Hook"+data);
+            // console.log("Hook"+data);
             
       return data?.data?.response as exchangePair[];
       
@@ -58,18 +58,22 @@ export const useGetAllExchangeRateUpdateList = () => {
   return useQuery({
     queryKey: ['exchangeRateUpdateList'],
     queryFn: async ({queryKey}):Promise<exchangeRateUpdate[]> => {
-      const response = await fetch(`/api/exchangePair/capellaos/`, {
-        method: "GET",
-        // body: JSON.stringify({ timezone:queryKey[1]}),
-        
-      });
-      if (response?.status == 404) {
-        throw new Error("Cannot fetch exchange pair list!");
+      try{
+        const response = await fetch(`/api/exchangePair/capellaos/`, {
+          method: "GET",
+          // body: JSON.stringify({ timezone:queryKey[1]}),
+          
+        });
+        if (!response?.ok) {
+          throw new Error("Cannot fetch exchange pair list!");
+        }
+        const data = await response.json();
+              // console.log("Hook"+data);
+              
+        return data?.data?.response as exchangeRateUpdate[];
+      }catch(e){
+        throw new Error("fetch error")
       }
-      const data = await response.json();
-            // console.log("Hook"+data);
-            
-      return data?.data?.response as exchangeRateUpdate[];
       
     },
     refetchOnWindowFocus: false,
@@ -117,7 +121,7 @@ export const useCreateExchangePair = () => {
           method: "POST",
           body: JSON.stringify(createData),
         });
-        console.log(response);
+        // console.log(response);
         
   
         if (!response.ok) {

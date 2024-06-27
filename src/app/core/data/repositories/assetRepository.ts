@@ -18,11 +18,11 @@ export class AssetRepository {
   public async get<T>(props: any): Promise<HttpResponseDto<T>> {
     const url: string = `${BaseUrl}/${AssetEndpoint.getAsset}`;
     const reqestDto = new HttpRequestDto(url, null, null);
-    console.log(reqestDto.body);
+    
     return this.httpClient.get(reqestDto, true);
   }
   public async getAsset<T>(props: any): Promise<HttpResponseDto<T>> {
-    // console.log('repo layer '+props);
+    
 
     const url: string = `${BaseUrl}/${AssetEndpoint.getAsset}/${props}`;
     const reqestDto = new HttpRequestDto(url, null, null);
@@ -32,7 +32,7 @@ export class AssetRepository {
   public async updateAsset<T>(
     props: exchangeSecurity
   ): Promise<HttpResponseDto<T>> {
-    // console.log('repo layer '+props);
+    
 
     const url: string = `${BaseUrl}/${AssetEndpoint.updateAsset}/${props.id}`;
     const body = {
@@ -45,9 +45,7 @@ export class AssetRepository {
       currency: props.currency,
       bureau_account_id: props.bureau_account_id,
     };
-    console.log(url);
-    console.log(props.id);
-    console.log(body);
+    
     const reqestDto = new HttpRequestDto(url, { id: props.id }, body);
 
     return this.httpClient.put(reqestDto, true);
@@ -55,7 +53,7 @@ export class AssetRepository {
   public async createAsset<T>(
     props: exchangeSecurityCreateSchema
   ): Promise<HttpResponseDto<T>> {
-    // console.log('repo layer '+props);
+    
 
     const url: string = `${BaseUrl}/${AssetEndpoint.createAsset}`;
     //   const body= {
@@ -69,7 +67,7 @@ export class AssetRepository {
     //     currency: props.currency,
     //     bureau_account_id: props.bureau_account_id
     // }
-    // console.log(props)
+    
     const body = {
       ...props,
     };
@@ -82,7 +80,7 @@ export class AssetRepository {
   public async getExchangeSecurityClassesByCategoryId<T>(
     id: string
   ): Promise<HttpResponseDto<T>> {
-    // console.log('repo layer '+props);
+    
 
     const url: string = `${BaseUrl}/${AssetCategoryEndpoint.getCategory}/${id}/asset-classes`;
     const reqestDto = new HttpRequestDto(url, null, null);
@@ -92,7 +90,7 @@ export class AssetRepository {
   public async getExchangeSecurityTypesByClassesId<T>(
     id: string
   ): Promise<HttpResponseDto<T>> {
-    // console.log('repo layer '+props);
+    
 
     const url: string = `${BaseUrl}/${AssetClassEndpoint.getClass}/${id}/types`;
     const reqestDto = new HttpRequestDto(url, null, null);
@@ -102,16 +100,16 @@ export class AssetRepository {
   
 
   public async getAllAssetCategories<T>(): Promise<HttpResponseDto<T>> {
-    // console.log('repo layer '+props);
+    
 
     const url: string = `${BaseUrl}/${AssetCategoryEndpoint.getCategory}`;
     const reqestDto = new HttpRequestDto(url, null, null);
-    console.log(reqestDto.body)
+    
     return this.httpClient.get(reqestDto, true);
   }
 
   public async getAllAssetClasses<T>(): Promise<HttpResponseDto<T>> {
-    // console.log('repo layer '+props);
+    
 
     const url: string = `${BaseUrl}/${AssetClassEndpoint.getClass}`;
     const reqestDto = new HttpRequestDto(url, null, null);
@@ -120,7 +118,7 @@ export class AssetRepository {
   }
 
   public async getAllAssetTypes<T>(): Promise<HttpResponseDto<T>> {
-    // console.log('repo layer '+props);
+    
 
     const url: string = `${BaseUrl}/${AssetTypeEndpoint.getAssetTypes}`;
     const reqestDto = new HttpRequestDto(url, null, null);

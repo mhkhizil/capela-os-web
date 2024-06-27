@@ -48,7 +48,7 @@ export class ExchangePairService {
         exchange_pair: exchangePair;
       }> = await this.repository.getSingleExchangePair(id);
       if (response.status == 200) {
-        // console.log("from service" + id + response?.body?.exchange_pair);
+        
 
         const result: exchangePair | null =
           response.body?.exchange_pair || null;
@@ -68,7 +68,7 @@ export class ExchangePairService {
     // const params = {
     //   timezone: timezone,
     // };
-    console.log("from service----" + id +data?.sequence);
+    
     try {
       const response: HttpResponseDto<{
         title: string;
@@ -97,7 +97,7 @@ export class ExchangePairService {
     // const params = {
     //   timezone: timezone,
     // };
-    console.log("from service"+data?.sequence);
+    
     try {
       const response: HttpResponseDto<{
         title: string;

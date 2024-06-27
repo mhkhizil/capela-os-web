@@ -44,7 +44,7 @@ export class AssetService {
         const result: exchangeSecurity | null =
           response.body?.exchange_security || null;
 
-        //    console.log('from service layer '+response?.body?.exchange_security);
+        
         return result;
       }
       return null;
@@ -134,7 +134,7 @@ export class AssetService {
         const result: asset_category[] | null =
           response.body?.exchange_security_classes || null;
 
-        //    console.log('from service layer '+response?.body?.exchange_security);
+        
         return result;
       }
       return null;
@@ -157,7 +157,7 @@ export class AssetService {
       if (response.status == 200) {
         const result: asset_type[] | null = response.body?.asset_types || null;
 
-        //    console.log('from service layer '+response?.body?.exchange_security);
+        
         return result;
       }
       return null;
@@ -178,7 +178,7 @@ export class AssetService {
         exchange_security: exchangeSecurity;
       }> = await this.repository.updateAsset(exchangeSecurity);
 
-      console.log(response.body);
+      
       if (response.status == 200) {
         const result: exchangeSecurity | null =
           response.body?.exchange_security || null;
@@ -187,7 +187,7 @@ export class AssetService {
       return null;
     } catch (error) {
       const axiosError = error as AxiosError;
-      console.log(axiosError.response?.data);
+      
       return axiosError;
     }
   }
@@ -209,7 +209,7 @@ export class AssetService {
       return null;
     } catch (error) {
       const axiosError = error as AxiosError;
-      console.log(axiosError.response?.data);
+      
       return axiosError;
     }
   }

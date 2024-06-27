@@ -80,7 +80,7 @@ export class OrderBookService {
       
     } catch (error) {
       const axiosError = error as AxiosError;
-      console.log("axios error occurs")
+      // console.log("axios error occurs")
       return axiosError;
     }
   }

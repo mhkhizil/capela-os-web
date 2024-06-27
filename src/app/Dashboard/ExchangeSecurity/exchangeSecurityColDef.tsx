@@ -9,50 +9,50 @@ export const exchangeSecurityColumnDef = [
   }),
   columnHelper.accessor("asset_code", {
     cell: (info) => (
-      <span className="text-[14px] font-[400]">{info.getValue()}</span>
+      <span className="text-[14px] font-[400]">{info.getValue() ? info.getValue():""}</span>
     ),
     header: () => <span className="text-[14px] font-[400]">Code</span>,
   }),
   columnHelper.accessor("asset_name", {
     cell: (info) => (
-      <span className="text-[14px] font-[400]">{info.getValue()}</span>
+      <span className="text-[14px] font-[400]">{info.getValue() ? info.getValue():""}</span>
     ),
     header: () => <span className="text-[14px] font-[400]">Name</span>,
   }),
   columnHelper.accessor("asset_number", {
     cell: (info) => (
-      <span className="text-[14px] font-[400]">{info.getValue()}</span>
+      <span className="text-[14px] font-[400]">{info.getValue() ? info.getValue():""}</span>
     ),
     header: () => <span className="text-[14px] font-[400]">FSID</span>,
   }),
   columnHelper.accessor("bureau_account_id", {
     cell: (info) => (
-      <span className="text-[14px] font-[400]">{info.getValue()}</span>
+      <span className="text-[14px] font-[400]">{info.getValue() ? info.getValue():""}</span>
     ),
     header: () => <span className="text-[14px] font-[400]">Account Code</span>,
   }),
   columnHelper.accessor("unit", {
     cell: (info) => (
-      <span className="text-[14px] font-[400]">{info.getValue()}</span>
+      <span className="text-[14px] font-[400]">{info.getValue() ? info.getValue():""}</span>
     ),
     header: () => <span className="text-[14px] font-[400]">Unit</span>,
   }),
   columnHelper.accessor("sub_division", {
     cell: (info) => (
-      <span className="text-[14px] font-[400]">{info.getValue()}</span>
+      <span className="text-[14px] font-[400]">{info.getValue() ? info.getValue():""}</span>
     ),
     header: () => <span className="text-[14px] font-[400]">Subunit</span>,
   }),
   columnHelper.accessor("currency", {
     cell: (info) => (
-      <span className="text-[14px] font-[400]">{info.getValue()}</span>
+      <span className="text-[14px] font-[400]">{info.getValue() ? info.getValue():""}</span>
     ),
     header: () => <span className="text-[14px] font-[400]">ACOM</span>,
   }),
   columnHelper.accessor("status", {
     cell: (info) => (
       <span className="text-[14px] font-[400] text-right">
-        {info.getValue()}
+        {info.getValue() ? info.getValue():""}
       </span>
     ),
     header: () => (

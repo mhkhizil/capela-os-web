@@ -10,7 +10,7 @@ import { useRouter } from "next/navigation";
 const ExchangeSecurity = () => {
   const exchangeSecurityList = useGetAllAssets();
   const router = useRouter();
-  console.log(exchangeSecurityList.data);
+  // console.log(exchangeSecurityList.data);
 
   return (
     <div className="flex w-full  flex-col pt-[40px] pl-[50px] pb-[24px] pr-[50px] h-[calc(100vh-98px)] overflow-y-auto custom-scrollbar">
@@ -30,7 +30,7 @@ const ExchangeSecurity = () => {
       <div className="flex w-full flex-col ">
         <ExchangeSecurityTable
           isLoading={exchangeSecurityList.isLoading}
-          tableData={exchangeSecurityList.data}
+          tableData={exchangeSecurityList.data ? exchangeSecurityList.data:[]}
         />
       </div>
       <div className="flex w-full mt-[64px] justify-end">

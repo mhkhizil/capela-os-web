@@ -31,7 +31,7 @@ const ExchangePairInput = ({ params }: { params: { id: string } }) => {
       sequence: data?.sequence? data?.sequence:0,
     });
   }, [data]);
-  console.log(securityInputData);
+  // console.log(securityInputData);
   const update = useUpdateExchangePair();
 
  

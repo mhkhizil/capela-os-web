@@ -11,7 +11,7 @@ import { useRouter } from "next/navigation";
 const ExchangeList = () => {
   const router =useRouter();
   const { data, isLoading } = useGetAllExchangeList();
-  console.log(data);
+  // console.log(data);
 
   // console.log(timeZone);
 
