@@ -6,19 +6,19 @@ import { Suspense, useEffect } from "react";
 
 const TerminalAuth = () => {
   const searchParams = useSearchParams();
-  
-  const router = useRouter();
-  const deviceUuid = searchParams.get("device_uuid");
 
-  useEffect(()=>{
+  const router = useRouter();
+  let redirectPath = "/Authentication/Unauthenticated";
+
+  const deviceUuid = searchParams.get("device_uuid");
+  if (!deviceUuid) {
+    redirectPath = "/Authentication/Unauthenticated";
+    router.push(`${redirectPath}?device_uuid=${deviceUuid}`);
+  }
+
+  useEffect(() => {
     const terminalService = new TerminalService();
     terminalService.getTerminalStatus(deviceUuid).then((data) => {
-      let redirectPath = "/Authentication/Unauthenticated";
-      if (!deviceUuid) {
-        redirectPath = "/Authentication/Unauthenticated";
-        router.push(`${redirectPath}?device_uuid=${deviceUuid}`);
-      }
-  
       try {
         console.log("---->data form Entry page:" + JSON.stringify(data) + "\n");
         if (data?.isAuthorized) {
@@ -36,7 +36,7 @@ const TerminalAuth = () => {
         router.push(`${redirectPath}?device_uuid=${deviceUuid}`);
       }
     });
-  },[deviceUuid, router])
+  }, [deviceUuid, router])
 
   return <></>;
 };
