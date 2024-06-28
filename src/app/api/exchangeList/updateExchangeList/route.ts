@@ -13,7 +13,7 @@ export const POST = async (request: NextRequest) => {
   const payLoad = await request.json();
   const exchangePairList = new ExchangeListService();
   const response = await exchangePairList.updateExchangeList(payLoad?.id,payLoad?.data)
-  console.log("from api "+payLoad?.id +stringify(payLoad?.data)+response);
+  // console.log("from api "+payLoad?.id +stringify(payLoad?.data)+response);
   
   
   if (response instanceof AxiosError) {

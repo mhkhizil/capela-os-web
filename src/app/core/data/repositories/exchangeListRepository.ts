@@ -11,7 +11,7 @@ export class ExchangeListRepository{
         
     ):Promise<HttpResponseDto<T>>{
         const url:string=`${BaseUrl}/${ExchangeList.getExchangeList}`;
-        console.log(url);
+        
         
         // const params = {
         //     timezone: props.timezone,
@@ -27,7 +27,7 @@ export class ExchangeListRepository{
         id:string
     ):Promise<HttpResponseDto<T>>{
         const url:string=`${BaseUrl}/${ExchangeList.getExchangeList}${id}`;
-        console.log(url);
+       
         
         // const params = {
         //     timezone: props.timezone,
@@ -48,9 +48,9 @@ export class ExchangeListRepository{
         //     timezone: props.timezone,
         //   };
         const reqestDto=new HttpRequestDto(url,null,data);
-        console.log("from repo update"+url +data?.lot_settings?.map((i)=>typeof(i.update_rate_amount)));
         
-        // console.log("from repo"+this.httpClient.put(reqestDto,true));
+        
+        
       
         return this.httpClient.put(reqestDto,true)
    

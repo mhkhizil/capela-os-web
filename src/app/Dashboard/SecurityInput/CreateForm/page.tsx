@@ -104,7 +104,7 @@ const SecurityInputCreateForm = () => {
   const submitCreateData = handleSubmit(async (credentials) => {
     credentials.currency = "None";
 
-    console.log(credentials);
+    // console.log(credentials);
 
     createSecurityData.mutate(credentials);
   });

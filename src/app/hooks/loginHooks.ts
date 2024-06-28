@@ -25,12 +25,12 @@ export const useLogIn = () => {
 
         redirect: false,
       });
-      console.log("res data:" + JSON.stringify(res));
+      // console.log("res data:" + JSON.stringify(res));
       return res;
     },
     onError: (error) => {
       const axiosError = error as AxiosError;
-      console.log(axiosError.response?.status);
+      // console.log(axiosError.response?.status);
     },
     onSettled(data, error, variables, context) {
       if (error) alert(error?.message);

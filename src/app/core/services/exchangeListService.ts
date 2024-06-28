@@ -65,14 +65,14 @@ export class ExchangeListService {
     // const params = {
     //   timezone: timezone,
     // };
-    // console.log("from service----" + id +data?.sequence);
+    
     try {
       const response: HttpResponseDto<{
         title: string;
         message: string;
         exchange_pair: exchangePairListUpdateData;
       }> = await this.repository.updateExchangeList(id,data);
-     console.log("from service"+response.body?.message);
+     
      
       if (response.status == 200) {
   

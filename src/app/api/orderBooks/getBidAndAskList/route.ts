@@ -10,7 +10,7 @@ import { NextRequest, NextResponse } from "next/server";
  */
 export const POST = async (request: NextRequest) => {
  
-  console.log("order book api")
+  // console.log("order book api")
   const payLoad = await request.json();
   const orderBookService = new OrderBookService();
   const response = await orderBookService.getRateUpdateOrderListByPairId(

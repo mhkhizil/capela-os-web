@@ -17,6 +17,9 @@ const ExchangePair = () => {
 
   const router=useRouter();
   // console.log(timeZone);
+  if(!data){
+    return (<></>)
+  }
   
   return (
     <div className="flex w-full min-h-screen flex-col py-[48px] pl-[50px] pr-[50px]">

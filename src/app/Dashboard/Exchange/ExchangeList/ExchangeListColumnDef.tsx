@@ -37,15 +37,15 @@ export const exchangeListColumnDef = [
   columnHelper.accessor("pair", {
     cell: (info) => (
       
-      <span className="text-[14px] font-[400]">{info.row.original.exchange_pair.base_security.asset_code+"/"+info.row.original.exchange_pair.quote_security.asset_code}</span>
+      <span className="text-[14px] font-[400]">{info.row.original?.exchange_pair?.base_security?.asset_code+"/"+info.row.original?.exchange_pair?.quote_security?.asset_code}</span>
     ),
     header: () => <span className="text-[14px] font-[400]">Pair</span>,
   }),
   columnHelper.accessor("accounts", {
     cell: (info) => (
      <div className=" flex-1 items-center justify-center">
-       <p className="text-[14px] font-[400]">{info.row.original.base_account?.account_number_display?info.row.original.base_account?.account_number_display:'0000 0000 0000 0000'}</p>
-       <p className="text-[14px] font-[400]">{info.row.original.quote_account?.account_number_display?info.row.original.quote_account?.account_number_display:'0000 0000 0000 0000'}</p>
+       <p className="text-[14px] font-[400]">{info.row.original?.base_account?.account_number_display?info.row.original.base_account?.account_number_display:'0000 0000 0000 0000'}</p>
+       <p className="text-[14px] font-[400]">{info.row.original?.quote_account?.account_number_display?info.row.original.quote_account?.account_number_display:'0000 0000 0000 0000'}</p>
      </div>
  
     ),
