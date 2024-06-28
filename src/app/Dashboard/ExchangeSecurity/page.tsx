@@ -11,6 +11,9 @@ const ExchangeSecurity = () => {
   const exchangeSecurityList = useGetAllAssets();
   const router = useRouter();
   // console.log(exchangeSecurityList.data);
+  if(!exchangeSecurityList?.data){
+    return (<></>)
+  }
 
   return (
     <div className="flex w-full  flex-col pt-[40px] pl-[50px] pb-[24px] pr-[50px] h-[calc(100vh-98px)] overflow-y-auto custom-scrollbar">
