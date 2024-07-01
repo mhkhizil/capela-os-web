@@ -1,4 +1,19 @@
+"use client";
+
+import { useEffect } from 'react'
+
 export default function Loading() {
-    return <h1>Loading...</h1>;
-    // return <script type="module" src="https://cdn.jsdelivr.net/npm/ldrs/dist/auto/grid.js"></script>;
+    useEffect(() => {
+        async function getLoader() {
+            const { grid } = await import('ldrs')
+            grid.register()
+        }
+        getLoader()
+    }, [])
+    return <l-grid
+        size="100"
+        speed="1.0"
+        color="black"
+    ></l-grid>
 }
+

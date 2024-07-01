@@ -25,8 +25,6 @@ export default async function AuthClient() {
     const terminalService = new TerminalService();
     const terminalDTO = await terminalService.getTerminalStatus(deviceUUID)
 
-    // await sleep(5 * 1000);
-
     console.log(terminalDTO);
 
     if (terminalDTO.isAuthorized) {
