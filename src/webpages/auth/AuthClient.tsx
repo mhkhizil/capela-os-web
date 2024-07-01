@@ -7,6 +7,10 @@ import { useSearchParams } from "next/navigation";
 import { TerminalService } from "@/app/core/services/terminalService";
 import AuthorisedPageClient from './authorised-page/AuthorisedPageClient';
 
+function sleep(ms: number) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
 export default async function AuthClient() {
     const searchParams = useSearchParams();
     let redirectPath = "/Authentication/Unauthenticated";
@@ -20,6 +24,8 @@ export default async function AuthClient() {
 
     const terminalService = new TerminalService();
     const terminalDTO = await terminalService.getTerminalStatus(deviceUUID)
+
+    // await sleep(5 * 1000);
 
     console.log(terminalDTO);
 

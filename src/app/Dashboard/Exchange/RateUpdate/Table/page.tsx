@@ -1,11 +1,8 @@
 "use client";
 
-
 import CapellaButton from "@/app/component/theme/Capella-Button";
 import Link from "next/link";
 import { useGetAllAssets } from "@/app/hooks/assetHooks";
-
-
 
 import { sampleRateUpdateTableData } from "@/app/constant/sample";
 import ExchangeRateUpdateTable from "./exchangeRateUpdateTable";
@@ -14,10 +11,10 @@ import { useGetAllExchangeRateUpdateList } from "@/app/hooks/exchangePairHooks";
 
 const ExchangeRateUpdate = () => {
   const exchangeSecurityList = useGetAllExchangeRateUpdateList();
-  
+
   // console.log(exchangeSecurityList.data);
 
-  if(!exchangeSecurityList?.data){
+  if (!exchangeSecurityList?.data) {
     return (<></>)
   }
 
