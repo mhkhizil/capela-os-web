@@ -8,9 +8,9 @@ import { useTerminalDetails } from "@/app/hooks/terminalHooks";
 import { useSsidDetails } from "@/app/hooks/ssidHooks";
 import { json } from "stream/consumers";
 import { useLogIn } from "@/app/hooks/loginHooks";
-import {  useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 
-const AuthenticatedLogin = ({uuid}:{uuid:string}) => {
+const AuthenticatedLogin = ({ uuid }: { uuid: string }) => {
   const [ssid, setSsid] = useState<boolean>(true);
   const [ssidValue, setSsidValue] = useState("");
   const [ssidDetailsValue, setSsidDetailValue] = useState({});
@@ -60,18 +60,14 @@ const AuthenticatedLogin = ({uuid}:{uuid:string}) => {
 
   const login = useLogIn();
 
-  const changeAvater = () => {};
-  // if (terminalDetails?.isError) {
-  //   alert("error occur while fetching");
-  // } else alert("terminal data:" + terminalDetails?.data);
+  const changeAvater = () => { };
 
   return (
     <div className=" h-[270px]">
       <div className=" flex-1 items-center justify-center">
         <p
-          className={`${homePage && "mb-[8px]"}  ${ssid && "mb-[48px]"} ${
-            OTP && "mb-[48px]"
-          }  ${password && "mb-[6px]"} mt-[32px] text-center text-[14px]`}
+          className={`${homePage && "mb-[8px]"}  ${ssid && "mb-[48px]"} ${OTP && "mb-[48px]"
+            }  ${password && "mb-[6px]"} mt-[32px] text-center text-[14px]`}
         >
           {terminalDetails?.data?.branch?.branch_name || "---"} <br />{" "}
           {terminalDetails?.data?.terminal?.terminal_name || "---"}
@@ -104,24 +100,23 @@ const AuthenticatedLogin = ({uuid}:{uuid:string}) => {
         {homePage && (
           <div className="flex  items-center justify-center">
             <div className=" hover:opacity-70 cursor-pointer flex items-center justify-center rounded-lg  bg-[#032169] w-[300px] h-[150px]  ">
-            <p className="text-white text-[14px]">Identity</p>
+              <p className="text-white text-[14px]">Identity</p>
             </div>
             <div className=" hover:opacity-70  cursor-pointer flex items-center justify-center rounded-lg  mx-5 bg-[#FFC102] w-[300px] h-[150px] ">
-            <p className="text-white text-[14px]">Banking</p>
+              <p className="text-white text-[14px]">Banking</p>
             </div>
-            <div onClick={()=>{
-            router.push("/Dashboard");
+            <div onClick={() => {
+              router.push("/Dashboard");
             }} className=" hover:opacity-70  cursor-pointer flex items-center justify-center  rounded-lg  bg-[#FC6621] w-[300px] h-[150px] ">
-            <p className="text-white text-[14px]">Exchange</p>
+              <p className="text-white text-[14px]">Exchange</p>
             </div>
           </div>
         )}
         {!homePage && (
           <input
             type={ssid ? `text` : "password"}
-            className={`  placeholder-c-white bg-transparent px-2 border border-[#CAC4D0] focus:outline-none ${
-              !OTP ? "mt-[8px] mb-[16px]" : "my-[16px]"
-            }   w-[300px] h-[48px] block  rounded-lg `}
+            className={`  placeholder-c-white bg-transparent px-2 border border-[#CAC4D0] focus:outline-none ${!OTP ? "mt-[8px] mb-[16px]" : "my-[16px]"
+              }   w-[300px] h-[48px] block  rounded-lg `}
             onChange={(e) => {
               ssid ? setSsidValue(e.target.value) : "";
               password ? setPasswordValue(e.target.value) : "";
@@ -129,9 +124,8 @@ const AuthenticatedLogin = ({uuid}:{uuid:string}) => {
             }}
             onKeyDown={handleKeyDown}
             value={ssid ? ssidValue : password ? passwordValue : ""}
-            placeholder={`${
-              ssid ? "SSID #" : password ? "Password" : OTP ? "OTP" : ""
-            }`}
+            placeholder={`${ssid ? "SSID #" : password ? "Password" : OTP ? "OTP" : ""
+              }`}
             required
           />
         )}
@@ -150,7 +144,7 @@ const AuthenticatedLogin = ({uuid}:{uuid:string}) => {
         )}
         {password && (
           <CapellaButton
-          onClick={authenticateHandler}
+            onClick={authenticateHandler}
             className=" hover:opacity-80 cursor-pointer rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]"
           >
             Authenticate
