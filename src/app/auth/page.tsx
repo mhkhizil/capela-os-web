@@ -1,5 +1,14 @@
 import AuthServerWithSuspense from "@/webpages/auth/AuthServer";
 
-export default function Page() {
-  return <AuthServerWithSuspense />;
+
+interface IAuthProps {
+  searchParams: {
+    deviceuuid: string;
+  }
+}
+
+export default function Page(props: IAuthProps) {
+  const { searchParams } = props;
+
+  return <AuthServerWithSuspense deviceUUID={searchParams.deviceuuid} />;
 }

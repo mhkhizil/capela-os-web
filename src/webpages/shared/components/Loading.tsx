@@ -13,7 +13,7 @@ export default function Loading() {
     return <l-grid
         size="100"
         speed="1.0"
-        color="black"
+        color="white"
     ></l-grid>
 }
 

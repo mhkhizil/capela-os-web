@@ -7,27 +7,15 @@ import { useSearchParams } from "next/navigation";
 import { TerminalService } from "@/app/core/services/terminalService";
 import AuthorisedPageClient from './authorised-page/AuthorisedPageClient';
 
-function sleep(ms: number) {
-    return new Promise(resolve => setTimeout(resolve, ms));
+interface IAuthClientProps {
+    isAuthorised: boolean;
+    deviceUUID: string;
 }
 
-export default async function AuthClient() {
-    const searchParams = useSearchParams();
-    let redirectPath = "/Authentication/Unauthenticated";
+export default async function AuthClient(props: IAuthClientProps) {
+    const { isAuthorised, deviceUUID } = props;
 
-    const deviceUUID = searchParams.get("device_uuid");
-    if (!deviceUUID) {
-        // TODO: return the React Component instead of redirect
-        // TODO: in this case return error saying the device uuid is invalid
-        redirect(`${redirectPath}?device_uuid=${deviceUUID}`, RedirectType.replace);
-    }
-
-    const terminalService = new TerminalService();
-    const terminalDTO = await terminalService.getTerminalStatus(deviceUUID)
-
-    console.log(terminalDTO);
-
-    if (terminalDTO.isAuthorized) {
+    if (isAuthorised) {
         return <AuthorisedPageClient deviceUUID={deviceUUID} />
     }
     // TODO: has to handel the pending case 

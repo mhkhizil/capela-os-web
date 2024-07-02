@@ -3,16 +3,15 @@
 import CapellaButton from "@/app/component/theme/Capella-Button";
 import Link from "next/link";
 import { useGetAllAssets } from "@/app/hooks/assetHooks";
+import { Suspense } from 'react';
 
 import { sampleRateUpdateTableData } from "@/app/constant/sample";
 import ExchangeRateUpdateTable from "./exchangeRateUpdateTable";
 import { useGetAllExchangeRateUpdateList } from "@/app/hooks/exchangePairHooks";
+import Loading from '@/webpages/shared/components/Loading';
 
-
-const ExchangeRateUpdate = () => {
+async function ExchangeRateUpdate() {
   const exchangeSecurityList = useGetAllExchangeRateUpdateList();
-
-  // console.log(exchangeSecurityList.data);
 
   if (!exchangeSecurityList?.data) {
     return (<></>)
@@ -24,13 +23,6 @@ const ExchangeRateUpdate = () => {
         <div className="flex w-full font-[400] text-[14px] text-[#FFFFFF] mb-[64px] items-center">
           EXCHANGE/RATE/UPDATE
         </div>
-        {/* <div className="flex w-full justify-end">
-          <Link href={"/Dashboard/SecurityInput"}>
-            <CapellaButton className="w-[180px] h-[48px] text-[14px] border-[2px] border-[#363E49] bg-transparent bg-[#363E49] mr-[20px] hover:bg-[#363E49]">
-              Create New
-            </CapellaButton>
-          </Link>
-        </div> */}
       </div>
 
       <div className="flex w-full flex-col ">
@@ -40,34 +32,14 @@ const ExchangeRateUpdate = () => {
           tableData={exchangeSecurityList.data}
         />
       </div>
-      {/* <div className="flex w-full mt-[64px] justify-end">
-        <CapellaButton
-          onClick={() => {
-            router.push('/Dashboard');
-          }}
-          className="w-[180px] h-[48px] border-[2px] text-[14px] border-[#363E49] bg-transparent bg-[#363E49] mr-[20px] hover:bg-[#363E49] focus:outline-none focus:ring-[2px] focus:ring-[#FFFFFF]"
-        >
-          Cancel
-        </CapellaButton>
-        <CapellaButton
-          onClick={() => {
-            router.push('/Dashboard');
-          }}
-          className="w-[180px] h-[48px] border-[2px] text-[14px]  border-[#363E49] bg-transparent bg-[#363E49]  mr-[180px] hover:bg-[#363E49] focus:outline-none focus:ring-[2px] focus:ring-[#FFFFFF]"
-        >
-          Back
-        </CapellaButton>
-        <CapellaButton
-          onClick={() => {
-            // router.push('/Dashboard');
-          }}
-          className="w-[180px] h-[48px] border-[2px] text-[14px]  border-[#363E49] bg-transparent bg-[#363E49] mr-[48px] hover:bg-[#363E49] focus:outline-none focus:ring-[2px] focus:ring-[#FFFFFF]"
-        >
-          Finish
-        </CapellaButton>
-      </div> */}
     </div>
   );
-};
+}
 
-export default ExchangeRateUpdate;
+export default function ExchangeRateUpdateServer() {
+  return (
+    <Suspense fallback={<Loading />}>
+      <ExchangeRateUpdate />
+    </Suspense>
+  );
+}
