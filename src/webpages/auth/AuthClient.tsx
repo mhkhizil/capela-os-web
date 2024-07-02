@@ -2,10 +2,6 @@
 
 import { RedirectType } from "next/dist/client/components/redirect";
 import { redirect } from "next/navigation";
-import { useSearchParams } from "next/navigation";
-
-import { TerminalService } from "@/app/core/services/terminalService";
-import AuthorisedPageClient from "./authorised-page/AuthorisedPageClient";
 
 interface IAuthClientProps {
   isAuthorised: boolean;
@@ -17,10 +13,9 @@ export default function AuthClient(props: IAuthClientProps) {
 
   if (isAuthorised) {
     redirect(
-        `/Authentication/Authenticated?device_uuid=${deviceUUID}`,
-        RedirectType.replace
-      );
-    // return <AuthorisedPageClient deviceUUID={deviceUUID} />;
+      `/login?device_uuid=${deviceUUID}`,
+      RedirectType.replace
+    );
   }
   // TODO: has to handel the pending case
   else {

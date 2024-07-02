@@ -1,28 +1,13 @@
-import AuthenticatedLogin from "@/app/component/Authenticated/login";
-import Loading from "@/webpages/shared/components/Loading";
-import { Suspense } from "react";
+import LoginPageServer from "@/webpages/login/LoginPageServer";
 
 interface IAuthProps {
   searchParams: {
     deviceuuid: string;
   };
 }
-function AuthenticationPage(props: IAuthProps) {
+
+export default function LoginPage(props: IAuthProps) {
   const { searchParams } = props;
 
-  return (
-    <>
-      <AuthenticatedLogin uuid={searchParams.deviceuuid || ""} />
-    </>
-  );
+  return <LoginPageServer deviceUUID={searchParams.deviceuuid} />;
 }
-
-const SuspendAuthenticationPage = (props: IAuthProps) => {
-  return (
-    <Suspense fallback={<Loading/>}>
-      <AuthenticationPage {...props} />
-    </Suspense>
-  );
-};
-
-export default SuspendAuthenticationPage;
