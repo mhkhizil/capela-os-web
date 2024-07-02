@@ -1,25 +1,26 @@
-"use client";
-
 import AuthenticatedLogin from "@/app/component/Authenticated/login";
-import { getDeviceUUID } from "@/app/util/getDeviceUUIdBasedOnSystem";
-import { useSearchParams } from "next/navigation";
+import Loading from "@/webpages/shared/components/Loading";
 import { Suspense } from "react";
 
-const AuthenticationPage = () => {
-  const searchParams = useSearchParams();
-  const deviceUuid = searchParams.get("device_uuid");
-  // const uuid=getDeviceUUID()
+interface IAuthProps {
+  searchParams: {
+    deviceuuid: string;
+  };
+}
+function AuthenticationPage(props: IAuthProps) {
+  const { searchParams } = props;
+
   return (
     <>
-      <AuthenticatedLogin uuid={deviceUuid || ""} />
+      <AuthenticatedLogin uuid={searchParams.deviceuuid || ""} />
     </>
   );
-};
+}
 
-const SuspendAuthenticationPage = () => {
+const SuspendAuthenticationPage = (props: IAuthProps) => {
   return (
-    <Suspense fallback={<div>Loading...</div>}>
-      <AuthenticationPage />
+    <Suspense fallback={<Loading/>}>
+      <AuthenticationPage {...props} />
     </Suspense>
   );
 };
