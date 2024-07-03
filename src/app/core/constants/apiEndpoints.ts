@@ -5,7 +5,6 @@ export const TerminalEndpoint = {
   getTerminalApproval: "v1/terminals/approval",
   getTerminalStatus: "v1/terminals/status",
   getTerminalDetails: "v1/terminals/details",
-
 };
 
 export const SsidEndpoints = {
@@ -14,7 +13,7 @@ export const SsidEndpoints = {
 
 export const AuthEndpoint = {
   login: "v1/auth/capellaos/login",
-  refreshToken: "v1/auth/refresh-token"
+  refreshToken: "v1/auth/refresh-token",
 };
 
 export const AssetEndpoint = {
@@ -37,12 +36,12 @@ export const AssetTypeEndpoint = {
 
 export const ExchangePair = {
   getExchangePair: "v1/exchange-pairs/",
-  getRateUpdateList: "v1/exchange-pairs/capellaos"
+  getRateUpdateList: "v1/exchange-pairs/capellaos",
 };
 
 export const OrderBooksEndpoint = {
-  getOrderBooks: 'v1/order-books',
-  updateExchangeRate: 'v1/order-books'
+  getOrderBooks: "v1/order-books",
+  updateExchangeRate: "v1/order-books",
 };
 
 export const ExchangeList = {

@@ -3,14 +3,20 @@ import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import CapellaButton from "@/app/component/theme/Capella-Button";
+import Button from "@/webpages/shared/components/Button";
 
 import { useTerminalDetails } from "@/app/hooks/terminalHooks";
+import { TerminalDetails } from "@/app/core/data/dto/terminalDto";
 import { useSsidDetails } from "@/app/hooks/ssidHooks";
 import { json } from "stream/consumers";
 import { useLogIn } from "@/app/hooks/loginHooks";
 import { useRouter } from "next/navigation";
 
-const AuthenticatedLogin = ({ uuid }: { uuid: string }) => {
+interface ILoginProps {
+  terminalDetails: TerminalDetails;
+}
+
+const AuthenticatedLogin = ({ terminalDetails }: ILoginProps) => {
   const [ssid, setSsid] = useState<boolean>(true);
   const [ssidValue, setSsidValue] = useState("");
   const [ssidDetailsValue, setSsidDetailValue] = useState({});
@@ -37,7 +43,7 @@ const AuthenticatedLogin = ({ uuid }: { uuid: string }) => {
   };
   const authenticateHandler = () => {
     login.mutate({
-      device_uuid: uuid,
+      device_uuid: terminalDetails.terminal.terminal_uuid,
       ssid: ssidValue,
       password: passwordValue,
     });
@@ -48,7 +54,7 @@ const AuthenticatedLogin = ({ uuid }: { uuid: string }) => {
   };
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
-    if (event.key === 'Enter') {
+    if (event.key === "Enter") {
       if (ssid) {
         ssidHandler();
       } else if (password) {
@@ -56,21 +62,21 @@ const AuthenticatedLogin = ({ uuid }: { uuid: string }) => {
       }
     }
   };
-  const terminalDetails = useTerminalDetails();
 
   const login = useLogIn();
 
-  const changeAvater = () => { };
+  const changeAvater = () => {};
 
   return (
     <div className=" h-[270px]">
       <div className=" flex-1 items-center justify-center">
         <p
-          className={`${homePage && "mb-[8px]"}  ${ssid && "mb-[48px]"} ${OTP && "mb-[48px]"
-            }  ${password && "mb-[6px]"} mt-[32px] text-center text-[14px]`}
+          className={`${homePage && "mb-[8px]"}  ${ssid && "mb-[48px]"} ${
+            OTP && "mb-[48px]"
+          }  ${password && "mb-[6px]"} mt-[32px] text-center text-[14px]`}
         >
-          {terminalDetails?.data?.branch?.branch_name || "---"} <br />{" "}
-          {terminalDetails?.data?.terminal?.terminal_name || "---"}
+          {terminalDetails?.branch?.branch_name || "---"} <br />{" "}
+          {terminalDetails?.terminal?.terminal_name || "---"}
         </p>
         {OTP && (
           <p className=" text-center text-normal">
@@ -105,9 +111,12 @@ const AuthenticatedLogin = ({ uuid }: { uuid: string }) => {
             <div className=" hover:opacity-70  cursor-pointer flex items-center justify-center rounded-lg  mx-5 bg-[#FFC102] w-[300px] h-[150px] ">
               <p className="text-white text-[14px]">Banking</p>
             </div>
-            <div onClick={() => {
-              router.push("/Dashboard");
-            }} className=" hover:opacity-70  cursor-pointer flex items-center justify-center  rounded-lg  bg-[#FC6621] w-[300px] h-[150px] ">
+            <div
+              onClick={() => {
+                router.push("/Dashboard");
+              }}
+              className=" hover:opacity-70  cursor-pointer flex items-center justify-center  rounded-lg  bg-[#FC6621] w-[300px] h-[150px] "
+            >
               <p className="text-white text-[14px]">Exchange</p>
             </div>
           </div>
@@ -115,8 +124,9 @@ const AuthenticatedLogin = ({ uuid }: { uuid: string }) => {
         {!homePage && (
           <input
             type={ssid ? `text` : "password"}
-            className={`  placeholder-c-white bg-transparent px-2 border border-[#CAC4D0] focus:outline-none ${!OTP ? "mt-[8px] mb-[16px]" : "my-[16px]"
-              }   w-[300px] h-[48px] block  rounded-lg `}
+            className={`  placeholder-c-white bg-transparent px-2 border border-[#CAC4D0] focus:outline-none ${
+              !OTP ? "mt-[8px] mb-[16px]" : "my-[16px]"
+            }   w-[300px] h-[48px] block  rounded-lg `}
             onChange={(e) => {
               ssid ? setSsidValue(e.target.value) : "";
               password ? setPasswordValue(e.target.value) : "";
@@ -124,8 +134,9 @@ const AuthenticatedLogin = ({ uuid }: { uuid: string }) => {
             }}
             onKeyDown={handleKeyDown}
             value={ssid ? ssidValue : password ? passwordValue : ""}
-            placeholder={`${ssid ? "SSID #" : password ? "Password" : OTP ? "OTP" : ""
-              }`}
+            placeholder={`${
+              ssid ? "SSID #" : password ? "Password" : OTP ? "OTP" : ""
+            }`}
             required
           />
         )}
@@ -134,14 +145,7 @@ const AuthenticatedLogin = ({ uuid }: { uuid: string }) => {
             Request
           </CapellaButton>
         )}
-        {ssid && (
-          <CapellaButton
-            onClick={ssidHandler}
-            className=" hover:opacity-80 cursor-pointer rounded-lg text-[#FFFFFF] bg-[#363E49] w-[300px] h-[48px]"
-          >
-            Next
-          </CapellaButton>
-        )}
+        {ssid && <Button onClick={ssidHandler}>Next</Button>}
         {password && (
           <CapellaButton
             onClick={authenticateHandler}

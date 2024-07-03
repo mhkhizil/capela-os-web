@@ -1,17 +1,17 @@
 "use client";
-
 import AuthenticatedLogin from "@/app/component/Authenticated/login";
+import { TerminalDetails } from "@/app/core/data/dto/terminalDto";
 
 interface IAuthClientProps {
-    deviceUUID: string;
+  terminalDetails: TerminalDetails;
 }
 
 export default function LoginPageClient(props: IAuthClientProps) {
-    const { deviceUUID } = props;
+  const { terminalDetails } = props;
 
-    return (
-        <>
-            <AuthenticatedLogin uuid={deviceUUID || ""} />
-        </>
-    );
+  return (
+    <>
+      <AuthenticatedLogin terminalDetails={terminalDetails} />
+    </>
+  );
 }

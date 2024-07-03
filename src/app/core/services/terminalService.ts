@@ -13,7 +13,7 @@ import { stringify } from "querystring";
 
 export class TerminalService {
   private repository: TerminalRepository = new TerminalRepository();
-  constructor() { }
+  constructor() {}
 
   public async getTerminalStatus(uuid: string | null): Promise<Terminal> {
     const params: TermainalProps = {
@@ -108,38 +108,33 @@ export class TerminalService {
 
   public async getTerminalDetails(
     uuid: string
-  ): Promise<TerminalDetails | null | AxiosError> {
+  ): Promise<TerminalDetails | null> {
     const params: TermainalProps = {
       uuid: uuid,
     };
+
     try {
-      const response: HttpResponseDto<{ title: string, message: string, data: TerminalDetails }> =
-        await this.repository.GetTerminalDetails(params);
-      
-      if (response.status == 200) {
-        const TerminalDetails: TerminalDetails | null = response.body?.data || null;
+      const response: HttpResponseDto<{
+        title: string;
+        message: string;
+        data: TerminalDetails;
+      }> = await this.repository.GetTerminalDetails(params);
+
+      if (response.body === null) {
+        console.log("Error");
+        return null;
+      }
+
+      if (response.status == 200 || response.status == 202) {
+        const TerminalDetails: TerminalDetails | null = response.body.data;
         return TerminalDetails;
       }
-      if (response.status == 202) {
-        const TerminalDetails: TerminalDetails | null = response.body?.data || null;
-        return TerminalDetails;
-      }
-      return null;
     } catch (error) {
       const axiosError = error as AxiosError;
-      // console.log("---->Error Header:" + axiosError.response?.headers);
-      // console.log("---->Error Code:" + axiosError.response?.status + "\n");
-      return axiosError;
+      console.log(axiosError);
+      return null;
     }
+
+    return null;
   }
-  // public async Test(): Promise<any> {
-  //   try {
-  //     const reponse: { message: string; data: string } =
-  //       await this.repository.Test();
-  //     return reponse;
-  //   } catch (error) {
-  //     const e = error as AxiosError;
-  //     return e.response;
-  //   }
-  // }
 }

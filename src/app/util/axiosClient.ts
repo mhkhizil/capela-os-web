@@ -5,13 +5,10 @@ import axios, {
   AxiosRequestConfig,
   AxiosResponse,
 } from "axios";
-import {  BaseUrl } from "../core/constants/apiEndpoints";
-
-
+import { BaseUrl } from "../core/constants/apiEndpoints";
 
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/server/auth";
-
 
 export class AxiosCustomClient {
   protected instance: AxiosInstance | undefined;
@@ -39,30 +36,22 @@ export class AxiosCustomClient {
   }
 
   private initInterceptor() {
-    this.instance?.interceptors.response.use(
-      function (response) {
-        
-        return response;
-      },
-      this.handleError
-    );
-    
-    this.instance?.interceptors.request.use(async(config: any) =>  {
+    this.instance?.interceptors.response.use(function (response) {
+      return response;
+    }, this.handleError);
+
+    this.instance?.interceptors.request.use(async (config: any) => {
       return config;
     });
   }
 
   private initInterceptorWithToken() {
-    this.instance?.interceptors.response.use(
-      function (response) {
-        
-        return response;
-      },
-      this.handleError
-    );
+    this.instance?.interceptors.response.use(function (response) {
+      return response;
+    }, this.handleError);
     //ToDo:implement refresh token here
-    this.instance?.interceptors.request.use(async(config: any) =>  {
-      const userData=await getServerSession( authOptions);
+    this.instance?.interceptors.request.use(async (config: any) => {
+      const userData = await getServerSession(authOptions);
       // console.log("axios token:"+JSON.stringify(userData))
       const token = userData?.user.token;
       if (token) {
@@ -72,7 +61,6 @@ export class AxiosCustomClient {
       }
       return config;
     });
-    
   }
 
   // private async refreshToken(){

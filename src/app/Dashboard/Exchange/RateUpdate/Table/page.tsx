@@ -1,20 +1,15 @@
 "use client";
 
-import CapellaButton from "@/app/component/theme/Capella-Button";
-import Link from "next/link";
-import { useGetAllAssets } from "@/app/hooks/assetHooks";
-import { Suspense } from 'react';
-
-import { sampleRateUpdateTableData } from "@/app/constant/sample";
+import { Suspense } from "react";
 import ExchangeRateUpdateTable from "./exchangeRateUpdateTable";
 import { useGetAllExchangeRateUpdateList } from "@/app/hooks/exchangePairHooks";
-import Loading from '@/webpages/shared/components/Loading';
+import Loading from "@/webpages/shared/components/Loading";
 
 async function ExchangeRateUpdate() {
   const exchangeSecurityList = useGetAllExchangeRateUpdateList();
 
   if (!exchangeSecurityList?.data) {
-    return (<></>)
+    return <></>;
   }
 
   return (
@@ -28,7 +23,6 @@ async function ExchangeRateUpdate() {
       <div className="flex w-full flex-col ">
         <ExchangeRateUpdateTable
           isLoading={exchangeSecurityList.isLoading}
-          // tableData={exchangeSecurityList.data}
           tableData={exchangeSecurityList.data}
         />
       </div>
