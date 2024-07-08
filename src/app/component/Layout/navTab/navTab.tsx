@@ -83,7 +83,7 @@ const NavTab = () => {
               transform="translate(80, 3.8)"
               onClick={(e) => {
                 e.stopPropagation();
-                console.log("removed");
+                // console.log("removed");
                 navTab.onRemove(tab.id);
               }}
               className="cursor-pointer"

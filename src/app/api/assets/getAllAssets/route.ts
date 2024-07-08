@@ -1,5 +1,3 @@
-
-
 import { AssetService } from "@/app/core/services/assetService";
 import { AxiosError } from "axios";
 import { NextRequest, NextResponse } from "next/server";
@@ -10,15 +8,17 @@ import { NextRequest, NextResponse } from "next/server";
  * @returns
  */
 export const GET = async (request: NextRequest) => {
-
   const assetService = new AssetService();
-  const response = await assetService.getAll()
-  
-  
+  const response = await assetService.getAll();
+
   if (response instanceof AxiosError) {
     return NextResponse.json(
       {
-        data: { message: response?.response?.statusText ? response?.response?.statusText: response?.response?.data },
+        data: {
+          message: response?.response?.statusText
+            ? response?.response?.statusText
+            : response?.response?.data,
+        },
       },
       {
         status: response.response?.status,
@@ -34,4 +34,3 @@ export const GET = async (request: NextRequest) => {
     }
   );
 };
-

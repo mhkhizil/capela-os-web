@@ -5,7 +5,7 @@ const columnHelper = createColumnHelper<any>();
 export const exchangePairColumnDef = [
   columnHelper.accessor("base_security.icon", {
     cell: (info) => {
-      console.log(info?.row.original);
+      // console.log(info?.row.original);
 
       return (
         // <div className="relative inline-block">
@@ -38,8 +38,8 @@ export const exchangePairColumnDef = [
         <Image
           className="w-[50px] h-[50px] object-cover rounded-full"
           src={
-            info.row.original.base_security?.icon
-              ? info.row.original.base_security?.icon
+            info.row.original?.base_security?.icon
+              ? info.row.original?.base_security?.icon
               : ""
           }
           alt=""
@@ -49,8 +49,8 @@ export const exchangePairColumnDef = [
         <Image
           className="w-[30px] h-[30px] object-cover rounded-full absolute right-[100px]  top-[35px] bottom-1"
           src={
-            info.row.original.quote_security?.icon
-              ? info.row.original.quote_security?.icon
+            info.row.original?.quote_security?.icon
+              ? info.row.original?.quote_security?.icon
               : ""
           }
           alt=""
@@ -64,7 +64,7 @@ export const exchangePairColumnDef = [
   }),
   columnHelper.accessor("pair", {
     cell: (info) => (
-      <span className="text-[14px] font-[400]">{info.row.original.base_security.asset_code+"/"+info.row.original.quote_security.asset_code}</span>
+      <span className="text-[14px] font-[400]">{info.row.original?.base_security?.asset_code+"/"+info.row.original?.quote_security?.asset_code}</span>
     ),
     header: () => <span className="text-[14px] font-[400]">Pair</span>,
   }),
@@ -117,7 +117,7 @@ export const exchangePairColumnDef = [
   columnHelper.accessor("status", {
     cell: (info) => (
       <span className="text-[14px] font-[400] text-right">
-        {info.getValue()}
+        {info.getValue() ? info.getValue():""}
       </span>
     ),
     header: () => <span className="text-[14px] font-[400] ">STATUS</span>,

@@ -14,7 +14,7 @@ export const POST = async (request: NextRequest) => {
   const payLoad = await request.json();
   const exchangePair = new ExchangePairService();
   const response = await exchangePair.createExchangePair(payLoad)
-  console.log("from api " +stringify(payLoad)+response);
+  // console.log("from api " +stringify(payLoad)+response);
   
   
   if (response instanceof AxiosError) {

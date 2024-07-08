@@ -17,7 +17,7 @@ export const POST = async (request: NextRequest) => {
     rate: payLoad?.rate,
     side: payLoad?.side,
   };
-  console.log("at api:",createData)
+  // console.log("at api:",createData)
   const response = await orderBookService.createExchangeRate(createData);
 
   if (response instanceof AxiosError) {

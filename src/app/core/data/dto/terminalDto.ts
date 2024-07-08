@@ -1,11 +1,13 @@
 export type TermainalProps = {
   uuid: string | null;
 };
+
 export type TerminalLoginProps = {
   terminalProps: TermainalProps;
   ssid: string;
   password: string;
 };
+
 export type TerminalApprovalProps = {
   device_uuid: string;
   organisation_ssid: string;

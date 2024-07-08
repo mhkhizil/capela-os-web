@@ -10,8 +10,8 @@ export const exchangeRateUpdateColumnDef = [
         <Image
           className="w-[50px] h-[50px] object-cover rounded-full"
           src={
-            info.row.original.base_security?.icon
-              ? info.row.original.base_security?.icon
+            info.row.original?.base_security?.icon
+              ? info.row.original?.base_security?.icon
               : ""
           }
           alt=""
@@ -21,8 +21,8 @@ export const exchangeRateUpdateColumnDef = [
         <Image
           className="w-[30px] h-[30px] object-cover rounded-full absolute right-[100px]  top-[35px] bottom-1"
           src={
-            info.row.original.quote_security?.icon
-              ? info.row.original.quote_security?.icon
+            info.row.original?.quote_security?.icon
+              ? info.row.original?.quote_security?.icon
               : ""
           }
           alt=""
@@ -36,8 +36,8 @@ export const exchangeRateUpdateColumnDef = [
   columnHelper.accessor("pair", {
     cell: (info) => (
       <div className="flex flex-col text-[14px] font-[400]">
-        <div>{`${info.row.original?.base_security.asset_code}/${info.row.original?.quote_security.asset_code}`}</div>
-        <div>{info.row.original?.base_security.asset_name}</div>
+        <div>{`${info.row.original?.base_security?.asset_code}/${info.row.original?.quote_security?.asset_code}`}</div>
+        <div>{info.row.original?.base_security?.asset_name}</div>
       </div>
     ),
     header: () => <span className="text-[14px] font-[400]">Pair</span>,

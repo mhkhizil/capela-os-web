@@ -15,7 +15,7 @@ const CapellaButton = ({
     <button
       {...props}
       className={clsx(
-        "bg-[#363E49]  rounded-[8px] text-[#FFFFFF]  text-normal",
+        `bg-[#363E49] rounded-[8px] text-[#FFFFFF] text-normal`,
         className
       )}
     >

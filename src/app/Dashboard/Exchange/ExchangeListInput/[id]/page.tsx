@@ -101,7 +101,7 @@ const ExchangeListInput = ({ params }: { params: { id: string } }) => {
       [name]: value,
     })
   };
-  console.log(updateData2);
+  // console.log(updateData2);
 
   function handleAddClick() {
     setInputController((prevInputController) => [

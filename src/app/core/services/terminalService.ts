@@ -13,7 +13,7 @@ import { stringify } from "querystring";
 
 export class TerminalService {
   private repository: TerminalRepository = new TerminalRepository();
-  constructor() { }
+  constructor() {}
 
   public async getTerminalStatus(uuid: string | null): Promise<Terminal> {
     const params: TermainalProps = {
@@ -25,7 +25,7 @@ export class TerminalService {
     try {
       const response: HttpResponseDto<{ title: string; message: string }> =
         await this.repository.GetTerminalStatus(params);
-      console.log("---->service layer data:", JSON.stringify(response.status));
+      // console.log("---->service layer data:", JSON.stringify(response.status));
 
       if (response.status == 200) {
         terminal.status = "Registered";
@@ -41,8 +41,8 @@ export class TerminalService {
       return terminal;
     } catch (error) {
       const axiosError = error as AxiosError;
-      console.log("---->Header:" + axiosError.response?.headers);
-      console.log("---->Error Code:" + axiosError.response?.status);
+      // console.log("---->Header:" + axiosError.response?.headers);
+      // console.log("---->Error Code:" + axiosError.response?.status);
       return terminal as Terminal;
     }
   }
@@ -65,10 +65,10 @@ export class TerminalService {
       const response: HttpResponseDto<any> = await this.repository.Login(
         terminalLoginProps
       );
-      console.log(
-        "---->service layer response data:",
-        JSON.stringify(response)
-      );
+      // console.log(
+      //   "---->service layer response data:",
+      //   JSON.stringify(response)
+      // );
       if (response.status == 200) {
         terminal.isAuthorized = true;
         return terminal;
@@ -76,10 +76,10 @@ export class TerminalService {
       return terminal;
     } catch (error) {
       const axiosError = error as AxiosError;
-      console.log("\n---->Error Code:" + axiosError.response?.status);
-      console.log(
-        "\n---->Error Message:" + JSON.stringify(axiosError.response?.data)
-      );
+      // console.log("\n---->Error Code:" + axiosError.response?.status);
+      // console.log(
+      //   "\n---->Error Message:" + JSON.stringify(axiosError.response?.data)
+      // );
       throw new Error(
         axiosError.message + "\nIs Axios Error:" + axiosError.isAxiosError
       );
@@ -91,15 +91,15 @@ export class TerminalService {
       console.log("approve service start");
       const response: HttpResponseDto<any> =
         await this.repository.TerminalApproval(props);
-      console.log("\n---->Approval response:" + response.status);
+      // console.log("\n---->Approval response:" + response.status);
       if (response?.status === 200) {
-        console.log(JSON.stringify(response.body));
+        // console.log(JSON.stringify(response.body));
         return response;
       }
       return response;
     } catch (error) {
       const axiosError = error as AxiosError;
-      console.log("axios error:" + axiosError.message);
+      // console.log("axios error:" + axiosError.message);
       throw new Error(
         axiosError.message + "\nIs Axios Error:" + axiosError.isAxiosError
       );
@@ -108,38 +108,33 @@ export class TerminalService {
 
   public async getTerminalDetails(
     uuid: string
-  ): Promise<TerminalDetails | null | AxiosError> {
+  ): Promise<TerminalDetails | null> {
     const params: TermainalProps = {
       uuid: uuid,
     };
+
     try {
-      const response: HttpResponseDto<{ title: string, message: string, data: TerminalDetails }> =
-        await this.repository.GetTerminalDetails(params);
-      
-      if (response.status == 200) {
-        const TerminalDetails: TerminalDetails | null = response.body?.data || null;
+      const response: HttpResponseDto<{
+        title: string;
+        message: string;
+        data: TerminalDetails;
+      }> = await this.repository.GetTerminalDetails(params);
+
+      if (response.body === null) {
+        console.log("Error");
+        return null;
+      }
+
+      if (response.status == 200 || response.status == 202) {
+        const TerminalDetails: TerminalDetails | null = response.body.data;
         return TerminalDetails;
       }
-      if (response.status == 202) {
-        const TerminalDetails: TerminalDetails | null = response.body?.data || null;
-        return TerminalDetails;
-      }
-      return null;
     } catch (error) {
       const axiosError = error as AxiosError;
-      console.log("---->Error Header:" + axiosError.response?.headers);
-      console.log("---->Error Code:" + axiosError.response?.status + "\n");
-      return axiosError;
+      console.log(axiosError);
+      return null;
     }
+
+    return null;
   }
-  // public async Test(): Promise<any> {
-  //   try {
-  //     const reponse: { message: string; data: string } =
-  //       await this.repository.Test();
-  //     return reponse;
-  //   } catch (error) {
-  //     const e = error as AxiosError;
-  //     return e.response;
-  //   }
-  // }
 }

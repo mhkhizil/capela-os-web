@@ -73,7 +73,7 @@ export const useUpdateAsset = () => {
         throw new Error("Cannot fetch exchange security asset!");
       }
       const data = await response.json();
-            console.log(data);
+            // console.log(data);
             
       return data?.data?.response as exchangeSecurity;
       
@@ -106,7 +106,7 @@ export const UseCreateUpdateAsset = () => {
         throw new Error("Cannot fetch exchange security asset!");
       }
       const data = await response.json();
-            console.log(data);
+            // console.log(data);
             
       return data?.data?.response as exchangeSecurity;
       
@@ -169,7 +169,7 @@ export const useGetAssetClassesByCategoryId = (id:number | null) => {
         body: JSON.stringify({id:id}),
       });
       if (response?.status == 404) {
-        console.log("error occurs")
+        // console.log("error occurs")
         throw new Error("Cannot fetch asset classes!");
       }
       const data = await response.json();
@@ -193,7 +193,7 @@ export const useGetAssetTypesByClassId = (id:number | null) => {
         body: JSON.stringify({id:id}),
       });
       if (response?.status == 404) {
-        console.log("error occurs")
+        // console.log("error occurs")
         throw new Error("Cannot fetch asset classes!");
       }
       const data = await response.json();
